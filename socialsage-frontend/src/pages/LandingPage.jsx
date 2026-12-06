@@ -3036,7 +3036,7 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section className="bd-section">
+          <section className="bd-section" id="use-cases">
             <div className="bd-section-head">
               <div className="bd-kicker">Built for teams making the case</div>
               <h2>Useful when the buyer decision matters as much as the content.</h2>
