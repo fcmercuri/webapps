@@ -88,7 +88,7 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
             style={{ width: '100%', boxSizing: 'border-box', padding: '14px 16px', border: '1px solid #ded8ed', borderRadius: '10px', background: '#fff', color: '#28243a', fontSize: '1rem' }}
           />
           {websiteError && <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', margin: '7px 0 0' }}>{websiteError}</p>}
-          <p style={{ color: '#777187', fontSize: '0.85rem', margin: '7px 0 0' }}>We'll review the public pages available on your website to understand your offer, audience and positioning. The resulting profiles are AI-generated hypotheses — not verified customer interviews or private customer data.</p>
+          <p style={{ color: '#777187', fontSize: '0.85rem', margin: '7px 0 0' }}>We'll review the public pages available on your website to understand your offer, audience and positioning. The resulting profiles are AI-generated hypotheses ,  not verified customer interviews or private customer data.</p>
         </div>
         <div style={{
           display: 'grid',
