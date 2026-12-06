@@ -66,10 +66,10 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
         margin: '0 0 10px 0',
         letterSpacing: '-0.5px'
       }}>
-        {currentIndustry ? 'Select Your Industry' : 'Select Your Industry'}
+        {currentIndustry ? 'Refine your market analysis' : 'Start with your market'}
       </h2>
       <p style={{ color: '#6f6a80', margin: '0 0 30px 0', fontSize: '1rem' }}>
-        We'll generate AI-powered customer personas and prompts tailored to your market
+        Add your website and industry. We'll use public website information to create initial buyer-profile hypotheses and research prompts.
       </p>
 
       <form onSubmit={handleSubmit}>
@@ -88,7 +88,7 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
             style={{ width: '100%', boxSizing: 'border-box', padding: '14px 16px', border: '1px solid #ded8ed', borderRadius: '10px', background: '#fff', color: '#28243a', fontSize: '1rem' }}
           />
           {websiteError && <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', margin: '7px 0 0' }}>{websiteError}</p>}
-          <p style={{ color: '#777187', fontSize: '0.85rem', margin: '7px 0 0' }}>We'll analyse your website to understand what you sell, who you serve and how you position your business. This makes the personas specific to your business, not just your industry.</p>
+          <p style={{ color: '#777187', fontSize: '0.85rem', margin: '7px 0 0' }}>We'll review the public pages available on your website to understand your offer, audience and positioning. The resulting profiles are AI-generated hypotheses — not verified customer interviews or private customer data.</p>
         </div>
         <div style={{
           display: 'grid',
@@ -105,10 +105,10 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
               style={{
                 padding: '20px',
                 background: selected === industry.value
-                  ? 'rgba(128, 83, 255, 0.09)'
+                  ? 'rgba(255, 217, 69, 0.13)'
                   : '#fbfaff',
                 border: selected === industry.value
-                  ? '2px solid #8b5cf6'
+                  ? '2px solid #d7ad16'
                   : '1px solid #e9e6f2',
                 borderRadius: '12px',
                 cursor: 'pointer',
@@ -118,7 +118,7 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
             >
               <div style={{ fontSize: '2rem', marginBottom: '8px' }}>{industry.emoji}</div>
               <div style={{
-                color: selected === industry.value ? '#7041db' : '#28243a',
+                color: selected === industry.value ? '#725400' : '#28243a',
                 fontWeight: selected === industry.value ? 700 : 500,
                 fontSize: '0.9rem'
               }}>
@@ -135,8 +135,8 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
           whileTap={{ scale: 0.98 }}
           style={{
             width: '100%',
-            background: 'linear-gradient(100deg, #8b5cf6, #7041db)',
-            color: '#fff',
+            background: 'linear-gradient(100deg, #ffe16a, #ffd945)',
+            color: '#191919',
             border: 'none',
             padding: '16px',
             borderRadius: '12px',
@@ -144,10 +144,10 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
             fontSize: '1.05rem',
             cursor: 'pointer',
             opacity: !selected || loading ? 0.5 : 1,
-            boxShadow: '0 8px 20px rgba(112, 65, 219, 0.22)'
+            boxShadow: '0 8px 20px rgba(180, 140, 0, 0.18)'
           }}
         >
-          {loading ? 'Generating Personas...' : currentIndustry ? 'Update & Regenerate' : 'Generate My Personas'}
+          {loading ? 'Building buyer profiles…' : currentIndustry ? 'Update analysis' : 'Build my buyer profiles'}
         </motion.button>
       </form>
     </motion.div>
