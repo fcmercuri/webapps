@@ -99,36 +99,36 @@ export default function LandingPage() {
 
   const cards = [
     {
-      title: "AI Persona Builder",
-      desc: "Create customer avatars, generate AI bios, lead score, and unlock segments with a click",
+      title: "Buyer Decision Map",
+      desc: "Build a structured picture of buyer priorities, questions, objections and decision criteria.",
       expandedContent: [
-        "✓ Generate detailed customer personas per industry instantly",
-        "✓ AI-powered demographics, psychographics, goals, and pain points",
-        "✓ Premium personas with advanced behavioral insights",
-        "✓ Export personas to CSV or integrate with your CRM",
-        "✓ Customizable persona templates for any niche"
+        "✓ Organise likely buyer needs and decision criteria",
+        "✓ Surface questions, goals and potential objections",
+        "✓ Connect buyer priorities to the claims on your website",
+        "✓ Identify where your website needs clearer explanations or proof",
+        "✓ Use the map to guide your positioning and messaging"
       ]
     },
     {
-      title: "Topic Prompts Generator",
-      desc: "Get trending content ideas based on synthetic queries and LLM prompts",
+      title: "Competitive Positioning Review",
+      desc: "Compare the messages and proof visible on your website and competing websites.",
       expandedContent: [
-        "✓ Real-time trending topics from AI search queries",
-        "✓ Discover what your customers are asking ChatGPT & Perplexity",
-        "✓ Synthetic persona queries reveal hidden demand",
-        "✓ Turn insights into viral content angles",
-        "✓ Track topic performance and engagement metrics"
+        "✓ Review the claims each website makes about its offer",
+        "✓ Identify the decision questions your pages answer or leave open",
+        "✓ Highlight differences in positioning and visible evidence",
+        "✓ Spot areas where an alternative makes a clearer case",
+        "✓ Separate website observations from AI-generated hypotheses"
       ]
     },
     {
-      title: "Instant Content Briefs",
-      desc: "AI-powered copy and post outlines tailored to your niche and always fresh",
+      title: "Prioritised Improvement Plan",
+      desc: "Turn the most important decision gaps into focused improvements to your website and messaging.",
       expandedContent: [
-        "✓ Generate 1,000-1,500 word conversion-ready copy in seconds",
-        "✓ SEO blog posts, social captions, email sequences, FAQs, and schema markup",
-        "✓ Content personalized to each persona's needs",
-        "✓ One-click regeneration with different angles",
-        "✓ Save, edit, and export to your favorite tools"
+        "✓ See which buyer questions need a clearer answer",
+        "✓ Identify claims that need stronger evidence or explanation",
+        "✓ Prioritise improvements to positioning and key pages",
+        "✓ Get practical recommendations linked to the analysis",
+        "✓ Use the findings as a starting point for customer validation"
       ]
     }
   ];
@@ -3163,9 +3163,9 @@ export default function LandingPage() {
             <div className="growth-message"><span className="growth-icon">▥</span><strong>See what buyers need.<br/>Show why your offer fits.</strong></div>
             <div className="growth-count"><strong>Built for marketers</strong><span>who need a clearer view of buyer decisions</span></div>
             <div className="growth-count growth-savings">
-              <strong>$150<span className="growth-period">/wk</span></strong>
-              <span>illustrative time value saved</span>
-              <small>Based on 5 hours × $30/hour</small>
+              <strong>Example</strong>
+              <span>buyer-decision audit</span>
+              <small>Illustrative workflow, not customer results</small>
             </div>
             <div className="growth-community-proof">
               <div className="growth-avatars" aria-label="Example customer portraits">
@@ -3183,22 +3183,22 @@ export default function LandingPage() {
             <p className="pricing-intro">Start with your website and the alternatives buyers may consider. See the decision criteria, unanswered questions and missing proof that may be weakening your case. Every finding is distinguished as website evidence or an AI-generated hypothesis.</p>
             <div className="reference-pricing-grid">
               <article className="reference-price-card">
-                <h3>Free</h3><p>A first look at the questions<br/>your website needs to answer.</p>
+                <h3>Free</h3><p>Explore the buyer questions<br/>your website needs to answer.</p>
                 <div className="reference-price">£0 <span>/month</span></div>
-                <ul><li>1 buyer persona</li><li>Limited AI questions</li><li>Basic content ideas</li></ul>
+                <ul><li>First-pass buyer profile</li><li>Explore buyer decision questions</li><li>Initial improvement ideas</li></ul>
                 <a href="/register">Start my free analysis →</a>
               </article>
               <article className="reference-price-card">
-                <h3>Starter</h3><p>For individuals improving<br/>their buyer-facing message.</p>
+                <h3>Starter</h3><p>For individuals reviewing<br/>their website and positioning.</p>
                 <div className="reference-price">£19 <span>/month</span></div>
-                <ul><li>Up to 5 buyer personas</li><li>Full AI questions</li><li>Content ideas &amp; topics</li><li>Email support</li></ul>
+                <ul><li>More buyer profiles and questions</li><li>Deeper decision exploration</li><li>Additional improvement ideas</li><li>Email support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH1fPwyyuQCEbaZt4loxPH")}>Get started</button>
               </article>
               <article className="reference-price-card featured">
                 <div className="reference-popular">Most popular</div>
-                <h3>Pro</h3><p>For teams that need a clearer<br/>view of buyer decision gaps.</p>
+                <h3>Pro</h3><p>For teams reviewing buyer needs<br/>and competitive positioning.</p>
                 <div className="reference-price">£49 <span>/month</span></div>
-                <ul><li>Unlimited buyer personas</li><li>Advanced AI questions</li><li>Content ideas, briefs &amp; tracking</li><li>Priority support</li></ul>
+                <ul><li>Expanded buyer decision analysis</li><li>More in-depth AI questions</li><li>Broader improvement recommendations</li><li>Priority support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH2yPwyyuQCEbacY3y1487")}>Get started <span>→</span></button>
               </article>
             </div>
@@ -3312,8 +3312,8 @@ export default function LandingPage() {
 
         {/* ============ DEMO VIDEO ============ */}
 <section id="product-demo" style={{ margin: "5rem auto 0 auto", maxWidth: 900, padding: "0 20px", position: "relative", zIndex: 2, textAlign: "center" }}>
-  <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.6rem", letterSpacing: "-1px" }}>See It in Action</h2>
-  <p style={{ color: "#bbb", fontSize: "1.1rem", marginBottom: "2rem" }}>See how sAInthetic identifies buyer decision gaps and turns them into practical improvements</p>
+  <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.6rem", letterSpacing: "-1px" }}>See a buyer-decision audit in action</h2>
+  <p style={{ color: "#bbb", fontSize: "1.1rem", marginBottom: "2rem" }}>See how sAInthetic reviews a website, organises buyer decision factors and highlights opportunities to improve</p>
   <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 60px rgba(255,217,69,0.15)", border: "2px solid rgba(255,217,69,0.25)" }}>
     <iframe
       src="https://www.youtube.com/embed/NSoS4gFd360"
@@ -3329,11 +3329,11 @@ export default function LandingPage() {
         {/* ============ CASE STUDY ============ */}
         <section id="case-study" style={{ margin: "8rem auto 0 auto", maxWidth: 1000, position: "relative", zIndex: 2, padding: "0 20px" }}>
           <div className="cs-intro-header" style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <div style={{ display: "inline-block", background: "linear-gradient(135deg,#ffd945 0%,#ffed4e 100%)", color: "#000", padding: "6px 20px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "1px", marginBottom: 20, textTransform: "uppercase" }}>Case Study</div>
+            <div style={{ display: "inline-block", background: "linear-gradient(135deg,#ffd945 0%,#ffed4e 100%)", color: "#000", padding: "6px 20px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "1px", marginBottom: 20, textTransform: "uppercase" }}>Illustrative example</div>
             <h2 style={{ color: "#fff", fontWeight: 900, fontSize: "clamp(1.8rem,4vw,2.6rem)", marginBottom: "0.8rem", letterSpacing: "-1px", lineHeight: 1.15 }}>
               An illustrative buyer-decision audit{" "}              <span style={{ background: "linear-gradient(96deg,#ffd945,#ff9f43)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Example workflow</span>
             </h2>
-            <p style={{ color: "#bbb", fontSize: "1.1rem", maxWidth: 560, margin: "0 auto" }}>How a business can move from website evidence to clearer positioning and more useful content</p>
+            <p style={{ color: "#bbb", fontSize: "1.1rem", maxWidth: 560, margin: "0 auto" }}>An example of how website evidence can reveal buyer questions, competitive gaps and opportunities to improve</p>
           </div>
 
           <div style={{ background: "linear-gradient(135deg,#13131f 0%,#1e1e30 100%)", borderRadius: 24, border: "1px solid rgba(255,217,69,0.2)", boxShadow: "0 24px 80px rgba(0,0,0,0.6)", overflow: "hidden" }}>
@@ -3347,7 +3347,7 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className="cs-achievement-grid" style={{ display: "flex", gap: 10 }}>
-                {[{ label: "Time to results", value: "60 days" }, { label: "Plan used", value: "Pro" }, { label: "Estimated value saved", value: "$150 / week", note: "5h × $30/hour" }].map(s => (
+                {[{ label: "Input", value: "Website" }, { label: "Focus", value: "Buyer criteria" }, { label: "Output", value: "Action plan" }].map(s => (
                   <div key={s.label} className="cs-achievement-card" style={{ background: "rgba(255,217,69,0.1)", border: "1px solid rgba(255,217,69,0.25)", borderRadius: 10, padding: "8px 14px", textAlign: "center", minWidth: 92 }}>
                     <div style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.9rem", whiteSpace: "nowrap" }}>{s.value}</div>
                     <div style={{ color: "#888", fontSize: "0.7rem", lineHeight: 1.25 }}>{s.label}</div>
@@ -3360,10 +3360,10 @@ export default function LandingPage() {
             {/* Metrics */}
             <div className="cs-metrics" ref={caseMetricsRef}>
               {[
-                { value: 3, suffix: "×", label: "Organic traffic", sublabel: "vs prior 60 days", color: "#4ade80" },
-                { value: 68, suffix: "%", label: "Lower bounce rate", sublabel: "content-to-fit", color: "#60a5fa" },
-                { value: 41, suffix: "%", label: "More trial signups", sublabel: "from blog content", color: "#ffd945" },
-                { value: 5, suffix: "h", label: "Saved per week", sublabel: "on content research", color: "#f472b6" },
+                { value: 1, suffix: "", label: "Website review", sublabel: "What the offer says", color: "#4ade80" },
+                { value: 2, suffix: "", label: "Buyer criteria", sublabel: "What may influence choice", color: "#60a5fa" },
+                { value: 3, suffix: "", label: "Competitive gaps", sublabel: "What alternatives show", color: "#ffd945" },
+                { value: 4, suffix: "", label: "Priority actions", sublabel: "What to improve first", color: "#f472b6" },
               ].map((item, i) => (
                 <div key={i} className="cs-metric-cell" style={{ padding: "1.4rem 1rem", textAlign: "center" }}>
                   <div style={{ fontSize: "clamp(1.8rem,5vw,2.6rem)", fontWeight: 900, color: item.color, lineHeight: 1, marginBottom: 4, letterSpacing: "-1px" }} aria-label={`${item.value}${item.suffix}`}>
@@ -3452,10 +3452,10 @@ export default function LandingPage() {
         <section className="final-cta-section" style={{ padding: "3rem 20px 2rem", textAlign: "center", position: "relative", zIndex: 2 }}>
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} style={{ maxWidth: 700, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(2rem,5vw,2.8rem)", fontWeight: 900, margin: "0 0 20px 0", letterSpacing: "-1px", color: "#fff" }}>
-              Stop guessing what buyers need to hear. Find out what to fix.
+              Make your case clearer to the people deciding whether to buy.
             </h2>
             <p style={{ fontSize: "1.15rem", color: "#bbb", margin: "0 0 36px 0", lineHeight: 1.6 }}>
-              Analyse your website against the decision criteria and alternatives buyers may consider.<br />Get a prioritised first-pass action plan. Start free.
+              Review what your website communicates, what buyers may still need to know and how alternatives make their case.<br />Get a prioritised first-pass action plan. Start free.
             </p>
             <a
               href="/register"
