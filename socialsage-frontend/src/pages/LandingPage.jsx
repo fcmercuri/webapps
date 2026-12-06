@@ -30,7 +30,7 @@ function USCookieConsent() {
 export default function LandingPage() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "{}");
-  const personaCaption = "Build a buyer persona set that feels like your real customers.";
+  const personaCaption = "Understand what buyers need to see before they choose.";
   const [typedPersonaCaption, setTypedPersonaCaption] = useState("");
   const [typedBrand, setTypedBrand] = useState("");
   useEffect(() => {
@@ -178,48 +178,48 @@ export default function LandingPage() {
 
   const faqItems = [
     {
-      question: "What is buyer decision intelligence?",
-      answer: "Persona-driven AI prompts are LLM prompts built around a specific customer persona's goals, pain points, and intent. Instead of using generic prompts, persona-driven prompts guide AI tools to produce content that matches how a real audience thinks, searches, and decides."
+      question: "What does sAInthetic actually help me understand?",
+      answer: "Buyer decision intelligence is a structured view of how a potential customer evaluates an offer. sAInthetic examines your website and the alternatives buyers may consider to identify decision criteria, unanswered objections, missing proof and opportunities to make your case clearer."
     },
     {
       question: "How is sAInthetic different from a persona or content generator?",
       answer: "A persona generator describes a hypothetical customer. A content generator creates copy. sAInthetic focuses on the decision between considering and choosing: what buyers need to believe, where your case is weaker or unclear, and what to address. Findings should be labelled as website evidence, competitor evidence or AI-generated hypotheses—not presented as verified customer research."
     },
     {
-      question: "What information does sAInthetic use?",
-      answer: (<>sAInthetic uses AI to synthesize personas based on:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Industry context</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Role-specific goals and pain points</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Common customer behaviors and intent patterns</span></>)
+      question: "What does the analysis look at?",
+      answer: (<>sAInthetic reviews publicly available website information and uses AI to organise the decision context, including:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Your offer, positioning and website claims</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Buyer needs, priorities and likely objections</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Competitor messaging and evidence visible on their websites</span></>)
     },
     {
       question: "Are the findings based on real customer research?",
       answer: "No. The initial analysis uses publicly available website information and AI reasoning. It does not interview your customers or access private customer records. We distinguish observable website evidence from hypotheses that should be validated with real customers."
     },
     {
-      question: "Can I use sAInthetic with ChatGPT or other LLMs?",
-      answer: "Yes. sAInthetic generates ready-to-use prompts that work with popular LLMs like ChatGPT and similar AI tools. You can copy prompts directly or adapt them to your existing AI workflows."
+      question: "Does sAInthetic replace customer research?",
+      answer: "No. It provides a first-pass analysis of public website information and AI-generated hypotheses. It does not interview customers or access private customer records. Validate important findings with customer interviews, sales conversations and behavioural data."
     },
     {
       question: "Who is sAInthetic built for?",
-      answer: (<>sAInthetic is made for:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; SaaS founders</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Marketing teams</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Content strategists</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Product marketers</span></>)
+      answer: (<>sAInthetic is designed for teams responsible for winning and converting customers:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; B2B founders and small businesses</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Marketing and growth teams</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; SEO and digital agencies</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Product marketers and consultants</span></>)
     },
     {
       question: "Is there a free plan available?",
-      answer: (<>Yes. The free plan lets you:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Generate 1 AI persona</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Access a limited set of prompts and content ideas</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Test persona-driven prompt workflows</span></>)
+      answer: (<>Yes. The free plan lets you:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Run a first-pass buyer decision analysis</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; See a sample of buyer needs and decision gaps</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Explore recommended messaging and content actions</span></>)
     },
     {
       question: "Is my data safe?",
-      answer: "Yes. sAInthetic does not require sensitive customer data to generate personas or prompts. Any inputs you provide are used only to improve your experience and are not shared."
+      answer: "sAInthetic starts with publicly available website information and does not require private customer records. Findings are presented as website evidence or AI-generated hypotheses, so you can decide what to validate before acting."
     },
     {
       question: "We already know our ideal customer. Why use sAInthetic?",
-      answer: "Knowing who you target is only part of the picture. sAInthetic is intended to help you examine how that buyer evaluates options, what they need to see before choosing, and whether your website makes the case clearly against alternatives."
+      answer: "Knowing your ideal customer is only the starting point. sAInthetic helps you examine whether your website answers the questions that shape a buying decision, demonstrates the proof buyers need and makes your advantages clear against alternatives."
     },
     {
       question: "Does sAInthetic show what real customers think?",
-      answer: "It does not claim to know what individual customers think. It analyses public website material and generates clearly labelled hypotheses about buyer needs and decision barriers. Those hypotheses need validation against customer interviews, sales conversations or behavioural data."
+      answer: "No. sAInthetic does not claim to know what individual customers think. It separates observable website information from AI-generated hypotheses about buyer needs and decision barriers. Validate those hypotheses with real customer evidence."
     },
     {
       question: "Who is sAInthetic for?",
-      answer: "For founders, product marketers and growth teams who need to sharpen positioning, improve key website pages and understand how their offer compares with the alternatives buyers consider."
+      answer: "For B2B founders, marketing teams and small agencies that want to sharpen positioning, strengthen key website pages and understand why a buyer might choose an alternative."
     }
   ];
 
@@ -3081,11 +3081,11 @@ export default function LandingPage() {
           <header id="hero" className="reference-hero">
             <div className="reference-hero-copy">
               <div className="reference-eyebrow"><span>⚡</span> Buyer decision intelligence for growing businesses</div>
-              <h1>See why buyers choose.<br/>Find where you lose them.<br/><span>Know what to fix next.</span></h1>
-              <p className="reference-subtitle">sAInthetic analyses your website and the alternatives buyers may consider to map the decision: what matters to customers, which objections remain unanswered, where competitors make a stronger case, and which gaps your business can address. Turn that diagnosis into a prioritised action plan.</p>
+              <h1>Understand why buyers choose.<br/>See where your case falls short.<br/><span>Know what to fix next.</span></h1>
+              <p className="reference-subtitle">sAInthetic turns your website into a buyer-decision audit. It shows what your offer communicates, what buyers may still need to know, where competing websites make a stronger case and which gaps to fix first. Get evidence-linked findings and a prioritised action plan, not another generic persona or content list.</p>
               <div className="reference-actions">
-                <a className="reference-primary" href="/register">Analyse my buyer decision gaps <span>→</span></a>
-                <a className="reference-secondary" href="#try-persona">See how the analysis works <span className="preview-arrow" aria-hidden="true">→</span></a>
+                <a className="reference-primary" href="/register">Audit my website <span>→</span></a>
+                <a className="reference-secondary" href="#try-persona">See an example analysis <span className="preview-arrow" aria-hidden="true">→</span></a>
               </div>
               <div className="reference-reassurance"><span>✓&nbsp; Free plan available</span><span>✓&nbsp; No credit card</span><span>✓&nbsp; Cancel anytime</span><span>✓&nbsp; Setup in 60 sec</span></div>
             </div>
@@ -3126,7 +3126,7 @@ export default function LandingPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <span>High-value questions they ask AI</span>
+                    <span>Questions that shape the buying decision</span>
                     <motion.i
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
@@ -3134,9 +3134,9 @@ export default function LandingPage() {
                     />
                   </motion.div>
                   {[
-                    <>How can <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> improve organic acquisition, content productivity and conversion, and how soon could we see results?</>,
-                    <>How does <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> compare with leading alternatives on answer quality, workflow integration, scalability and total cost of ownership?</>,
-                    <>What is the investment case for a lean marketing team, including expected ROI, implementation effort and key adoption risks?</>
+                    <>What should I look for when choosing <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span>, and what evidence would help me trust it?</>,
+                    <>How does <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> compare with alternatives on the criteria that matter most to my business?</>,
+                    <>What proof, pricing clarity and implementation detail do I need before I can confidently choose a solution?</>
                   ].map((question, index) => (
                     <motion.div
                       key={question}
@@ -3154,13 +3154,13 @@ export default function LandingPage() {
           </header>
 
           <section id="features" className="reference-features" aria-label="Product benefits">
-            <article><div className="reference-feature-icon">♧</div><h3>Map the decision</h3><p>Understand buyer triggers,<br/>selection criteria and<br/>purchase objections</p></article>
-            <article><div className="reference-feature-icon">▢</div><h3>Compare alternatives</h3><p>See how your positioning<br/>answers buyer needs versus<br/>the alternatives they consider</p></article>
-            <article><div className="reference-feature-icon">✧</div><h3>Prioritise what to change</h3><p>Turn decision gaps into<br/>specific messaging, page<br/>and content actions</p></article>
+            <article><div className="reference-feature-icon">♧</div><h3>Map buyer priorities</h3><p>Identify the needs, decision criteria and objections your website needs to address</p></article>
+            <article><div className="reference-feature-icon">▢</div><h3>See the competitive gap</h3><p>Compare the claims, proof and positioning buyers can see across competing websites</p></article>
+            <article><div className="reference-feature-icon">✧</div><h3>Know what to fix first</h3><p>Turn the most important gaps into practical changes to messaging, pages and content</p></article>
           </section>
 
           <section className="reference-growth-bar" aria-label="sAInthetic community and illustrative results">
-            <div className="growth-message"><span className="growth-icon">▥</span><strong>Find the gaps between<br/>buyer needs and your case.</strong></div>
+            <div className="growth-message"><span className="growth-icon">▥</span><strong>See what buyers need.<br/>Show why your offer fits.</strong></div>
             <div className="growth-count"><strong>Built for marketers</strong><span>who need a clearer view of buyer decisions</span></div>
             <div className="growth-count growth-savings">
               <strong>$150<span className="growth-period">/wk</span></strong>
@@ -3179,24 +3179,24 @@ export default function LandingPage() {
           </section>
 
           <section id="pricing" className="reference-pricing">
-            <h2>Understand why buyers choose—and what could change their decision.</h2>
-            <p className="pricing-intro">Start with your website and the competitors buyers compare. Get a structured first-pass decision map, with evidence separated from AI-generated hypotheses.</p>
+            <h2>Turn your website into a buyer-decision audit.</h2>
+            <p className="pricing-intro">Start with your website and the alternatives buyers may consider. See the decision criteria, unanswered questions and missing proof that may be weakening your case. Every finding is distinguished as website evidence or an AI-generated hypothesis.</p>
             <div className="reference-pricing-grid">
               <article className="reference-price-card">
-                <h3>Free</h3><p>Your first step to understanding<br/>what your buyers care about.</p>
+                <h3>Free</h3><p>A first look at the questions<br/>your website needs to answer.</p>
                 <div className="reference-price">£0 <span>/month</span></div>
                 <ul><li>1 buyer persona</li><li>Limited AI questions</li><li>Basic content ideas</li></ul>
-                <a href="/register">Create my free account →</a>
+                <a href="/register">Start my free analysis →</a>
               </article>
               <article className="reference-price-card">
-                <h3>Starter</h3><p>For individuals and small teams<br/>building with AI insights.</p>
+                <h3>Starter</h3><p>For individuals improving<br/>their buyer-facing message.</p>
                 <div className="reference-price">£19 <span>/month</span></div>
                 <ul><li>Up to 5 buyer personas</li><li>Full AI questions</li><li>Content ideas &amp; topics</li><li>Email support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH1fPwyyuQCEbaZt4loxPH")}>Get started</button>
               </article>
               <article className="reference-price-card featured">
                 <div className="reference-popular">Most popular</div>
-                <h3>Pro</h3><p>For growing teams that want<br/>maximum visibility and control.</p>
+                <h3>Pro</h3><p>For teams that need a clearer<br/>view of buyer decision gaps.</p>
                 <div className="reference-price">£49 <span>/month</span></div>
                 <ul><li>Unlimited buyer personas</li><li>Advanced AI questions</li><li>Content ideas, briefs &amp; tracking</li><li>Priority support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH2yPwyyuQCEbacY3y1487")}>Get started <span>→</span></button>
@@ -3210,11 +3210,11 @@ export default function LandingPage() {
         {/* ============ HOW IT WORKS ============ */}
         <section id="how-it-works" className="reference-how-it-works" aria-labelledby="reference-how-title">
           <h2 id="reference-how-title">How it works</h2>
-          <p>From audience insight to content that converts, in three simple steps.</p>
+          <p>From website evidence to prioritised improvements in three steps.</p>
           <div className="reference-how-steps">
-            <article><span>1</span><div><h3>Create your buyer persona</h3><p>Create a structured starting profile from your industry, audience and business context.</p></div></article>
-            <article><span>2</span><div><h3>See the exact questions</h3><p>Explore the questions buyers may ask AI as they research, compare and choose.</p></div></article>
-            <article><span>3</span><div><h3>Turn insight into content</h3><p>Turn buyer needs and objections into focused content ideas and practical briefs.</p></div></article>
+            <article><span>1</span><div><h3>Add your website and market</h3><p>Start with your website and identify the alternatives a potential buyer may compare.</p></div></article>
+            <article><span>2</span><div><h3>Map the buyer's decision</h3><p>Organise the needs, selection criteria, objections and proof points that influence a buying decision.</p></div></article>
+            <article><span>3</span><div><h3>Get a prioritised action plan</h3><p>See where your website leaves questions unanswered, then prioritise the messaging, proof and page improvements to make.</p></div></article>
           </div>
         </section>
 
@@ -3229,12 +3229,12 @@ export default function LandingPage() {
         <section id="product-walkthrough" className="product-walkthrough" style={{ margin: "3.5rem auto 0 auto", maxWidth: 1200, textAlign: "center", padding: "0 20px", position: "relative", zIndex: 2 }}>
           <div className="walkthrough-eyebrow"><span>✦</span> Inside the product</div>
           <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.9rem", letterSpacing: "-1px" }}>See sAInthetic in action</h2>
-          <p style={{ color: "#bbb", marginBottom: "5.2rem", fontSize: "1.15rem" }}>A closer look at the workspace, from industry selection to buyer insights and content opportunities.</p>
+          <p style={{ color: "#bbb", marginBottom: "5.2rem", fontSize: "1.15rem" }}>See how the workflow moves from website and competitor evidence to buyer-decision gaps and recommended actions.</p>
 
           {[
-            { ref: step1Ref, inView: step1InView, img: "step-1-industry.jpg", alt: "Select industry", step: "STEP 1", title: "Choose your industry", desc: "Select from 5+ industries, from SaaS and e-commerce to healthcare and fitness. Our AI tailors the insights to your market.", highlights: [{ icon: "⚡", title: "Multiple industries", detail: "SaaS, retail, healthcare and more" }, { icon: "◎", title: "Market-specific", detail: "Personas tailored to your niche" }, { icon: "✦", title: "Ready in seconds", detail: "Go from industry to insight instantly" }] },
-            { ref: step2Ref, inView: step2InView, img: "step-2-personas.jpg", alt: "AI buyer personas", step: "STEP 2", title: "Meet your customers", desc: "Generate detailed buyer personas with goals, pain points and behaviours, giving your team a clearer picture of the people you want to reach.", highlights: [{ icon: "♙", title: "Realistic personas", detail: "Built around customer behaviour and intent" }, { icon: "▥", title: "Actionable insights", detail: "Goals, pain points and motivations" }, { icon: "▤", title: "Content-ready", detail: "Ideas and angles that drive results" }] },
-            { ref: step3Ref, inView: step3InView, img: "step-5-prompts.jpg", alt: "AI buyer questions and content ideas", step: "STEP 3", title: "Turn buyer questions into content", desc: "Explore AI-generated questions that reflect buyer research and decision stages, then turn them into useful, search-ready content.", highlights: [{ icon: "⌕", title: "Intent-led questions", detail: "Understand what buyers really want to know" }, { icon: "✦", title: "Content opportunities", detail: "Find useful angles your competitors miss" }, { icon: "↗", title: "Ready to create", detail: "Build briefs and copy around buyer intent" }] },
+            { ref: step1Ref, inView: step1InView, img: "step-1-industry.jpg", alt: "Select industry", step: "STEP 1", title: "Review your website and offer", desc: "Give sAInthetic your website and business context so the analysis starts with what you actually sell and who you serve.", highlights: [{ icon: "⚡", title: "Multiple industries", detail: "SaaS, retail, healthcare and more" }, { icon: "◎", title: "Market-specific", detail: "Personas tailored to your niche" }, { icon: "✦", title: "Ready in seconds", detail: "Go from industry to insight instantly" }] },
+            { ref: step2Ref, inView: step2InView, img: "step-2-personas.jpg", alt: "AI buyer personas", step: "STEP 2", title: "Understand buyer priorities", desc: "Build a structured view of the needs, goals, objections and decision criteria that may shape how buyers assess your offer.", highlights: [{ icon: "♙", title: "Realistic personas", detail: "Built around customer behaviour and intent" }, { icon: "▥", title: "Actionable insights", detail: "Goals, pain points and motivations" }, { icon: "▤", title: "Content-ready", detail: "Ideas and angles that drive results" }] },
+            { ref: step3Ref, inView: step3InView, img: "step-5-prompts.jpg", alt: "AI buyer questions and content ideas", step: "STEP 3", title: "Find the gaps and what to change", desc: "See where your website may fall short against buyer expectations, then turn the findings into focused messaging, proof and content improvements.", highlights: [{ icon: "⌕", title: "Intent-led questions", detail: "Understand what buyers really want to know" }, { icon: "✦", title: "Content opportunities", detail: "Find useful angles your competitors miss" }, { icon: "↗", title: "Ready to create", detail: "Build briefs and copy around buyer intent" }] },
           ].map((s, i) => (
             <div key={i} id={i === 0 ? "step-1" : undefined} ref={s.ref} className="how-step-wrapper">
               <motion.div className="step-text" initial={{ opacity: 0, y: 18 }} animate={s.inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay: 0.08 }}>
@@ -3266,9 +3266,9 @@ export default function LandingPage() {
                     )}
                     {i === 1 && (
                       <div className="step-live-persona">
-                        <small>PERSONA INSIGHTS GENERATED</small>
+                        <small>BUYER DECISION FACTORS MAPPED</small>
                         <div className="step-live-insight-list">
-                          {["Goals identified", "Pain points mapped", "Buyer intent scored"].map((label, index) => (
+                          {["Buyer priorities identified", "Objections surfaced", "Proof requirements highlighted"].map((label, index) => (
                             <motion.span
                               key={label}
                               initial={{ opacity: 0, x: 10 }}
@@ -3282,7 +3282,7 @@ export default function LandingPage() {
                     {i === 2 && (
                       <div className="step-live-question">
                         <span className="step-live-question-icon">⌕</span>
-                        <span><small>NEW BUYER QUESTION DISCOVERED</small><strong>What should I look for in a solution?</strong></span>
+                        <span><small>DECISION GAP IDENTIFIED</small><strong>What proof would make this offer the right choice?</strong></span>
                         <span className="step-live-cursor" />
                       </div>
                     )}
@@ -3313,7 +3313,7 @@ export default function LandingPage() {
         {/* ============ DEMO VIDEO ============ */}
 <section id="product-demo" style={{ margin: "5rem auto 0 auto", maxWidth: 900, padding: "0 20px", position: "relative", zIndex: 2, textAlign: "center" }}>
   <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.6rem", letterSpacing: "-1px" }}>See It in Action</h2>
-  <p style={{ color: "#bbb", fontSize: "1.1rem", marginBottom: "2rem" }}>Watch how sAInthetic turns your ICP into conversion-ready content in minutes</p>
+  <p style={{ color: "#bbb", fontSize: "1.1rem", marginBottom: "2rem" }}>See how sAInthetic identifies buyer decision gaps and turns them into practical improvements</p>
   <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 60px rgba(255,217,69,0.15)", border: "2px solid rgba(255,217,69,0.25)" }}>
     <iframe
       src="https://www.youtube.com/embed/NSoS4gFd360"
@@ -3331,9 +3331,9 @@ export default function LandingPage() {
           <div className="cs-intro-header" style={{ textAlign: "center", marginBottom: "3rem" }}>
             <div style={{ display: "inline-block", background: "linear-gradient(135deg,#ffd945 0%,#ffed4e 100%)", color: "#000", padding: "6px 20px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "1px", marginBottom: 20, textTransform: "uppercase" }}>Case Study</div>
             <h2 style={{ color: "#fff", fontWeight: 900, fontSize: "clamp(1.8rem,4vw,2.6rem)", marginBottom: "0.8rem", letterSpacing: "-1px", lineHeight: 1.15 }}>
-              How a SaaS Team Tripled Organic Traffic{" "}              <span style={{ background: "linear-gradient(96deg,#ffd945,#ff9f43)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>in 60 Days</span>
+              An illustrative buyer-decision audit{" "}              <span style={{ background: "linear-gradient(96deg,#ffd945,#ff9f43)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Example workflow</span>
             </h2>
-            <p style={{ color: "#bbb", fontSize: "1.1rem", maxWidth: 560, margin: "0 auto" }}>A real workflow from persona creation to published content that converts</p>
+            <p style={{ color: "#bbb", fontSize: "1.1rem", maxWidth: 560, margin: "0 auto" }}>How a business can move from website evidence to clearer positioning and more useful content</p>
           </div>
 
           <div style={{ background: "linear-gradient(135deg,#13131f 0%,#1e1e30 100%)", borderRadius: 24, border: "1px solid rgba(255,217,69,0.2)", boxShadow: "0 24px 80px rgba(0,0,0,0.6)", overflow: "hidden" }}>
@@ -3342,8 +3342,8 @@ export default function LandingPage() {
               <div className="cs-company-brand">
                 <div className="cs-company-logo" style={{ width: 46, height: 46, borderRadius: 12, background: "linear-gradient(135deg,#ffd945,#ff9f43)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>🚀</div>
                 <div className="cs-company-info" style={{ flex: 1, minWidth: 160 }}>
-                  <div style={{ color: "#fff", fontWeight: 800, fontSize: "1rem" }}>NexusFlow, a B2B SaaS platform</div>
-                  <div style={{ color: "#888", fontSize: "0.82rem", marginTop: 2 }}>Team size: 12 · Industry: SaaS · Use case: Organic content growth</div>
+                  <div style={{ color: "#fff", fontWeight: 800, fontSize: "1rem" }}>Illustrative B2B software company</div>
+                  <div style={{ color: "#888", fontSize: "0.82rem", marginTop: 2 }}>Example scenario · Industry: SaaS · Focus: Buyer decision clarity</div>
                 </div>
               </div>
               <div className="cs-achievement-grid" style={{ display: "flex", gap: 10 }}>
@@ -3378,21 +3378,21 @@ export default function LandingPage() {
             {/* Story + steps */}
             <div className="cs-body">
               <div className="cs-challenge">
-                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 12, marginTop: 0 }}>The Challenge</h4>
-                <p style={{ color: "#ccc", lineHeight: 1.7, fontSize: "0.95rem", marginBottom: 20, marginTop: 0 }}>NexusFlow's content team was publishing 8 blog posts per month but seeing minimal organic traction. Posts felt generic and did not answer the questions real buyers were searching for. The team also had to rewrite prompts from scratch each time.</p>
+                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 12, marginTop: 0 }}>The buyer's challenge</h4>
+                <p style={{ color: "#ccc", lineHeight: 1.7, fontSize: "0.95rem", marginBottom: 20, marginTop: 0 }}>The company explains its product features but leaves important buying questions unanswered. Its website does not make the differences between its offer and alternatives clear, and the proof buyers need is difficult to find.</p>
                 <div style={{ borderLeft: "3px solid #ffd945", paddingLeft: 16 }}>
-                  <p style={{ color: "#fff", fontStyle: "italic", fontSize: "0.97rem", lineHeight: 1.6, margin: "0 0 8px 0", fontWeight: 600 }}>"Within a week of using sAInthetic we had a library of 40+ prompts that actually matched what our ICP asks AI tools."</p>
-                  <div style={{ color: "#ffd945", fontWeight: 700, fontSize: "0.83rem" }}>Jamie R. | Head of Growth, NexusFlow</div>
+                  <p style={{ color: "#fff", fontStyle: "italic", fontSize: "0.97rem", lineHeight: 1.6, margin: "0 0 8px 0", fontWeight: 600 }}>Illustrative finding: the website describes what the product does, but does not clearly explain why it is the right choice for this buyer.</p>
+                  <div style={{ color: "#ffd945", fontWeight: 700, fontSize: "0.83rem" }}>Example insight | Buyer decision audit</div>
                 </div>
               </div>
               <div className="cs-steps">
-                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 16, marginTop: 0 }}>Their Workflow with sAInthetic</h4>
+                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 16, marginTop: 0 }}>A buyer-decision workflow</h4>
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   {[
-                    { step: "01", title: "Built 4 personas for their ICP", desc: "Generated detailed SaaS buyer personas in under 2 minutes" },
-                    { step: "02", title: "Extracted synthetic search queries", desc: "Uncovered 40+ questions their buyers ask LLMs every week" },
-                    { step: "03", title: "Created a reusable prompt library", desc: "Every writer worked from consistent, on-brand prompts." },
-                    { step: "04", title: "Published persona-matched content", desc: "Content matched buyer intent and helped improve organic performance." },
+                    { step: "01", title: "Reviewed the website and offer", desc: "Established what the business sells, who it serves and what its website currently communicates" },
+                    { step: "02", title: "Mapped buyer decision criteria", desc: "Organised the questions, objections and proof points likely to influence evaluation" },
+                    { step: "03", title: "Compared the visible alternatives", desc: "Identified where competing websites made a clearer or stronger case" },
+                    { step: "04", title: "Prioritised improvements", desc: "Turned the most important gaps into specific messaging, page and content actions." },
                   ].map(item => (
                     <div key={item.step} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                       <div style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(255,217,69,0.15)", border: "1px solid rgba(255,217,69,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffd945", fontWeight: 800, fontSize: "0.72rem", flexShrink: 0 }}>{item.step}</div>
@@ -3409,10 +3409,10 @@ export default function LandingPage() {
             {/* CTA bar */}
             <div style={{ padding: "1.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,217,69,0.04)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
               <div>
-                <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.97rem" }}>Ready to understand your buyers?</div>
-                <div style={{ color: "#888", fontSize: "0.85rem", marginTop: 3 }}>Create your first buyer persona free. No credit card required.</div>
+                <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.97rem" }}>Ready to see where your website can make a stronger case?</div>
+                <div style={{ color: "#888", fontSize: "0.85rem", marginTop: 3 }}>Run your first buyer-decision analysis and see what to improve. Start free.</div>
               </div>
-              <a href="/register" style={{ background: "linear-gradient(135deg,#ffd945,#ff9f43)", color: "#000", fontWeight: 800, padding: "0.85rem 1.8rem", borderRadius: 12, textDecoration: "none", fontSize: "0.92rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(255,217,69,0.3)" }}>Create my free account →</a>
+              <a href="/register" style={{ background: "linear-gradient(135deg,#ffd945,#ff9f43)", color: "#000", fontWeight: 800, padding: "0.85rem 1.8rem", borderRadius: 12, textDecoration: "none", fontSize: "0.92rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(255,217,69,0.3)" }}>Start my free analysis →</a>
             </div>
           </div>
         </section>
@@ -3421,8 +3421,8 @@ export default function LandingPage() {
         <section id="faq" className="reference-faq" aria-labelledby="reference-faq-title">
           <div className="reference-faq-intro">
             <span className="reference-faq-eyebrow"><span aria-hidden="true">✳</span> GOOD TO KNOW</span>
-            <h2 id="reference-faq-title">A few things you might be wondering.</h2>
-            <p>Clear answers about sAInthetic, how it works and what you can do with it.</p>
+            <h2 id="reference-faq-title">Questions about the buyer-decision audit.</h2>
+            <p>What sAInthetic analyses, what it can tell you and how to use the findings.</p>
             <div className="reference-faq-note"><span aria-hidden="true">✦</span><span>Still have a question? We are always happy to help.</span></div>
           </div>
           <div className="reference-faq-list">
@@ -3452,16 +3452,16 @@ export default function LandingPage() {
         <section className="final-cta-section" style={{ padding: "3rem 20px 2rem", textAlign: "center", position: "relative", zIndex: 2 }}>
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} style={{ maxWidth: 700, margin: "0 auto" }}>
             <h2 style={{ fontSize: "clamp(2rem,5vw,2.8rem)", fontWeight: 900, margin: "0 0 20px 0", letterSpacing: "-1px", color: "#fff" }}>
-              Start publishing content your buyers actually search for.
+              Stop guessing what buyers need to hear. Find out what to fix.
             </h2>
             <p style={{ fontSize: "1.15rem", color: "#bbb", margin: "0 0 36px 0", lineHeight: 1.6 }}>
-              Create your first buyer persona and discover the questions your audience asks AI.<br />Start free. No credit card required.
+              Analyse your website against the decision criteria and alternatives buyers may consider.<br />Get a prioritised first-pass action plan. Start free.
             </p>
             <a
               href="/register"
               style={{ background: "linear-gradient(135deg,#ffd945,#ff9f43)", border: "none", color: "#000", padding: "1.2rem 3rem", borderRadius: "12px", fontSize: "1.15rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 10px 40px rgba(255,217,69,0.35)", display: "inline-block", textDecoration: "none" }}
             >
-              Create my free account →
+              Start my free analysis →
             </a>
             <div style={{ marginTop: 16, display: "flex", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
               {["✓ Free plan available", "✓ No credit card", "✓ Cancel anytime", "✓ Setup in 60 sec"].map(t => (
@@ -3473,7 +3473,7 @@ export default function LandingPage() {
           <footer style={{ background: "rgba(11,11,11,0)", color: "#bbb", textAlign: "center", fontWeight: 500, padding: "1.1rem 0", borderTop: "1px solid #232323", marginTop: "3rem" }}>
             © {new Date().getFullYear()} sAInthetic. All rights reserved
             <div style={{ fontSize: ".85rem", color: "#999", marginTop: 2 }}>
-              Empowering AI-powered creators and brands · info@marketingpredictor.com
+              Buyer decision intelligence for growing businesses · info@marketingpredictor.com
             </div>
             <USCookieConsent />
           </footer>
