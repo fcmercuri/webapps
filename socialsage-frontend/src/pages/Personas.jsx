@@ -92,7 +92,11 @@ export default function Personas() {
             Buyer profiles
           </h1>
 
-          {loading && <p style={{ color: "#bbb" }}>Loading personas…</p>}
+          <p style={{ color: "#aaa", maxWidth: 720, lineHeight: 1.6, marginTop: -6, marginBottom: 22 }}>
+            These profiles are AI-generated hypotheses informed by your public website and selected industry. Opportunity scores are directional prioritisation signals, not measured conversion rates.
+          </p>
+
+          {loading && <p style={{ color: "#bbb" }}>Loading personas…</p>
 
           {error && (
             <div
