@@ -91,8 +91,8 @@ export default function ContentEditor({ content, onSave }) {
 
   const buttonStyle = (active) => ({
     border: '1px solid ' + (active ? '#8b5cf6' : 'rgba(255,255,255,.14)'),
-    background: active ? 'rgba(139,92,246,.18)' : 'transparent',
-    color: active ? '#c4b5fd' : '#cbd5e1',
+    background: active ? 'rgba(255,217,69,.16)' : 'transparent',
+    color: active ? '#725400' : '#4b5563',
     borderRadius: 8, padding: '8px 14px', cursor: 'pointer', fontWeight: 700
   });
 
@@ -101,19 +101,19 @@ export default function ContentEditor({ content, onSave }) {
       style={{ background: '#fff', color: '#1f2937', border: '1px solid #e5e7eb', borderRadius: 16, padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ color: '#6b7280', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em' }}>Your draft</div>
-          <h2 style={{ margin: '4px 0 0', fontSize: 22, color: '#111827' }}>Review and publish</h2>
+          <div style={{ color: '#6b7280', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em' }}>Messaging draft</div>
+          <h2 style={{ margin: '4px 0 0', fontSize: 22, color: '#111827' }}>Review, refine and save</h2>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" onClick={() => setMode('preview')} style={buttonStyle(mode === 'preview')}>Preview</button>
           <button type="button" onClick={() => setMode('edit')} style={buttonStyle(mode === 'edit')}>Edit</button>
-          <button type="button" onClick={handleCopy} style={{ ...buttonStyle(false), color: '#4f46e5' }}>{copyMessage || 'Copy draft'}</button>
-          <button type="button" onClick={handleSave} disabled={saving} style={{ border: 0, background: '#6d3de0', color: '#fff', borderRadius: 8, padding: '9px 16px', fontWeight: 700, cursor: 'pointer', opacity: saving ? .6 : 1 }}>{saving ? 'Saving…' : 'Save'}</button>
+          <button type="button" onClick={handleCopy} style={{ ...buttonStyle(false), color: '#927000' }}>{copyMessage || 'Copy draft'}</button>
+          <button type="button" onClick={handleSave} disabled={saving} style={{ border: 0, background: '#ffd945', color: '#191919', borderRadius: 8, padding: '9px 16px', fontWeight: 700, cursor: 'pointer', opacity: saving ? .6 : 1 }}>{saving ? 'Saving…' : 'Save'}</button>
         </div>
       </div>
 
       <label style={{ display: 'grid', gap: 6, color: '#4b5563', fontSize: 13, fontWeight: 700 }}>
-        CONTENT TITLE
+        DRAFT TITLE
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Add a clear title"
           style={{ width: '100%', boxSizing: 'border-box', padding: '12px 14px', border: '1px solid #d1d5db', borderRadius: 9, color: '#111827', fontSize: 18, fontWeight: 700 }} />
       </label>
