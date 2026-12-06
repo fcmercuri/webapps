@@ -146,9 +146,13 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
       }}>
         {persona.name}
       </h3>
-      <p style={{ color: '#bbb', fontSize: '0.9rem', margin: '0 0 15px 0' }}>
-        Age {persona.age}
-      </p>
+      {(persona.segment || persona.role || persona.decisionRole) && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, margin: '0 0 16px' }}>
+          {[persona.segment, persona.role, persona.decisionRole?.replace(/_/g, ' ')].filter(Boolean).map((label, i) => (
+            <span key={i} style={{ padding: '5px 9px', borderRadius: 999, background: 'rgba(255,217,69,0.08)', border: '1px solid rgba(255,217,69,0.18)', color: '#e8d98b', fontSize: 11, textTransform: 'capitalize' }}>{label}</span>
+          ))}
+        </div>
+      )}
 
       {/* Bio */}
       <p style={{
@@ -196,6 +200,56 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
             <li key={i} style={{ marginBottom: '6px' }}>{pain}</li>
           ))}
         </ul>
+      </div>
+
+      {/* Buyer decision intelligence */}
+      <div style={{ marginTop: 20, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#ffd945', letterSpacing: '0.06em', margin: '0 0 14px' }}>BUYING DECISION INSIGHTS</h4>
+        {persona.jobsToBeDone?.length > 0 && (
+          <div style={{ marginBottom: 14 }}>
+            <h4 style={{ fontSize: 12, color: '#c4b5fd', margin: '0 0 6px' }}>What they are trying to achieve</h4>
+            <ul style={{ margin: 0, paddingLeft: 18, color: '#e0e0e0', fontSize: 13, lineHeight: 1.55 }}>{persona.jobsToBeDone.map((item, i) => <li key={i}>{item}</li>)}</ul>
+          </div>
+        )}
+        {persona.purchaseCriteria?.length > 0 && (
+          <div style={{ marginBottom: 14 }}>
+            <h4 style={{ fontSize: 12, color: '#c4b5fd', margin: '0 0 6px' }}>How they evaluate options</h4>
+            <ul style={{ margin: 0, paddingLeft: 18, color: '#e0e0e0', fontSize: 13, lineHeight: 1.55 }}>{persona.purchaseCriteria.map((item, i) => <li key={i}>{item}</li>)}</ul>
+          </div>
+        )}
+        {persona.buyingTriggers?.length > 0 && (
+          <div style={{ marginBottom: 14 }}>
+            <h4 style={{ fontSize: 12, color: '#c4b5fd', margin: '0 0 6px' }}>What triggers the purchase</h4>
+            <ul style={{ margin: 0, paddingLeft: 18, color: '#e0e0e0', fontSize: 13, lineHeight: 1.55 }}>{persona.buyingTriggers.map((item, i) => <li key={i}>{item}</li>)}</ul>
+          </div>
+        )}
+        {persona.objections?.length > 0 && (
+          <div style={{ marginBottom: 14 }}>
+            <h4 style={{ fontSize: 12, color: '#c4b5fd', margin: '0 0 6px' }}>Why they might hesitate</h4>
+            <ul style={{ margin: 0, paddingLeft: 18, color: '#e0e0e0', fontSize: 13, lineHeight: 1.55 }}>{persona.objections.map((item, i) => <li key={i}>{item}</li>)}</ul>
+          </div>
+        )}
+        {persona.messagingAngle && (
+          <div style={{ marginBottom: 14, padding: 12, borderRadius: 10, background: 'rgba(255,217,69,0.06)', border: '1px solid rgba(255,217,69,0.16)' }}>
+            <h4 style={{ fontSize: 12, color: '#ffd945', margin: '0 0 5px' }}>Messaging opportunity</h4>
+            <p style={{ margin: 0, color: '#e5e7eb', fontSize: 13, lineHeight: 1.55 }}>{persona.messagingAngle}</p>
+          </div>
+        )}
+        {(persona.fitEvidence || persona.urgencyEvidence || persona.authorityEvidence || persona.triggerEvidence) && (
+          <details style={{ marginTop: 12, color: '#cbd5e1' }}>
+            <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>View research evidence & confidence</summary>
+            <div style={{ display: 'grid', gap: 9, marginTop: 10, fontSize: 12, lineHeight: 1.5 }}>
+              {persona.confidenceLevel && <div><strong style={{ color: '#ffd945' }}>Confidence:</strong> {persona.confidenceLevel}</div>}
+              {persona.industrySpecificContext && <div><strong style={{ color: '#ffd945' }}>Industry context:</strong> {persona.industrySpecificContext}</div>}
+              {persona.fitEvidence && <div><strong style={{ color: '#ffd945' }}>Offer fit:</strong> {persona.fitEvidence}</div>}
+              {persona.urgencyEvidence && <div><strong style={{ color: '#ffd945' }}>Urgency:</strong> {persona.urgencyEvidence}</div>}
+              {persona.authorityEvidence && <div><strong style={{ color: '#ffd945' }}>Decision authority:</strong> {persona.authorityEvidence}</div>}
+              {persona.triggerEvidence && <div><strong style={{ color: '#ffd945' }}>Buying trigger:</strong> {persona.triggerEvidence}</div>}
+              {persona.websiteEvidence?.length > 0 && <div><strong style={{ color: '#ffd945' }}>Website evidence:</strong><ul style={{ margin: '5px 0 0', paddingLeft: 18 }}>{persona.websiteEvidence.map((item, i) => <li key={i}>{item.evidence}{item.inference ? ` Suggests: ${item.inference}` : ''}</li>)}</ul></div>}
+              {persona.evidenceLimitations?.length > 0 && <div><strong style={{ color: '#ffd945' }}>Limitations:</strong><ul style={{ margin: '5px 0 0', paddingLeft: 18 }}>{persona.evidenceLimitations.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+            </div>
+          </details>
+        )}
       </div>
 
       {/* Action Button */}
