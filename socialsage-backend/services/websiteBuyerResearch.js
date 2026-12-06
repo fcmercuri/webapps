@@ -57,7 +57,8 @@ RETURN THIS JSON OBJECT:
     "customerProblems": ["problems the offer appears designed to solve"],
     "positioning": "How the business presents its differentiation",
     "evidencePages": [{"url":"source page URL","supports":"what this page evidences"}],
-    "unknowns": ["important information the site does not establish"],\n    "competitorLandscape": [{"competitorName":"Verified competitor name","websiteUrl":"Competitor homepage URL","buyerAdvantage":"Specific evidenced strength relevant to this buyer","sourceUrls":["Independent source URL"]}]
+    "unknowns": ["important information the site does not establish"],
+    "competitorLandscape": [{"competitorName":"Verified competitor name","websiteUrl":"Competitor homepage URL","buyerAdvantage":"Specific evidenced strength relevant to this buyer","sourceUrls":["Independent source URL"]}]
   },
   "personas": [
     {
@@ -86,7 +87,10 @@ RETURN THIS JSON OBJECT:
       "authorityEvidence": "How this buyer influences or decides",
       "triggerEvidence": "Evidence for a trigger, or explicitly that none is visible",
       "confidenceLevel": "high | medium | low",
-      "evidenceLimitations": ["what cannot be concluded from the website"],\n      "decisionToMake": "The concrete choice this buyer is trying to make",\n      "missingInformation": ["Information needed to make that choice that is absent or unclear on this website"],\n      "competitorAdvantages": ["A competitor advantage relevant to this buyer, only where supported by cited evidence"],\n      "pageImprovementPriorities": [{"pageTitle":"Exact supplied page title","url":"Exact supplied page URL","issue":"Observed content or decision-support gap","buyerImpact":"How this gap may increase buyer uncertainty","recommendedChange":"Specific change to the page","priority":"high | medium | low","evidence":"What on the page supports this diagnosis"}]
+      "evidenceLimitations": ["what cannot be concluded from the website"],
+      "decisionToMake": "The concrete choice this buyer is trying to make",\n      "missingInformation": ["Information needed to make that choice that is absent or unclear on this website],
+      "competitorAdvantages": ["A competitor advantage relevant to this buyer, only where supported by cited evidence],
+      "pageImprovementPriorities": [{"pageTitle":"Exact supplied page title","url":"Exact supplied page URL","issue":"Observed content or decision-support gap","buyerImpact":"How this gap may increase buyer uncertainty","recommendedChange":"Specific change to the page","priority":"high | medium | low","evidence":"What on the page supports this diagnosis"}]
     }
   ]
 }
