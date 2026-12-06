@@ -53,8 +53,8 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
         </div>
 
         <div style={{ fontSize: '3rem', marginBottom: '15px' }}>👤</div>
-        <h3 style={{ margin: '0 0 8px 0', fontSize: '1.3rem', fontWeight: 700 }}>Premium Persona</h3>
-        <p style={{ color: '#bbb', fontSize: '0.9rem', margin: 0 }}>Unlock deeper segmentation</p>
+        <h3 style={{ margin: '0 0 8px 0', fontSize: '1.3rem', fontWeight: 700 }}>Enhanced buyer profile</h3>
+        <p style={{ color: '#bbb', fontSize: '0.9rem', margin: 0 }}>Explore richer buyer context</p>
       </motion.div>
     );
   }
@@ -62,7 +62,7 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
   const score = persona.conversionScore ?? 0;
   const roundedScore = Math.round(score);
   const level =
-    score >= 70 ? 'Hot lead' : score >= 40 ? 'Warm lead' : 'Cold lead';
+    score >= 70 ? 'Higher-priority hypothesis' : score >= 40 ? 'Mid-priority hypothesis' : 'Lower-priority hypothesis';
   const levelColor =
     score >= 70 ? '#22c55e' : score >= 40 ? '#eab308' : '#38bdf8';
 
@@ -120,7 +120,7 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
               marginBottom: 6
             }}
           >
-            Score: <span style={{ color: '#ffd945' }}>{roundedScore}</span>/100
+            Opportunity signal: <span style={{ color: '#ffd945' }}>{roundedScore}</span>/100
           </div>
           <div
             style={{
@@ -189,7 +189,7 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
           letterSpacing: '0.5px',
           margin: '0 0 10px 0'
         }}>
-          Pain Points
+          Barriers & concerns
         </h4>
         <ul style={{ margin: 0, paddingLeft: '20px', color: '#e0e0e0', fontSize: '0.9rem' }}>
           {persona.painPoints?.map((pain, i) => (
@@ -215,7 +215,7 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
           cursor: 'pointer'
         }}
       >
-        Generate Content Ideas →
+        Explore decision prompts →
       </motion.button>
     </motion.div>
   );
