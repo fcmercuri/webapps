@@ -572,7 +572,7 @@ app.post('/api/personas/generate', authenticateToken, async (req, res) => {
     let websitePages = [];
     if (websiteUrl && websiteUrl.trim()) {
       try {
-        const entered = websiteUrl.trim().match(/^https?:\\/\\//i) ? websiteUrl.trim() : 'https://' + websiteUrl.trim();
+        const entered = websiteUrl.trim().match(/^https?:\/\//i) ? websiteUrl.trim() : 'https://' + websiteUrl.trim();
         const parsed = new URL(entered);
         normalizedWebsiteUrl = parsed.href;
         websitePages = await crawlBusinessWebsite(normalizedWebsiteUrl);
@@ -581,7 +581,7 @@ app.post('/api/personas/generate', authenticateToken, async (req, res) => {
 URL: ${page.url}
 META DESCRIPTION: ${page.description || 'Not provided'}
 CONTENT: ${page.text}`
-        ).join('\\n\\n').slice(0, 26000);
+        ).join('\n\n').slice(0, 26000);
       } catch (siteErr) {
         console.warn('Website analysis unavailable:', normalizedWebsiteUrl || websiteUrl, siteErr.message);
         return res.status(422).json({ error: 'We could not analyse that website. Check that it is public and try again, or continue without a website.', details: siteErr.message });
