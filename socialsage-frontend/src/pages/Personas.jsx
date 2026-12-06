@@ -96,7 +96,7 @@ export default function Personas() {
             These profiles are AI-generated hypotheses informed by your public website and selected industry. Opportunity scores are directional prioritisation signals, not measured conversion rates.
           </p>
 
-          {loading && <p style={{ color: "#bbb" }}>Loading personas…</p>
+          {loading && <p style={{ color: "#bbb" }}>Loading personas…</p>}
 
           {error && (
             <div
