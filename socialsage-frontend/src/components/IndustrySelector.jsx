@@ -27,6 +27,10 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
     setWebsiteError('');
     const enteredWebsite = websiteUrl.trim();
     let normalizedWebsite = '';
+    if (!enteredWebsite) {
+      setWebsiteError('Add your business website so we can ground the buyer profiles in your actual offer.');
+      return;
+    }
     if (enteredWebsite) {
       const candidate = /^https?:\/\//i.test(enteredWebsite) ? enteredWebsite : 'https://' + enteredWebsite;
       try {
