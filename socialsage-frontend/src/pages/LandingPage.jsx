@@ -1,9 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import NavigationBar from "../components/NavigationBar";
-import Footer from '../components/Footer';
-import PersonaTryDemo from "../components/PersonaTryDemo";
 
 // --- Cookie Consent Banner ---
 function USCookieConsent() {
@@ -30,56 +27,6 @@ function USCookieConsent() {
 export default function LandingPage() {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "{}");
-  const personaCaption = "Build a buyer persona set that feels like your real customers.";
-  const [typedPersonaCaption, setTypedPersonaCaption] = useState("");
-  const [typedBrand, setTypedBrand] = useState("");
-  useEffect(() => {
-    const brands = ["Notion", "HubSpot", "Shopify", "Salesforce", "Canva", "Monday.com"];
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTypedBrand("Notion");
-      return undefined;
-    }
-    let brandIndex = 0;
-    let characterIndex = 0;
-    let deleting = false;
-    let pause = 0;
-    let timer;
-    const tick = () => {
-      const brand = brands[brandIndex];
-      if (pause > 0) pause -= 1;
-      else if (!deleting) {
-        characterIndex += 1;
-        setTypedBrand(brand.slice(0, characterIndex));
-        if (characterIndex >= brand.length) { deleting = true; pause = 10; }
-      } else {
-        characterIndex -= 1;
-        setTypedBrand(brand.slice(0, characterIndex));
-        if (characterIndex <= 0) {
-          deleting = false;
-          let nextIndex = brandIndex;
-          while (nextIndex === brandIndex) nextIndex = Math.floor(Math.random() * brands.length);
-          brandIndex = nextIndex;
-        }
-      }
-      timer = window.setTimeout(tick, deleting ? 65 : 115);
-    };
-    timer = window.setTimeout(tick, 350);
-    return () => window.clearTimeout(timer);
-  }, []);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTypedPersonaCaption(personaCaption);
-      return;
-    }
-    let i = 0;
-    const timer = setInterval(() => {
-      i += 1;
-      setTypedPersonaCaption(personaCaption.slice(0, i));
-      if (i >= personaCaption.length) clearInterval(timer);
-    }, 40);
-    return () => clearInterval(timer);
-  }, []);
-
   async function handleUpgrade(priceId) {
     if (!user?.email) {
       localStorage.setItem('upgradePriceId', priceId);
@@ -97,85 +44,7 @@ export default function LandingPage() {
 
 
 
-  const cards = [
-    {
-      title: "AI Persona Builder",
-      desc: "Create customer avatars, generate AI bios, lead score, and unlock segments with a click",
-      expandedContent: [
-        "✓ Generate detailed customer personas per industry instantly",
-        "✓ AI-powered demographics, psychographics, goals, and pain points",
-        "✓ Premium personas with advanced behavioral insights",
-        "✓ Export personas to CSV or integrate with your CRM",
-        "✓ Customizable persona templates for any niche"
-      ]
-    },
-    {
-      title: "Topic Prompts Generator",
-      desc: "Get trending content ideas based on synthetic queries and LLM prompts",
-      expandedContent: [
-        "✓ Real-time trending topics from AI search queries",
-        "✓ Discover what your customers are asking ChatGPT & Perplexity",
-        "✓ Synthetic persona queries reveal hidden demand",
-        "✓ Turn insights into viral content angles",
-        "✓ Track topic performance and engagement metrics"
-      ]
-    },
-    {
-      title: "Instant Content Briefs",
-      desc: "AI-powered copy and post outlines tailored to your niche and always fresh",
-      expandedContent: [
-        "✓ Generate 1,000-1,500 word conversion-ready copy in seconds",
-        "✓ SEO blog posts, social captions, email sequences, FAQs, and schema markup",
-        "✓ Content personalized to each persona's needs",
-        "✓ One-click regeneration with different angles",
-        "✓ Save, edit, and export to your favorite tools"
-      ]
-    }
-  ];
-
   const [openFaq, setOpenFaq] = useState(null);
-  const [hovered, setHovered] = useState(null);
-  const [expanded, setExpanded] = useState(null);
-  const [selectedPlan, setSelectedPlan] = useState(1);
-  
-
-  const step1Ref = useRef(null);
-  const step2Ref = useRef(null);
-  const step3Ref = useRef(null);
-  const step4Ref = useRef(null);
-  const personaTitleRef = useRef(null);
-  const personaTitleInView = useInView(personaTitleRef, { once: true, margin: "-40px" });
-  const caseMetricsRef = useRef(null);
-  const caseMetricsInView = useInView(caseMetricsRef, { once: true, margin: "-80px" });
-  const [caseMetricCounts, setCaseMetricCounts] = useState([0, 0, 0, 0]);
-
-  useEffect(() => {
-    if (!caseMetricsInView) return undefined;
-    const targets = [3, 68, 41, 5];
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reduceMotion) {
-      setCaseMetricCounts(targets);
-      return undefined;
-    }
-    let frame;
-    const duration = 1600;
-    let startTime;
-    const animate = (timestamp) => {
-      if (startTime === undefined) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCaseMetricCounts(targets.map((target) => Math.round(target * eased)));
-      if (progress < 1) frame = window.requestAnimationFrame(animate);
-    };
-    frame = window.requestAnimationFrame(animate);
-    return () => window.cancelAnimationFrame(frame);
-  }, [caseMetricsInView]);
-
-  const step1InView = useInView(step1Ref, { once: false, margin: "-100px" });
-  const step2InView = useInView(step2Ref, { once: false, margin: "-100px" });
-  const step3InView = useInView(step3Ref, { once: false, margin: "-100px" });
-  const step4InView = useInView(step4Ref, { once: false, margin: "-100px" });
-
   const faqItems = [
     {
       question: "What does sAInthetic do?",
