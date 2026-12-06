@@ -135,7 +135,10 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
   };
 
   const personas = parsed.personas.map((p, index) => {
-    if (!p.name || !p.bio || asList(p.goals).length < 2 || asList(p.painPoints).length < 2) {\n      throw new Error(`Buyer profile ${index + 1} is missing its segment name, explanation, goals or pain points`);\n    }\n    const fitScore = clamp(p.fitScore);
+    if (!p.name || !p.bio || asList(p.goals).length < 2 || asList(p.painPoints).length < 2) {
+      throw new Error(`Buyer profile ${index + 1} is missing its segment name, explanation, goals or pain points`);
+    }
+    const fitScore = clamp(p.fitScore);
     const urgencyScore = clamp(p.urgencyScore);
     const authorityScore = clamp(p.authorityScore);
     const triggerScore = clamp(p.triggerScore);
