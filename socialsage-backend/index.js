@@ -1010,7 +1010,7 @@ app.post('/api/content/generate', authenticateToken, async (req, res) => {
     const relevantInternalPages = (prompt.relevantPages || []).filter(page => {
       try {
         const parsed = new URL(page.url, persona.websiteUrl);
-        return parsed.protocol === 'https:' && parsed.origin === siteOrigin && evidencedUrls.has(parsed.href);
+        return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === siteOrigin && evidencedUrls.has(parsed.href);
       } catch (_) { return false; }
     });
     const internalLinkContext = relevantInternalPages.length
