@@ -4,7 +4,7 @@ const asList = (value, max = 6) => Array.isArray(value)
   : [];
 
 function extractJson(raw) {
-  const text = String(raw || '').replace(/^﻿/, '').trim();
+  const text = String(raw || '').replace(/^\\uFEFF/, '').trim();
   try { return JSON.parse(text); } catch (_) {}
   const objectStart = text.indexOf('{');
   const objectEnd = text.lastIndexOf('}');
@@ -103,7 +103,7 @@ REQUIREMENTS:
   return { systemPrompt, userPrompt };
 }
 
-function normaliseBuyerResearch(raw, { industry, websiteUrl }) {
+function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [] }) {
   const parsed = typeof raw === 'string' ? extractJson(raw) : raw;
   if (!parsed || !parsed.businessProfile || !Array.isArray(parsed.personas)) {
     throw new Error('Research response must include businessProfile and personas');
@@ -112,7 +112,7 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl }) {
     throw new Error('Research response must contain exactly four distinct buyer profiles');
   }
 
-  const profile = parsed.businessProfile;
+  const allowedUrls = new Set([websiteUrl, ...allowedPageUrls]);\n  const safeEvidenceUrl = (value) => allowedUrls.has(String(value || '')) ? String(value) : websiteUrl;\n  const profile = parsed.businessProfile;
   const businessProfile = {
     businessName: String(profile.businessName || 'Unknown').slice(0, 160),
     selectedIndustry: industry,
@@ -133,7 +133,7 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl }) {
   };
 
   const personas = parsed.personas.map((p, index) => {
-    const fitScore = clamp(p.fitScore);
+    if (!p.name || !p.bio || asList(p.goals).length < 2 || asList(p.painPoints).length < 2) {\n      throw new Error(`Buyer profile ${index + 1} is missing its segment name, explanation, goals or pain points`);\n    }\n    const fitScore = clamp(p.fitScore);
     const urgencyScore = clamp(p.urgencyScore);
     const authorityScore = clamp(p.authorityScore);
     const triggerScore = clamp(p.triggerScore);
