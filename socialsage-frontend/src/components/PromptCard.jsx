@@ -96,7 +96,7 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
           marginTop: '8px'
         }}
       >
-        {isGenerating ? 'Creating content...' : 'Generate this content →'}
+        {isGenerating ? 'Building draft…' : 'Create messaging draft →'}
       </motion.button>
     </motion.div>
   );
