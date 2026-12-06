@@ -375,20 +375,21 @@ export default function Prompts() {
 
                   {p.description && (
                     <>
-                    <div style={{ fontSize: 11, color: "#9ca3af", fontWeight: 700, letterSpacing: "0.08em", margin: "10px 0 6px" }}>SUGGESTED CONTENT / COPY BRIEF</div>
-                    <p
-                      style={{
-                        fontSize: 12,
-                        color: "#9ca3af",
-                        margin: 0,
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      {p.description}
-                    </p>
+                      <div style={{ fontSize: 11, color: "#9ca3af", fontWeight: 700, letterSpacing: "0.08em", margin: "10px 0 6px" }}>SUGGESTED CONTENT / COPY BRIEF</div>
+                      <p
+                        style={{
+                          fontSize: 12,
+                          color: "#9ca3af",
+                          margin: 0,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {p.description}
+                      </p>
+                    </>
                   )}
 
-                  {p.focusKeyword && (
+                  {(p.focusArea || p.focusKeyword) && (
                     <div
                       style={{
                         marginTop: 6,
@@ -398,7 +399,7 @@ export default function Prompts() {
                     >
                       Focus Area:{" "}
                       <span style={{ color: "#ffd945" }}>
-                        {p.focusKeyword}
+                        {p.focusArea || p.focusKeyword}
                       </span>
                     </div>
                   )}
