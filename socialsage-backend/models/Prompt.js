@@ -12,6 +12,13 @@ const promptSchema = new mongoose.Schema({
   contentNeeded: { type: String },
   relevantProducts: [{ type: String }],
   relevantPages: [{ pageTitle: { type: String }, url: { type: String } }],
+  decisionToMake: { type: String },
+  informationGap: { type: String },
+  competitorComparison: [{ competitorName: String, advantage: String, buyerImpact: String, sourceUrls: [String] }],
+  pageImprovements: [{ pageTitle: String, url: String, issue: String, buyerImpact: String, recommendedChange: String, priority: String }],
+  contentToAddress: { type: String },
+  measurementPlan: [{ type: String }],
+  evidenceLimitations: [{ type: String }],
   personaId: { type: mongoose.Schema.Types.ObjectId, ref: 'Persona' },
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
   createdAt: { type: Date, default: Date.now }
