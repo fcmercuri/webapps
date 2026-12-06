@@ -203,7 +203,7 @@ export default function Dashboard() {
             <div>
               <div className="workspace-eyebrow">YOUR WORKSPACE</div>
               <h1>Good {new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}, {firstName} <span>✦</span></h1>
-              <p>Turn customer insight into marketing growth.</p>
+              <p>Understand the decision behind the purchase — then decide what to improve.</p>
             </div>
             <div className="workspace-topbar-actions">
               <span className="workspace-plan-pill">{planLabel} PLAN</span>
@@ -213,9 +213,9 @@ export default function Dashboard() {
 
           <section className="dashboard-welcome-hero">
             <div className="welcome-hero-copy">
-              <div className="welcome-hero-kicker"><span>✦</span> BUYER INTELLIGENCE WORKSPACE</div>
-              <h2>Create buyer intelligence<br className="desktop-break" /> in minutes.</h2>
-              <p>Understand your buyers, uncover what they care about and find the content opportunities that move them to act.</p>
+              <div className="welcome-hero-kicker"><span>✦</span> BUYER DECISION WORKSPACE</div>
+              <h2>Understand the choice<br className="desktop-break" /> your buyer is making.</h2>
+              <p>Build a working view of your audience, the priorities and objections shaping their choices, and the messages worth testing next.</p>
               <a href="#new-analysis" className="welcome-hero-button">Start a new analysis <span>→</span></a>
             </div>
             <div className="welcome-hero-art" aria-hidden="true">
@@ -224,24 +224,24 @@ export default function Dashboard() {
               <div className="hero-art-card hero-art-card-main">
                 <div className="hero-art-avatar">◎</div>
                 <div className="hero-art-lines"><i></i><i></i><i></i></div>
-                <div className="hero-art-tag">BUYER PROFILE</div>
+                <div className="hero-art-tag">BUYER DECISION PROFILE</div>
               </div>
-              <div className="hero-art-card hero-art-card-chart"><span>↗</span><strong>+38%</strong><small>Content opportunity</small><div className="hero-art-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div className="hero-art-card hero-art-card-chart"><span>↗</span><strong>NEXT</strong><small>Priority to investigate</small><div className="hero-art-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
               <div className="hero-art-spark">✦</div>
             </div>
           </section>
 
           <section className="dashboard-metrics-grid" aria-label="Workspace overview">
-            <div className="dashboard-metric-card"><span className="metric-icon">♙</span><div><strong>{personas.length}</strong><span>Buyer personas</span></div></div>
-            <div className="dashboard-metric-card"><span className="metric-icon">⌕</span><div><strong>{personas.length ? "Ready" : "—"}</strong><span>Audience insights</span></div></div>
-            <div className="dashboard-metric-card"><span className="metric-icon">✧</span><div><strong>{personas.length ? "Explore" : "Next step"}</strong><span>Content opportunities</span></div></div>
+            <div className="dashboard-metric-card"><span className="metric-icon">♙</span><div><strong>{personas.length}</strong><span>Buyer profiles</span></div></div>
+            <div className="dashboard-metric-card"><span className="metric-icon">⌕</span><div><strong>{personas.length ? "Ready" : "—"}</strong><span>Profile hypotheses</span></div></div>
+            <div className="dashboard-metric-card"><span className="metric-icon">✧</span><div><strong>{personas.length ? "Explore" : "Next step"}</strong><span>Messaging actions</span></div></div>
           </section>
 
           {error && <div className="dashboard-error-message">{error}</div>}
 
           <section className="dashboard-section-block">
             <div className="dashboard-section-heading">
-              <div><h2>Your latest analyses</h2><p>Pick up where you left off.</p></div>
+              <div><h2>Your buyer profiles</h2><p>Continue exploring the audiences you've analysed.</p></div>
               {personas.length > 0 && <a href="/personas">View all <span>→</span></a>}
             </div>
             {recentPersonas.length > 0 ? (
@@ -257,23 +257,23 @@ export default function Dashboard() {
             ) : (
               <div className="dashboard-empty-state">
                 <div className="empty-state-icon">✦</div>
-                <div><strong>Your first buyer insight starts here</strong><p>Choose your industry below to generate your first buyer personas.</p></div>
+                <div><strong>Start with your market</strong><p>Choose an industry and add your website to generate an initial set of buyer profiles.</p></div>
               </div>
             )}
           </section>
 
           <section className="dashboard-section-block dashboard-quick-actions">
-            <div className="dashboard-section-heading"><div><h2>Explore your workspace</h2><p>Move from understanding buyers to creating better content.</p></div></div>
+            <div className="dashboard-section-heading"><div><h2>Explore the decision journey</h2><p>Move from audience hypotheses to research prompts and messaging drafts.</p></div></div>
             <div className="quick-action-grid">
-              <a href="/personas" className="quick-action-card"><span className="quick-action-icon">♙</span><span className="quick-action-arrow">↗</span><strong>Buyer personas</strong><small>Understand your ideal customers</small></a>
-              <a href="/prompts" className="quick-action-card"><span className="quick-action-icon">⌕</span><span className="quick-action-arrow">↗</span><strong>Customer questions</strong><small>Discover what buyers want to know</small></a>
-              <a href="/content" className="quick-action-card"><span className="quick-action-icon">✧</span><span className="quick-action-arrow">↗</span><strong>Content opportunities</strong><small>Turn insights into useful content</small></a>
+              <a href="/personas" className="quick-action-card"><span className="quick-action-icon">♙</span><span className="quick-action-arrow">↗</span><strong>Buyer profiles</strong><small>Explore the needs, goals and barriers of likely buyers</small></a>
+              <a href="/prompts" className="quick-action-card"><span className="quick-action-icon">⌕</span><span className="quick-action-arrow">↗</span><strong>Buyer research prompts</strong><small>Create questions to investigate buyer priorities and objections</small></a>
+              <a href="/content" className="quick-action-card"><span className="quick-action-icon">✧</span><span className="quick-action-arrow">↗</span><strong>Messaging & content</strong><small>Develop drafts around buyer needs and decision barriers</small></a>
             </div>
           </section>
 
           <section className="dashboard-section-block new-analysis-section" id="new-analysis">
             <div className="dashboard-section-heading">
-              <div><div className="workspace-eyebrow">GET STARTED</div><h2>Create a new analysis</h2><p>Choose the market you want to understand. We'll build your buyer profiles around it.</p></div>
+              <div><div className="workspace-eyebrow">GET STARTED</div><h2>Start a buyer decision analysis</h2><p>Choose an industry and provide your website. sAInthetic will use public website information to generate initial buyer-profile hypotheses.</p></div>
               <button type="button" className="language-switch" onClick={() => setLanguage(prev => prev === "en" ? "it" : "en")}>Language: {language === "en" ? "English" : "Italiano"}</button>
             </div>
             <IndustrySelector onSelect={handleIndustrySelect} currentIndustry={user?.industry} />
@@ -292,15 +292,15 @@ export default function Dashboard() {
             <section id="selected-persona-workspace" className="dashboard-section-block" style={{ marginTop: 40, scrollMarginTop: 28 }}>
               <div className="dashboard-section-heading">
                 <div>
-                  <div className="workspace-eyebrow">SELECTED BUYER PERSONA</div>
-                  <h2>Explore insights for {selectedPersona.name}</h2>
-                  <p>Customer questions and content angles generated from this buyer profile.</p>
+                  <div className="workspace-eyebrow">SELECTED BUYER PROFILE</div>
+                  <h2>Explore the profile of {selectedPersona.name}</h2>
+                  <p>AI-generated research prompts and content angles based on this profile — hypotheses to validate, not customer interview data.</p>
                 </div>
               </div>
               {prompts.length > 0 ? (
                 <div className="dashboard-prompts-layout">
                   <div>
-                    <h3 className="dashboard-subsection-title">Customer questions & content ideas</h3>
+                    <h3 className="dashboard-subsection-title">Research prompts & messaging angles</h3>
                     <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
                       {prompts.map(prompt => <PromptCard key={prompt._id} prompt={prompt} onGenerate={handleGenerateContent} isGenerating={generatingPromptId === prompt._id} loading={!!generatingPromptId && generatingPromptId !== prompt._id} />)}
                     </div>
@@ -310,7 +310,7 @@ export default function Dashboard() {
               ) : (
                 <div className="dashboard-empty-state">
                   <div className="empty-state-icon">✦</div>
-                  <div><strong>No customer questions available yet</strong><p>Try generating this persona's insights again, or choose another buyer persona.</p></div>
+                  <div><strong>No research prompts available yet</strong><p>Try generating this persona's insights again, or choose another buyer persona.</p></div>
                 </div>
               )}
             </section>
