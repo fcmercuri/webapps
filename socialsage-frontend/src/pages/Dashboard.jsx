@@ -203,7 +203,7 @@ export default function Dashboard() {
             <div>
               <div className="workspace-eyebrow">YOUR WORKSPACE</div>
               <h1>Good {new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}, {firstName} <span>✦</span></h1>
-              <p>Understand the decision behind the purchase — then decide what to improve.</p>
+              <p>Understand the decision behind the purchase ,  then decide what to improve.</p>
             </div>
             <div className="workspace-topbar-actions">
               <span className="workspace-plan-pill">{planLabel} PLAN</span>
@@ -233,7 +233,7 @@ export default function Dashboard() {
 
           <section className="dashboard-metrics-grid" aria-label="Workspace overview">
             <div className="dashboard-metric-card"><span className="metric-icon">♙</span><div><strong>{personas.length}</strong><span>Buyer profiles</span></div></div>
-            <div className="dashboard-metric-card"><span className="metric-icon">⌕</span><div><strong>{personas.length ? "Ready" : "—"}</strong><span>Profile hypotheses</span></div></div>
+            <div className="dashboard-metric-card"><span className="metric-icon">⌕</span><div><strong>{personas.length ? "Ready" : ", "}</strong><span>Profile hypotheses</span></div></div>
             <div className="dashboard-metric-card"><span className="metric-icon">✧</span><div><strong>{personas.length ? "Explore" : "Next step"}</strong><span>Messaging actions</span></div></div>
           </section>
 
@@ -294,7 +294,7 @@ export default function Dashboard() {
                 <div>
                   <div className="workspace-eyebrow">SELECTED BUYER PROFILE</div>
                   <h2>Explore the profile of {selectedPersona.name}</h2>
-                  <p>AI-generated research prompts and content angles based on this profile — hypotheses to validate, not customer interview data.</p>
+                  <p>AI-generated research prompts and content angles based on this profile ,  hypotheses to validate, not customer interview data.</p>
                 </div>
               </div>
               {prompts.length > 0 ? (
