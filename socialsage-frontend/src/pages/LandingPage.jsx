@@ -178,48 +178,44 @@ export default function LandingPage() {
 
   const faqItems = [
     {
-      question: "What is buyer decision intelligence?",
-      answer: "Persona-driven AI prompts are LLM prompts built around a specific customer persona's goals, pain points, and intent. Instead of using generic prompts, persona-driven prompts guide AI tools to produce content that matches how a real audience thinks, searches, and decides."
+      question: "What does sAInthetic do?",
+      answer: "sAInthetic reviews the public pages on your website and uses your market context to create an initial view of the buyers you may need to persuade. It generates structured buyer profiles, research prompts and messaging drafts to help you investigate what matters before a purchase."
     },
     {
-      question: "How is sAInthetic different from a persona or content generator?",
-      answer: "A persona generator describes a hypothetical customer. A content generator creates copy. sAInthetic focuses on the decision between considering and choosing: what buyers need to believe, where your case is weaker or unclear, and what to address. Findings should be labelled as website evidence, competitor evidence or AI-generated hypotheses—not presented as verified customer research."
+      question: "What makes sAInthetic different from a persona generator?",
+      answer: "A traditional persona describes an audience. sAInthetic uses buyer profiles as a starting point for a wider decision-focused workflow: identify likely priorities, create questions to investigate objections and turn the resulting hypotheses into clearer messaging and content drafts."
     },
     {
-      question: "What information does sAInthetic use?",
-      answer: (<>sAInthetic uses AI to synthesize personas based on:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Industry context</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Role-specific goals and pain points</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Common customer behaviors and intent patterns</span></>)
+      question: "Does sAInthetic use my actual customer interviews or CRM data?",
+      answer: "No. The current analysis uses publicly available information from your website, the industry you select and AI reasoning. It does not access private customer records, CRM data or customer interviews."
     },
     {
-      question: "Are the findings based on real customer research?",
-      answer: "No. The initial analysis uses publicly available website information and AI reasoning. It does not interview your customers or access private customer records. We distinguish observable website evidence from hypotheses that should be validated with real customers."
+      question: "Are the buyer insights verified?",
+      answer: "No. Website details can be observed from the pages available to the analysis. Buyer priorities, motivations and objections are AI-generated hypotheses, not verified customer findings or measured conversion data. Use the research prompts to test them with customers, prospects and sales teams."
     },
     {
-      question: "Can I use sAInthetic with ChatGPT or other LLMs?",
-      answer: "Yes. sAInthetic generates ready-to-use prompts that work with popular LLMs like ChatGPT and similar AI tools. You can copy prompts directly or adapt them to your existing AI workflows."
+      question: "Does sAInthetic compare my website with competitors?",
+      answer: "The current product does not run a verified competitor audit or independently collect competitor evidence. It helps you frame the buyer decision and identify questions to investigate. Do not treat generated hypotheses as a factual competitor comparison."
     },
     {
-      question: "Who is sAInthetic built for?",
-      answer: (<>sAInthetic is made for:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; SaaS founders</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Marketing teams</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Content strategists</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Product marketers</span></>)
-    },
-    {
-      question: "Is there a free plan available?",
-      answer: (<>Yes. The free plan lets you:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Generate 1 AI persona</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Access a limited set of prompts and content ideas</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Test persona-driven prompt workflows</span></>)
-    },
-    {
-      question: "Is my data safe?",
-      answer: "Yes. sAInthetic does not require sensitive customer data to generate personas or prompts. Any inputs you provide are used only to improve your experience and are not shared."
-    },
-    {
-      question: "We already know our ideal customer. Why use sAInthetic?",
-      answer: "Knowing who you target is only part of the picture. sAInthetic is intended to help you examine how that buyer evaluates options, what they need to see before choosing, and whether your website makes the case clearly against alternatives."
-    },
-    {
-      question: "Does sAInthetic show what real customers think?",
-      answer: "It does not claim to know what individual customers think. It analyses public website material and generates clearly labelled hypotheses about buyer needs and decision barriers. Those hypotheses need validation against customer interviews, sales conversations or behavioural data."
+      question: "What can I create with sAInthetic?",
+      answer: "You can generate structured buyer profiles, research prompts for exploring priorities and objections, and content drafts based on the selected profile and prompt."
     },
     {
       question: "Who is sAInthetic for?",
-      answer: "For founders, product marketers and growth teams who need to sharpen positioning, improve key website pages and understand how their offer compares with the alternatives buyers consider."
+      answer: "It is designed for founders, growth marketers, product marketers and small marketing teams who want to make their positioning and website messaging more relevant to the decisions buyers face."
+    },
+    {
+      question: "Can I use the research prompts with ChatGPT or other AI tools?",
+      answer: "Yes. You can copy the prompts into ChatGPT or another AI tool to explore the questions further. The prompts are starting points for research, not proof of what real customers have asked."
+    },
+    {
+      question: "Is there a free plan?",
+      answer: "Yes. The free plan lets you try the buyer-profile workflow with a limited number of research prompts and content ideas. You can create an account without entering payment details."
+    },
+    {
+      question: "Do I need to upload customer data?",
+      answer: "No. You can start with your public website and selected industry. Do not upload confidential or sensitive customer information unless you have checked that it is appropriate for your organisation and the service."
     }
   ];
 
@@ -3064,420 +3060,194 @@ export default function LandingPage() {
         }
       `}</style>
 
-      <div
-        style={{ flex: 1, background: "linear-gradient(135deg, #0b0b0b 84%, #261e45 100%)", overflow: "hidden" }}
-        onMouseMove={(e) => {
-          document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
-          document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
-        }}
-      >
-        {/* BG Effects */}
-        <div style={{ position: "fixed", top: -145, left: -100, width: 520, height: 320, background: "radial-gradient(ellipse at 40% 60%, #ffd94533 0%, transparent 73%)", zIndex: 0, filter: "blur(76px)" }} />
-        <div style={{ position: "fixed", bottom: -180, right: -130, width: 530, height: 350, background: "radial-gradient(circle at 60% 18%, #7b7bad33 0%, transparent 77%)", zIndex: 0, filter: "blur(99px)" }} />
 
-        {/* ============ HERO ============ */}
-                {/* Reference-matched hero, feature summary, social proof and pricing */}
-        <section className="sainthetic-reference-top">
-          <header id="hero" className="reference-hero">
-            <div className="reference-hero-copy">
-              <div className="reference-eyebrow"><span>⚡</span> Buyer decision intelligence for growing businesses</div>
-              <h1>See why buyers choose.<br/>Find where you lose them.<br/><span>Know what to fix next.</span></h1>
-              <p className="reference-subtitle">sAInthetic analyses your website and the alternatives buyers may consider to map the decision: what matters to customers, which objections remain unanswered, where competitors make a stronger case, and which gaps your business can address. Turn that diagnosis into a prioritised action plan.</p>
-              <div className="reference-actions">
-                <a className="reference-primary" href="/register">Analyse my buyer decision gaps <span>→</span></a>
-                <a className="reference-secondary" href="#try-persona">See how the analysis works <span className="preview-arrow" aria-hidden="true">→</span></a>
+      <div style={{ flex: 1, background: "linear-gradient(135deg, #0b0b0b 84%, #261e45 100%)", overflow: "hidden" }}>
+        <div style={{ position: "fixed", top: -145, left: -100, width: 520, height: 320, background: "radial-gradient(ellipse at 40% 60%, #ffd94533 0%, transparent 73%)", zIndex: 0, filter: "blur(76px)", pointerEvents: "none" }} />
+        <div style={{ position: "fixed", bottom: -180, right: -130, width: 530, height: 350, background: "radial-gradient(circle at 60% 18%, #7b7bad33 0%, transparent 77%)", zIndex: 0, filter: "blur(99px)", pointerEvents: "none" }} />
+
+        <main className="bd-page">
+          <header id="hero" className="bd-hero">
+            <div>
+              <div className="bd-eyebrow">Buyer decision intelligence</div>
+              <h1>Your website tells buyers what you sell. <span>Does it show them why to choose you?</span></h1>
+              <p className="bd-lede">sAInthetic turns your public website and market context into a practical first-pass view of the buyer decision: the people you may need to persuade, what they may care about, the questions and objections to investigate, and how to turn those hypotheses into clearer messaging.</p>
+              <div className="bd-actions">
+                <a className="bd-primary" href="/register">Build my buyer decision brief <span>→</span></a>
+                <a className="bd-secondary" href="#how-it-works">See how it works <span>↓</span></a>
               </div>
-              <div className="reference-reassurance"><span>✓&nbsp; Free plan available</span><span>✓&nbsp; No credit card</span><span>✓&nbsp; Cancel anytime</span><span>✓&nbsp; Setup in 60 sec</span></div>
+              <div className="bd-reassurance">
+                <span>Starts with your public website</span>
+                <span>AI hypotheses clearly labelled</span>
+                <span>Free plan available</span>
+              </div>
             </div>
-            <div className="reference-visual" aria-label="Illustrative preview of a buyer decision analysis">
-              <div className="reference-app-window">
-                <div className="reference-window-dots"><i></i><i></i><i></i></div>
-                <div className="reference-app-sidebar">
-                  <div className="reference-mini-brand"><span className="mini-logo">●</span> sAInthetic</div>
-                  <div>⌂ &nbsp;Dashboard</div>
-                  <div className="active">♙ &nbsp;Decision Map</div>
-                  <div>◎ &nbsp;Decision Criteria</div>
-                  <div>▣ &nbsp;Competitive Gaps</div>
-                  <div>◷ &nbsp;Action Plan</div>
+
+            <div className="bd-preview" aria-label="Illustrative preview of a buyer decision brief">
+              <div className="bd-preview-top">
+                <strong>sAInthetic / DECISION BRIEF</strong>
+                <span className="bd-preview-label">ILLUSTRATIVE EXAMPLE</span>
+              </div>
+              <div className="bd-preview-body">
+                <h3>What might make a buyer choose?</h3>
+                <p className="bd-preview-sub">Example output for a fictional B2B software business</p>
+                <div className="bd-preview-grid">
+                  <article className="bd-preview-card">
+                    <small>Website evidence</small>
+                    <span className="bd-tag bd-tag-evidence">OBSERVED ON SITE</span>
+                    <strong>What your offer currently communicates</strong>
+                    <p>Product capabilities, audience, benefits and proof points visible on the pages reviewed.</p>
+                  </article>
+                  <article className="bd-preview-card">
+                    <small>Buyer hypothesis</small>
+                    <span className="bd-tag bd-tag-hypothesis">AI-GENERATED</span>
+                    <strong>What may matter before choosing</strong>
+                    <p>Likely priorities such as time to value, ease of adoption, support and return on investment.</p>
+                  </article>
+                  <article className="bd-preview-card">
+                    <small>Questions to investigate</small>
+                    <strong>What could stop the decision?</strong>
+                    <p>Unanswered questions about cost, implementation effort, switching risk or measurable outcomes.</p>
+                  </article>
+                  <article className="bd-preview-card">
+                    <small>Next step</small>
+                    <strong>Turn assumptions into evidence</strong>
+                    <p>Use focused research prompts with customers, prospects and your sales team.</p>
+                  </article>
                 </div>
-                <div className="reference-persona-panel">
-                  <h3>Buyer Decision Map</h3>
-                  <div className="reference-persona-profile">
-                    <div className="reference-persona-avatar" role="img" aria-label="Illustrative male buyer persona portrait" />
-                    <div>
-                      <motion.strong
-                        ref={personaTitleRef}
-                        initial={{ opacity: 0, y: 9, filter: "blur(4px)" }}
-                        animate={personaTitleInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 9, filter: "blur(4px)" }}
-                        transition={{ duration: 1.35, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ display: "inline-block" }}
-                      >The Growth-Minded Marketer</motion.strong>
-                      <motion.div
-                        className="reference-tags"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={personaTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-                        transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      ><span>B2B</span><span>AI Tools</span><span>Growth</span></motion.div>
-                    </div>
-                  </div>
-                  <motion.div
-                    className="reference-question-title"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <span>High-value questions they ask AI</span>
-                    <motion.i
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.65, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </motion.div>
-                  {[
-                    <>How can <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> improve organic acquisition, content productivity and conversion, and how soon could we see results?</>,
-                    <>How does <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> compare with leading alternatives on answer quality, workflow integration, scalability and total cost of ownership?</>,
-                    <>What is the investment case for a lean marketing team, including expected ROI, implementation effort and key adoption risks?</>
-                  ].map((question, index) => (
-                    <motion.div
-                      key={question}
-                      className="reference-question"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.48, delay: 1.05 + index * 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="reference-question-icon">⌕</span><span className="reference-question-copy">{question}</span>
-                    </motion.div>
-                  ))}
-                </div>
+                <div className="bd-preview-foot">Illustrative interface only. Buyer priorities and objections are hypotheses until validated with real customer evidence.</div>
               </div>
             </div>
           </header>
 
-          <section id="features" className="reference-features" aria-label="Product benefits">
-            <article><div className="reference-feature-icon">♧</div><h3>Map the decision</h3><p>Understand buyer triggers,<br/>selection criteria and<br/>purchase objections</p></article>
-            <article><div className="reference-feature-icon">▢</div><h3>Compare alternatives</h3><p>See how your positioning<br/>answers buyer needs versus<br/>the alternatives they consider</p></article>
-            <article><div className="reference-feature-icon">✧</div><h3>Prioritise what to change</h3><p>Turn decision gaps into<br/>specific messaging, page<br/>and content actions</p></article>
-          </section>
-
-          <section className="reference-growth-bar" aria-label="sAInthetic community and illustrative results">
-            <div className="growth-message"><span className="growth-icon">▥</span><strong>Find the gaps between<br/>buyer needs and your case.</strong></div>
-            <div className="growth-count"><strong>Built for marketers</strong><span>who need a clearer view of buyer decisions</span></div>
-            <div className="growth-count growth-savings">
-              <strong>$150<span className="growth-period">/wk</span></strong>
-              <span>illustrative time value saved</span>
-              <small>Based on 5 hours × $30/hour</small>
+          <section className="bd-section">
+            <div className="bd-section-head">
+              <div className="bd-kicker">The problem</div>
+              <h2>Knowing your audience is not the same as understanding their decision.</h2>
+              <p>Most teams can describe their ideal customer. The harder questions are what that buyer needs to believe, what might make them hesitate, and whether the website makes the case clearly.</p>
             </div>
-            <div className="growth-community-proof">
-              <div className="growth-avatars" aria-label="Example customer portraits">
-                <span className="community-avatar-1" aria-hidden="true" />
-                <span className="community-avatar-2" aria-hidden="true" />
-                <span className="community-avatar-3" aria-hidden="true" />
-                <span className="community-avatar-4" aria-hidden="true" />
-              </div>
-              <p className="growth-avatars-caption" aria-label={personaCaption}><span>{typedPersonaCaption}</span><span className="growth-typing-caret" aria-hidden="true" /></p>
+            <div className="bd-card-grid">
+              <article className="bd-card"><div className="bd-card-number">01</div><h3>Personas stop too early</h3><p>A job title, age range and list of pain points do not explain how someone evaluates options or what they need to see before taking action.</p></article>
+              <article className="bd-card"><div className="bd-card-number">02</div><h3>Content starts with guesswork</h3><p>Teams publish more pages and posts without a clear view of the questions, concerns and decision criteria those assets should address.</p></article>
+              <article className="bd-card"><div className="bd-card-number">03</div><h3>Messaging misses the moment</h3><p>A page can explain features while leaving important buyer questions unanswered, from implementation and risk to value and proof.</p></article>
             </div>
           </section>
 
-          <section id="pricing" className="reference-pricing">
-            <h2>Understand why buyers choose—and what could change their decision.</h2>
-            <p className="pricing-intro">Start with your website and the competitors buyers compare. Get a structured first-pass decision map, with evidence separated from AI-generated hypotheses.</p>
-            <div className="reference-pricing-grid">
-              <article className="reference-price-card">
-                <h3>Free</h3><p>Your first step to understanding<br/>what your buyers care about.</p>
-                <div className="reference-price">£0 <span>/month</span></div>
-                <ul><li>1 buyer persona</li><li>Limited AI questions</li><li>Basic content ideas</li></ul>
-                <a href="/register">Create my free account →</a>
-              </article>
-              <article className="reference-price-card">
-                <h3>Starter</h3><p>For individuals and small teams<br/>building with AI insights.</p>
-                <div className="reference-price">£19 <span>/month</span></div>
-                <ul><li>Up to 5 buyer personas</li><li>Full AI questions</li><li>Content ideas &amp; topics</li><li>Email support</li></ul>
-                <button type="button" onClick={() => handleUpgrade("price_1SdH1fPwyyuQCEbaZt4loxPH")}>Get started</button>
-              </article>
-              <article className="reference-price-card featured">
-                <div className="reference-popular">Most popular</div>
-                <h3>Pro</h3><p>For growing teams that want<br/>maximum visibility and control.</p>
-                <div className="reference-price">£49 <span>/month</span></div>
-                <ul><li>Unlimited buyer personas</li><li>Advanced AI questions</li><li>Content ideas, briefs &amp; tracking</li><li>Priority support</li></ul>
-                <button type="button" onClick={() => handleUpgrade("price_1SdH2yPwyyuQCEbacY3y1487")}>Get started <span>→</span></button>
-              </article>
+          <section className="bd-section" id="how-it-works">
+            <div className="bd-section-head">
+              <div className="bd-kicker">How sAInthetic works</div>
+              <h2>Move from website context to better buyer questions.</h2>
+              <p>A structured starting point for understanding the decision, testing assumptions and improving the way you explain your offer.</p>
+            </div>
+            <div className="bd-card-grid">
+              <article className="bd-card"><div className="bd-card-number">01</div><h3>Start with your website</h3><p>Share your website and select your industry. sAInthetic reviews publicly available pages to understand your offer, audience and positioning.</p></article>
+              <article className="bd-card"><div className="bd-card-number">02</div><h3>Build buyer hypotheses</h3><p>Generate structured buyer profiles and research prompts around likely goals, priorities, triggers and objections. These are hypotheses to investigate, not verified customer facts.</p></article>
+              <article className="bd-card"><div className="bd-card-number">03</div><h3>Turn learning into action</h3><p>Use the prompts to validate what matters, then create more focused messaging and content drafts based on the buyer profile you are exploring.</p></article>
             </div>
           </section>
-        </section>
 
-
-
-        {/* ============ HOW IT WORKS ============ */}
-        <section id="how-it-works" className="reference-how-it-works" aria-labelledby="reference-how-title">
-          <h2 id="reference-how-title">How it works</h2>
-          <p>From audience insight to content that converts, in three simple steps.</p>
-          <div className="reference-how-steps">
-            <article><span>1</span><div><h3>Create your buyer persona</h3><p>Create a structured starting profile from your industry, audience and business context.</p></div></article>
-            <article><span>2</span><div><h3>See the exact questions</h3><p>Explore the questions buyers may ask AI as they research, compare and choose.</p></div></article>
-            <article><span>3</span><div><h3>Turn insight into content</h3><p>Turn buyer needs and objections into focused content ideas and practical briefs.</p></div></article>
-          </div>
-        </section>
-
-        {/* Founder contact banner, placed after the top-level product story. */}
-        <section className="reference-founder-banner" aria-label="Get in touch with the founder">
-          <a className="reference-founder-banner-link" href="https://www.linkedin.com/in/francescomercuri" target="_blank" rel="noopener noreferrer" aria-label="Connect with Francesco Mercuri on LinkedIn">
-            <img src="/sainthetic-founder-contact.webp?v=20261101" alt="Get in touch with sAInthetic founder Francesco Mercuri. Connect on LinkedIn." loading="eager" decoding="async" fetchPriority="low" />
-          </a>
-        </section>
-
-        {/* The remaining product proof, demo, case study, FAQs and conversion CTA follow below. */}
-        <section id="product-walkthrough" className="product-walkthrough" style={{ margin: "3.5rem auto 0 auto", maxWidth: 1200, textAlign: "center", padding: "0 20px", position: "relative", zIndex: 2 }}>
-          <div className="walkthrough-eyebrow"><span>✦</span> Inside the product</div>
-          <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.9rem", letterSpacing: "-1px" }}>See sAInthetic in action</h2>
-          <p style={{ color: "#bbb", marginBottom: "5.2rem", fontSize: "1.15rem" }}>A closer look at the workspace, from industry selection to buyer insights and content opportunities.</p>
-
-          {[
-            { ref: step1Ref, inView: step1InView, img: "step-1-industry.jpg", alt: "Select industry", step: "STEP 1", title: "Choose your industry", desc: "Select from 5+ industries, from SaaS and e-commerce to healthcare and fitness. Our AI tailors the insights to your market.", highlights: [{ icon: "⚡", title: "Multiple industries", detail: "SaaS, retail, healthcare and more" }, { icon: "◎", title: "Market-specific", detail: "Personas tailored to your niche" }, { icon: "✦", title: "Ready in seconds", detail: "Go from industry to insight instantly" }] },
-            { ref: step2Ref, inView: step2InView, img: "step-2-personas.jpg", alt: "AI buyer personas", step: "STEP 2", title: "Meet your customers", desc: "Generate detailed buyer personas with goals, pain points and behaviours, giving your team a clearer picture of the people you want to reach.", highlights: [{ icon: "♙", title: "Realistic personas", detail: "Built around customer behaviour and intent" }, { icon: "▥", title: "Actionable insights", detail: "Goals, pain points and motivations" }, { icon: "▤", title: "Content-ready", detail: "Ideas and angles that drive results" }] },
-            { ref: step3Ref, inView: step3InView, img: "step-5-prompts.jpg", alt: "AI buyer questions and content ideas", step: "STEP 3", title: "Turn buyer questions into content", desc: "Explore AI-generated questions that reflect buyer research and decision stages, then turn them into useful, search-ready content.", highlights: [{ icon: "⌕", title: "Intent-led questions", detail: "Understand what buyers really want to know" }, { icon: "✦", title: "Content opportunities", detail: "Find useful angles your competitors miss" }, { icon: "↗", title: "Ready to create", detail: "Build briefs and copy around buyer intent" }] },
-          ].map((s, i) => (
-            <div key={i} id={i === 0 ? "step-1" : undefined} ref={s.ref} className="how-step-wrapper">
-              <motion.div className="step-text" initial={{ opacity: 0, y: 18 }} animate={s.inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay: 0.08 }}>
-                <div className="step-number-label">{s.step}</div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </motion.div>
-              <motion.div className="step-image" initial={{ opacity: 0, y: 18 }} animate={s.inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.16 }}>
-                <div className="step-image-toolbar" aria-hidden="true">
-                  <span className="step-window-dots"><i></i><i></i><i></i></span>
-                  <span>sAInthetic workspace</span>
-                  <span className="step-window-status">LIVE PREVIEW</span>
-                </div>
-                <div className={`step-image-canvas step-image-canvas-${i + 1}`}>
-                  <img src={s.img} alt={s.alt} loading="lazy" decoding="async" />
-                  <motion.div
-                    className={`step-live-activity step-live-activity-${i + 1}`}
-                    aria-hidden="true"
-                    initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                    animate={s.inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.97 }}
-                    transition={{ duration: 0.55, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {i === 0 && (
-                      <div className="step-live-selection">
-                        <span className="step-live-check">✓</span>
-                        <span><small>INDUSTRY SELECTED</small><strong>SaaS &amp; Software</strong></span>
-                        <span className="step-live-pulse" />
-                      </div>
-                    )}
-                    {i === 1 && (
-                      <div className="step-live-persona">
-                        <small>PERSONA INSIGHTS GENERATED</small>
-                        <div className="step-live-insight-list">
-                          {["Goals identified", "Pain points mapped", "Buyer intent scored"].map((label, index) => (
-                            <motion.span
-                              key={label}
-                              initial={{ opacity: 0, x: 10 }}
-                              animate={s.inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
-                              transition={{ duration: 0.35, delay: 1.05 + index * 0.32 }}
-                            ><b>✓</b>{label}</motion.span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {i === 2 && (
-                      <div className="step-live-question">
-                        <span className="step-live-question-icon">⌕</span>
-                        <span><small>NEW BUYER QUESTION DISCOVERED</small><strong>What should I look for in a solution?</strong></span>
-                        <span className="step-live-cursor" />
-                      </div>
-                    )}
-                  </motion.div>
-                  {i === 1 && (
-                    <div className="step-persona-portrait-overlay" aria-hidden="true">
-                      <span className="step-persona-portrait step-persona-portrait-one" />
-                      <span className="step-persona-portrait step-persona-portrait-two" />
-                      <span className="step-persona-portrait step-persona-portrait-three" />
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-              <div className="step-highlights">
-                {s.highlights.map((item) => (
-                  <div className="step-highlight" key={item.title}>
-                    <span className="step-highlight-icon" aria-hidden="true">{item.icon}</span>
-                    <span className="step-highlight-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
-                  </div>
-                ))}
+          <section className="bd-section">
+            <div className="bd-split">
+              <div className="bd-split-copy">
+                <div className="bd-kicker">What you get</div>
+                <h2>A clearer starting point for every buyer conversation.</h2>
+                <p>Instead of handing you another generic persona poster, sAInthetic connects a view of your offer with the questions your team should investigate next.</p>
+                <ul className="bd-check-list">
+                  <li>Structured buyer profiles grounded in your website context and selected industry</li>
+                  <li>Research prompts to explore priorities, purchase triggers and objections</li>
+                  <li>Content drafts to help translate validated learning into clearer messaging</li>
+                  <li>A visible distinction between website observations and AI-generated assumptions</li>
+                </ul>
+                <p className="bd-note">The current product does not interview customers, access CRM records, verify competitor claims or measure conversion outcomes.</p>
+              </div>
+              <div className="bd-output-stack">
+                <div className="bd-output-row"><span className="bd-output-icon">◎</span><div><strong>Buyer profile</strong><p>A structured hypothesis about the person and context behind a potential purchase.</p></div><em>AI hypothesis</em></div>
+                <div className="bd-output-row"><span className="bd-output-icon">⌕</span><div><strong>Research prompts</strong><p>Questions to test buyer needs, decision criteria and potential objections.</p></div><em>To validate</em></div>
+                <div className="bd-output-row"><span className="bd-output-icon">✎</span><div><strong>Messaging and content drafts</strong><p>Practical starting copy shaped around a selected buyer profile and research prompt.</p></div><em>Draft output</em></div>
               </div>
             </div>
-          ))}
-        </section>
-        
-        <div id="try-persona"><PersonaTryDemo /></div>
+          </section>
 
-        {/* ============ DEMO VIDEO ============ */}
-<section id="product-demo" style={{ margin: "5rem auto 0 auto", maxWidth: 900, padding: "0 20px", position: "relative", zIndex: 2, textAlign: "center" }}>
-  <h2 style={{ color: "#ffd945", fontWeight: 900, fontSize: "2.1rem", marginBottom: "0.6rem", letterSpacing: "-1px" }}>See It in Action</h2>
-  <p style={{ color: "#bbb", fontSize: "1.1rem", marginBottom: "2rem" }}>Watch how sAInthetic turns your ICP into conversion-ready content in minutes</p>
-  <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 60px rgba(255,217,69,0.15)", border: "2px solid rgba(255,217,69,0.25)" }}>
-    <iframe
-      src="https://www.youtube.com/embed/NSoS4gFd360"
-      title="sAInthetic Product Demo"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowFullScreen
-      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
-    />
-  </div>
-</section>
-
-
-        {/* ============ CASE STUDY ============ */}
-        <section id="case-study" style={{ margin: "8rem auto 0 auto", maxWidth: 1000, position: "relative", zIndex: 2, padding: "0 20px" }}>
-          <div className="cs-intro-header" style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <div style={{ display: "inline-block", background: "linear-gradient(135deg,#ffd945 0%,#ffed4e 100%)", color: "#000", padding: "6px 20px", borderRadius: 20, fontSize: "0.8rem", fontWeight: 800, letterSpacing: "1px", marginBottom: 20, textTransform: "uppercase" }}>Case Study</div>
-            <h2 style={{ color: "#fff", fontWeight: 900, fontSize: "clamp(1.8rem,4vw,2.6rem)", marginBottom: "0.8rem", letterSpacing: "-1px", lineHeight: 1.15 }}>
-              How a SaaS Team Tripled Organic Traffic{" "}              <span style={{ background: "linear-gradient(96deg,#ffd945,#ff9f43)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>in 60 Days</span>
-            </h2>
-            <p style={{ color: "#bbb", fontSize: "1.1rem", maxWidth: 560, margin: "0 auto" }}>A real workflow from persona creation to published content that converts</p>
-          </div>
-
-          <div style={{ background: "linear-gradient(135deg,#13131f 0%,#1e1e30 100%)", borderRadius: 24, border: "1px solid rgba(255,217,69,0.2)", boxShadow: "0 24px 80px rgba(0,0,0,0.6)", overflow: "hidden" }}>
-            {/* Company bar */}
-            <div className="cs-company-bar" style={{ padding: "1.5rem", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", flexWrap: "wrap", gap: 16, background: "rgba(255,217,69,0.04)" }}>
-              <div className="cs-company-brand">
-                <div className="cs-company-logo" style={{ width: 46, height: 46, borderRadius: 12, background: "linear-gradient(135deg,#ffd945,#ff9f43)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>🚀</div>
-                <div className="cs-company-info" style={{ flex: 1, minWidth: 160 }}>
-                  <div style={{ color: "#fff", fontWeight: 800, fontSize: "1rem" }}>NexusFlow, a B2B SaaS platform</div>
-                  <div style={{ color: "#888", fontSize: "0.82rem", marginTop: 2 }}>Team size: 12 · Industry: SaaS · Use case: Organic content growth</div>
-                </div>
-              </div>
-              <div className="cs-achievement-grid" style={{ display: "flex", gap: 10 }}>
-                {[{ label: "Time to results", value: "60 days" }, { label: "Plan used", value: "Pro" }, { label: "Estimated value saved", value: "$150 / week", note: "5h × $30/hour" }].map(s => (
-                  <div key={s.label} className="cs-achievement-card" style={{ background: "rgba(255,217,69,0.1)", border: "1px solid rgba(255,217,69,0.25)", borderRadius: 10, padding: "8px 14px", textAlign: "center", minWidth: 92 }}>
-                    <div style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.9rem", whiteSpace: "nowrap" }}>{s.value}</div>
-                    <div style={{ color: "#888", fontSize: "0.7rem", lineHeight: 1.25 }}>{s.label}</div>
-                    {s.note && <div style={{ color: "#777", fontSize: "0.62rem", marginTop: 3, whiteSpace: "nowrap" }}>{s.note}</div>}
-                  </div>
-                ))}
-              </div>
+          <section className="bd-section">
+            <div className="bd-section-head">
+              <div className="bd-kicker">Built for teams making the case</div>
+              <h2>Useful when the buyer decision matters as much as the content.</h2>
             </div>
-
-            {/* Metrics */}
-            <div className="cs-metrics" ref={caseMetricsRef}>
-              {[
-                { value: 3, suffix: "×", label: "Organic traffic", sublabel: "vs prior 60 days", color: "#4ade80" },
-                { value: 68, suffix: "%", label: "Lower bounce rate", sublabel: "content-to-fit", color: "#60a5fa" },
-                { value: 41, suffix: "%", label: "More trial signups", sublabel: "from blog content", color: "#ffd945" },
-                { value: 5, suffix: "h", label: "Saved per week", sublabel: "on content research", color: "#f472b6" },
-              ].map((item, i) => (
-                <div key={i} className="cs-metric-cell" style={{ padding: "1.4rem 1rem", textAlign: "center" }}>
-                  <div style={{ fontSize: "clamp(1.8rem,5vw,2.6rem)", fontWeight: 900, color: item.color, lineHeight: 1, marginBottom: 4, letterSpacing: "-1px" }} aria-label={`${item.value}${item.suffix}`}>
-                    <span>{caseMetricCounts[i]}</span>{item.suffix}
-                  </div>
-                  <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.85rem" }}>{item.label}</div>
-                  <div style={{ color: "#666", fontSize: "0.75rem", marginTop: 2 }}>{item.sublabel}</div>
-                </div>
-              ))}
+            <div className="bd-audience-grid">
+              <article className="bd-audience"><h3>Founders and business owners</h3><p>Clarify what your website communicates, what a potential buyer may still need to know and which assumptions deserve a conversation.</p></article>
+              <article className="bd-audience"><h3>Growth and marketing teams</h3><p>Give research, positioning and content planning a shared starting point instead of generating ideas in isolation.</p></article>
+              <article className="bd-audience"><h3>Product marketers</h3><p>Explore likely evaluation criteria and turn buyer questions into sharper product messaging and useful content briefs.</p></article>
             </div>
+          </section>
 
-            {/* Story + steps */}
-            <div className="cs-body">
-              <div className="cs-challenge">
-                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 12, marginTop: 0 }}>The Challenge</h4>
-                <p style={{ color: "#ccc", lineHeight: 1.7, fontSize: "0.95rem", marginBottom: 20, marginTop: 0 }}>NexusFlow's content team was publishing 8 blog posts per month but seeing minimal organic traction. Posts felt generic and did not answer the questions real buyers were searching for. The team also had to rewrite prompts from scratch each time.</p>
-                <div style={{ borderLeft: "3px solid #ffd945", paddingLeft: 16 }}>
-                  <p style={{ color: "#fff", fontStyle: "italic", fontSize: "0.97rem", lineHeight: 1.6, margin: "0 0 8px 0", fontWeight: 600 }}>"Within a week of using sAInthetic we had a library of 40+ prompts that actually matched what our ICP asks AI tools."</p>
-                  <div style={{ color: "#ffd945", fontWeight: 700, fontSize: "0.83rem" }}>Jamie R. | Head of Growth, NexusFlow</div>
-                </div>
-              </div>
-              <div className="cs-steps">
-                <h4 style={{ color: "#ffd945", fontWeight: 800, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 16, marginTop: 0 }}>Their Workflow with sAInthetic</h4>
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  {[
-                    { step: "01", title: "Built 4 personas for their ICP", desc: "Generated detailed SaaS buyer personas in under 2 minutes" },
-                    { step: "02", title: "Extracted synthetic search queries", desc: "Uncovered 40+ questions their buyers ask LLMs every week" },
-                    { step: "03", title: "Created a reusable prompt library", desc: "Every writer worked from consistent, on-brand prompts." },
-                    { step: "04", title: "Published persona-matched content", desc: "Content matched buyer intent and helped improve organic performance." },
-                  ].map(item => (
-                    <div key={item.step} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                      <div style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(255,217,69,0.15)", border: "1px solid rgba(255,217,69,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffd945", fontWeight: 800, fontSize: "0.72rem", flexShrink: 0 }}>{item.step}</div>
-                      <div>
-                        <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.9rem" }}>{item.title}</div>
-                        <div style={{ color: "#777", fontSize: "0.82rem", marginTop: 2 }}>{item.desc}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <section className="bd-section" id="pricing">
+            <div className="bd-section-head">
+              <div className="bd-kicker">Simple plans</div>
+              <h2>Start with one buyer decision. Build from there.</h2>
+              <p>Try the workflow for free, then choose a plan based on how much buyer-profile and content work your team needs.</p>
             </div>
+            <div className="bd-pricing-grid">
+              <article className="bd-price-card">
+                <h3>Free</h3><p>Explore the buyer-profile workflow and see the first set of research ideas.</p>
+                <div className="bd-price">£0 <span>/ month</span></div>
+                <ul><li>1 buyer profile</li><li>Limited research prompts</li><li>Basic content ideas</li></ul>
+                <a href="/register">Create a free account</a>
+              </article>
+              <article className="bd-price-card">
+                <h3>Starter</h3><p>For individuals and small teams developing a clearer view of their buyers.</p>
+                <div className="bd-price">£19 <span>/ month</span></div>
+                <ul><li>Up to 5 buyer profiles</li><li>More research prompts</li><li>Content ideas and drafts</li><li>Email support</li></ul>
+                <button type="button" onClick={() => handleUpgrade("price_1SdH1fPwyyuQCEbaZt4loxPH")}>Choose Starter</button>
+              </article>
+              <article className="bd-price-card featured">
+                <span className="bd-popular">Most popular</span>
+                <h3>Pro</h3><p>For growing teams that need more profiles and a repeatable workflow.</p>
+                <div className="bd-price">£49 <span>/ month</span></div>
+                <ul><li>Unlimited buyer profiles</li><li>Advanced research prompts</li><li>Content ideas and briefs</li><li>Priority support</li></ul>
+                <button type="button" onClick={() => handleUpgrade("price_1SdH2yPwyyuQCEbacY3y1487")}>Choose Pro</button>
+              </article>
+            </div>
+            <p className="bd-note" style={{textAlign:"center",maxWidth:700,margin:"22px auto 0"}}>Plan limits and included features are subject to the options shown in your account at sign-up.</p>
+          </section>
 
-            {/* CTA bar */}
-            <div style={{ padding: "1.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,217,69,0.04)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+          <section className="bd-section" id="faq">
+            <div className="bd-faq-wrap">
+              <div className="bd-faq-intro">
+                <div className="bd-kicker">Good to know</div>
+                <h2>Clear about what the product does.</h2>
+                <p>Buyer decision intelligence should help you ask better questions, not pretend that assumptions are facts.</p>
+              </div>
               <div>
-                <div style={{ color: "#fff", fontWeight: 700, fontSize: "0.97rem" }}>Ready to understand your buyers?</div>
-                <div style={{ color: "#888", fontSize: "0.85rem", marginTop: 3 }}>Create your first buyer persona free. No credit card required.</div>
+                {faqItems.map((item, index) => {
+                  const isOpen = openFaq === index;
+                  const panelId = `bd-faq-answer-${index}`;
+                  return (
+                    <article className="bd-faq-item" key={index}>
+                      <button className="bd-faq-question" type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenFaq(isOpen ? null : index)}>
+                        <span>{item.question}</span><span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                      </button>
+                      {isOpen && <div className="bd-faq-answer" id={panelId}>{item.answer}</div>}
+                    </article>
+                  );
+                })}
               </div>
-              <a href="/register" style={{ background: "linear-gradient(135deg,#ffd945,#ff9f43)", color: "#000", fontWeight: 800, padding: "0.85rem 1.8rem", borderRadius: 12, textDecoration: "none", fontSize: "0.92rem", whiteSpace: "nowrap", boxShadow: "0 8px 24px rgba(255,217,69,0.3)" }}>Create my free account →</a>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ============ FAQ ============ */}
-        <section id="faq" className="reference-faq" aria-labelledby="reference-faq-title">
-          <div className="reference-faq-intro">
-            <span className="reference-faq-eyebrow"><span aria-hidden="true">✳</span> GOOD TO KNOW</span>
-            <h2 id="reference-faq-title">A few things you might be wondering.</h2>
-            <p>Clear answers about sAInthetic, how it works and what you can do with it.</p>
-            <div className="reference-faq-note"><span aria-hidden="true">✦</span><span>Still have a question? We are always happy to help.</span></div>
-          </div>
-          <div className="reference-faq-list">
-            {faqItems.map((item, index) => {
-              const isOpen = openFaq === index;
-              const panelId = `reference-faq-answer-${index}`;
-              return (
-                <motion.article key={index} className={`reference-faq-item${isOpen ? " is-open" : ""}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.35, delay: Math.min(index * 0.035, 0.2) }}>
-                  <button type="button" className="reference-faq-question" id={`reference-faq-trigger-${index}`} aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenFaq(isOpen ? null : index)}>
-                    <span className="reference-faq-icon" aria-hidden="true">{["✧","▱","♙","◉","⌘","♡","✓","▤","◎","✎","↗"][index] || "✧"}</span>
-                    <span className="reference-faq-question-text">{item.question}</span>
-                    <motion.span className="reference-faq-chevron" animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.22 }} aria-hidden="true">⌄</motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div id={panelId} className="reference-faq-answer" role="region" aria-labelledby={`reference-faq-trigger-${index}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}>
-                        <p>{item.answer}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.article>
-              );
-            })}
-          </div>
-        </section>
-        {/* ============ FINAL CTA ============ */}
-        <section className="final-cta-section" style={{ padding: "3rem 20px 2rem", textAlign: "center", position: "relative", zIndex: 2 }}>
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} style={{ maxWidth: 700, margin: "0 auto" }}>
-            <h2 style={{ fontSize: "clamp(2rem,5vw,2.8rem)", fontWeight: 900, margin: "0 0 20px 0", letterSpacing: "-1px", color: "#fff" }}>
-              Start publishing content your buyers actually search for.
-            </h2>
-            <p style={{ fontSize: "1.15rem", color: "#bbb", margin: "0 0 36px 0", lineHeight: 1.6 }}>
-              Create your first buyer persona and discover the questions your audience asks AI.<br />Start free. No credit card required.
-            </p>
-            <a
-              href="/register"
-              style={{ background: "linear-gradient(135deg,#ffd945,#ff9f43)", border: "none", color: "#000", padding: "1.2rem 3rem", borderRadius: "12px", fontSize: "1.15rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 10px 40px rgba(255,217,69,0.35)", display: "inline-block", textDecoration: "none" }}
-            >
-              Create my free account →
-            </a>
-            <div style={{ marginTop: 16, display: "flex", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
-              {["✓ Free plan available", "✓ No credit card", "✓ Cancel anytime", "✓ Setup in 60 sec"].map(t => (
-                <span key={t} style={{ color: "#666", fontSize: "0.85rem", fontWeight: 600 }}>{t}</span>
-              ))}
-            </div>
-          </motion.div>
+          <section className="bd-final">
+            <div className="bd-kicker">Make the next decision clearer</div>
+            <h2>Stop guessing what your buyers need to hear.</h2>
+            <p>Start with your website. Build a structured view of likely buyer priorities and objections. Then test the assumptions and turn what you learn into better messaging.</p>
+            <a className="bd-primary" href="/register">Build my buyer decision brief <span>→</span></a>
+          </section>
 
-          <footer style={{ background: "rgba(11,11,11,0)", color: "#bbb", textAlign: "center", fontWeight: 500, padding: "1.1rem 0", borderTop: "1px solid #232323", marginTop: "3rem" }}>
-            © {new Date().getFullYear()} sAInthetic. All rights reserved
-            <div style={{ fontSize: ".85rem", color: "#999", marginTop: 2 }}>
-              Empowering AI-powered creators and brands · info@marketingpredictor.com
-            </div>
+          <footer className="bd-footer">
+            © {new Date().getFullYear()} sAInthetic. All rights reserved.
+            <div style={{marginTop:8}}>Buyer Decision Intelligence for clearer positioning and messaging · info@marketingpredictor.com</div>
             <USCookieConsent />
           </footer>
-        </section>
+        </main>
+        <style>{"\n#sainthetic-home .bd-page{max-width:1240px;margin:0 auto;padding:36px 28px 72px;color:#f7f7f5}\n#sainthetic-home .bd-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;min-height:610px;padding:52px 0 64px}\n#sainthetic-home .bd-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f4d35e;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}\n#sainthetic-home .bd-eyebrow:before{content:\"\";width:24px;height:1px;background:#f4d35e}\n#sainthetic-home .bd-hero h1{font-size:clamp(2.7rem,5.1vw,4.65rem);line-height:.99;letter-spacing:-.065em;max-width:680px;margin:0 0 24px;color:#fff;font-weight:850}\n#sainthetic-home .bd-hero h1 span{color:#f4d35e}\n#sainthetic-home .bd-lede{max-width:610px;color:#b9bbc2;font-size:1.08rem;line-height:1.7;margin:0 0 30px}\n#sainthetic-home .bd-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}\n#sainthetic-home .bd-primary,#sainthetic-home .bd-secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 21px;border-radius:10px;text-decoration:none;font-size:.92rem;font-weight:800;transition:transform .2s,background .2s}\n#sainthetic-home .bd-primary{background:#f4d35e;color:#151515;box-shadow:0 10px 30px #f4d35e22}\n#sainthetic-home .bd-secondary{border:1px solid #414149;color:#f7f7f5;background:#ffffff06}\n#sainthetic-home .bd-primary:hover,#sainthetic-home .bd-secondary:hover{transform:translateY(-2px)}\n#sainthetic-home .bd-reassurance{display:flex;gap:10px 18px;flex-wrap:wrap;color:#858791;font-size:.75rem}\n#sainthetic-home .bd-reassurance span:before{content:\"✓\";color:#f4d35e;margin-right:7px}\n#sainthetic-home .bd-preview{position:relative;padding:17px;border:1px solid #37373b;border-radius:22px;background:linear-gradient(145deg,#1b1b1e,#111113);box-shadow:0 28px 90px #0009;transform:rotate(.5deg)}\n#sainthetic-home .bd-preview:before{content:\"\";position:absolute;inset:-1px;border-radius:22px;background:linear-gradient(135deg,#f4d35e55,transparent 42%,#fff1);pointer-events:none}\n#sainthetic-home .bd-preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 4px 16px;border-bottom:1px solid #343438;color:#d8d8d8;font-size:.72rem}\n#sainthetic-home .bd-preview-top strong{color:#fff;font-size:.78rem;letter-spacing:.04em}\n#sainthetic-home .bd-preview-label{color:#e9ce63;background:#f4d35e14;border:1px solid #f4d35e40;padding:5px 8px;border-radius:20px;font-size:.58rem;font-weight:800;letter-spacing:.08em}\n#sainthetic-home .bd-preview-body{padding:20px 4px 5px}\n#sainthetic-home .bd-preview-body h3{font-size:1.18rem;margin:0 0 5px;color:#fff;letter-spacing:-.03em}\n#sainthetic-home .bd-preview-sub{font-size:.7rem;color:#858791;margin:0 0 18px}\n#sainthetic-home .bd-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n#sainthetic-home .bd-preview-card{background:#222226;border:1px solid #38383d;border-radius:12px;padding:13px;min-height:125px}\n#sainthetic-home .bd-preview-card small{display:block;color:#a7a7ad;font-size:.59rem;letter-spacing:.09em;font-weight:800;text-transform:uppercase;margin-bottom:9px}\n#sainthetic-home .bd-preview-card strong{display:block;color:#fff;font-size:.83rem;line-height:1.35;margin-bottom:7px}\n#sainthetic-home .bd-preview-card p{color:#a5a6ad;font-size:.69rem;line-height:1.5;margin:0}\n#sainthetic-home .bd-tag{display:inline-block;font-size:.57rem;font-weight:800;border-radius:5px;padding:4px 6px;margin:0 4px 5px 0}\n#sainthetic-home .bd-tag-evidence{background:#16392e;color:#9ce0bc}\n#sainthetic-home .bd-tag-hypothesis{background:#423718;color:#f3d77b}\n#sainthetic-home .bd-preview-foot{margin-top:12px;padding:10px 12px;background:#18181b;border-radius:9px;color:#8f9098;font-size:.64rem;line-height:1.5}\n#sainthetic-home .bd-section{padding:82px 0;border-top:1px solid #29292d}\n#sainthetic-home .bd-section-head{max-width:760px;margin:0 auto 38px;text-align:center}\n#sainthetic-home .bd-kicker{color:#e9ce63;font-size:.68rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin-bottom:13px}\n#sainthetic-home .bd-section h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.055em;color:#fff;margin:0 0 16px}\n#sainthetic-home .bd-section-head p{color:#a7a8b0;font-size:1rem;line-height:1.7;margin:0}\n#sainthetic-home .bd-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}\n#sainthetic-home .bd-card{padding:25px;border:1px solid #343439;border-radius:16px;background:linear-gradient(145deg,#1b1b1f,#151518)}\n#sainthetic-home .bd-card-number{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f4d35e18;color:#f4d35e;font-weight:850;margin-bottom:22px}\n#sainthetic-home .bd-card h3{color:#fff;font-size:1.08rem;letter-spacing:-.025em;margin:0 0 10px}\n#sainthetic-home .bd-card p{color:#a5a6ad;font-size:.88rem;line-height:1.65;margin:0}\n#sainthetic-home .bd-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}\n#sainthetic-home .bd-split-copy p{color:#a7a8b0;line-height:1.75;font-size:.95rem}\n#sainthetic-home .bd-check-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:13px}\n#sainthetic-home .bd-check-list li{color:#d0d0d4;font-size:.88rem;line-height:1.5}\n#sainthetic-home .bd-check-list li:before{content:\"✓\";color:#f4d35e;font-weight:900;margin-right:11px}\n#sainthetic-home .bd-output-stack{display:grid;gap:11px}\n#sainthetic-home .bd-output-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;padding:16px;border:1px solid #38383d;background:#1b1b1f;border-radius:13px}\n#sainthetic-home .bd-output-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#f4d35e17;color:#f4d35e;font-size:1.1rem}\n#sainthetic-home .bd-output-row strong{display:block;color:#fff;font-size:.86rem;margin-bottom:4px}\n#sainthetic-home .bd-output-row p{margin:0;color:#9697a0;font-size:.73rem;line-height:1.4}\n#sainthetic-home .bd-output-row em{font-style:normal;color:#e9ce63;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}\n#sainthetic-home .bd-note{margin-top:16px;color:#858791;font-size:.73rem;line-height:1.6}\n#sainthetic-home .bd-audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}\n#sainthetic-home .bd-audience{padding:22px;border:1px solid #35353a;border-radius:14px;background:#19191d}\n#sainthetic-home .bd-audience h3{color:#fff;margin:0 0 8px;font-size:1rem}\n#sainthetic-home .bd-audience p{color:#a3a4ac;margin:0;font-size:.83rem;line-height:1.6}\n#sainthetic-home .bd-pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:990px;margin:0 auto}\n#sainthetic-home .bd-price-card{position:relative;padding:27px;border:1px solid #39393e;border-radius:17px;background:#19191d}\n#sainthetic-home .bd-price-card.featured{border-color:#d8bd55;box-shadow:0 0 0 1px #d8bd5530}\n#sainthetic-home .bd-price-card h3{color:#fff;font-size:1.2rem;margin:0 0 7px}\n#sainthetic-home .bd-price-card>p{color:#a2a3aa;font-size:.8rem;line-height:1.5;min-height:42px;margin:0 0 20px}\n#sainthetic-home .bd-price{font-size:2.2rem;font-weight:850;color:#fff;letter-spacing:-.05em;margin-bottom:18px}\n#sainthetic-home .bd-price span{font-size:.75rem;color:#92939a;font-weight:500;letter-spacing:0}\n#sainthetic-home .bd-price-card ul{padding:0;list-style:none;display:grid;gap:11px;margin:0 0 24px}\n#sainthetic-home .bd-price-card li{font-size:.8rem;color:#c2c2c8}\n#sainthetic-home .bd-price-card li:before{content:\"✓\";color:#e9ce63;margin-right:9px}\n#sainthetic-home .bd-price-card a,#sainthetic-home .bd-price-card button{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:45px;border:0;border-radius:9px;background:#f4d35e;color:#151515;font-size:.82rem;font-weight:850;text-decoration:none;cursor:pointer}\n#sainthetic-home .bd-popular{position:absolute;right:16px;top:16px;color:#f4d35e;font-size:.58rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}\n#sainthetic-home .bd-faq-wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:55px}\n#sainthetic-home .bd-faq-intro p{color:#9c9da5;line-height:1.7;font-size:.9rem}\n#sainthetic-home .bd-faq-item{border-bottom:1px solid #36363b}\n#sainthetic-home .bd-faq-question{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:19px 0;background:none;border:0;color:#f5f5f5;text-align:left;font-size:.91rem;font-weight:750;cursor:pointer}\n#sainthetic-home .bd-faq-answer{padding:0 28px 19px 0;color:#a6a7af;font-size:.84rem;line-height:1.7}\n#sainthetic-home .bd-final{margin:60px 0 0;padding:58px 25px;text-align:center;border:1px solid #49412a;border-radius:22px;background:radial-gradient(circle at 50% 0%,#f4d35e20,transparent 55%),#18181b}\n#sainthetic-home .bd-final p{max-width:620px;margin:0 auto 25px;color:#a8a9b0;line-height:1.7}\n#sainthetic-home .bd-footer{padding:30px 0 0;text-align:center;color:#85868e;font-size:.75rem}\n@media(max-width:850px){#sainthetic-home .bd-hero{grid-template-columns:1fr;gap:35px;padding:34px 0 48px;min-height:0}#sainthetic-home .bd-hero h1{max-width:740px;font-size:clamp(2.7rem,9vw,4.2rem)}#sainthetic-home .bd-preview{max-width:650px;margin:0 auto;transform:none}#sainthetic-home .bd-split,#sainthetic-home .bd-faq-wrap{grid-template-columns:1fr;gap:28px}#sainthetic-home .bd-card-grid,#sainthetic-home .bd-audience-grid{grid-template-columns:1fr 1fr}}\n@media(max-width:600px){#sainthetic-home .bd-page{padding:18px 17px 45px}#sainthetic-home .bd-hero{padding:30px 0 40px;gap:28px}#sainthetic-home .bd-hero h1{font-size:clamp(2.45rem,11vw,3.35rem)}#sainthetic-home .bd-lede{font-size:.94rem;line-height:1.6}#sainthetic-home .bd-actions{display:grid}#sainthetic-home .bd-primary,#sainthetic-home .bd-secondary{width:100%;box-sizing:border-box}#sainthetic-home .bd-preview{padding:11px;border-radius:16px}#sainthetic-home .bd-preview-grid{grid-template-columns:1fr 1fr;gap:7px}#sainthetic-home .bd-preview-card{padding:10px;min-height:130px}#sainthetic-home .bd-preview-card strong{font-size:.74rem}#sainthetic-home .bd-preview-card p{font-size:.64rem}#sainthetic-home .bd-section{padding:58px 0}#sainthetic-home .bd-card-grid,#sainthetic-home .bd-audience-grid,#sainthetic-home .bd-pricing-grid{grid-template-columns:1fr}#sainthetic-home .bd-output-row{grid-template-columns:36px 1fr;gap:10px}#sainthetic-home .bd-output-icon{width:34px;height:34px}#sainthetic-home .bd-output-row em{grid-column:2}#sainthetic-home .bd-price-card>p{min-height:0}}\n@media(prefers-reduced-motion:reduce){#sainthetic-home .bd-primary,#sainthetic-home .bd-secondary{transition:none}}\n"}</style>
+      </div>
 
       {/* Mobile-first hero correction: the buyer preview sits directly below the
           description, before the calls to action, and the headline wraps naturally. */}
