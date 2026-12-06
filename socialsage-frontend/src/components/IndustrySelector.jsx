@@ -27,6 +27,10 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
     setWebsiteError('');
     const enteredWebsite = websiteUrl.trim();
     let normalizedWebsite = '';
+    if (!enteredWebsite) {
+      setWebsiteError('Add your business website so we can ground the buyer profiles in your actual offer.');
+      return;
+    }
     if (enteredWebsite) {
       const candidate = /^https?:\/\//i.test(enteredWebsite) ? enteredWebsite : 'https://' + enteredWebsite;
       try {
@@ -69,12 +73,12 @@ export default function IndustrySelector({ onSelect, currentIndustry }) {
         {currentIndustry ? 'Refine your market analysis' : 'Start with your market'}
       </h2>
       <p style={{ color: '#6f6a80', margin: '0 0 30px 0', fontSize: '1rem' }}>
-        Add your website and industry. We'll use public website information to create initial buyer-profile hypotheses and research prompts.
+        Add your website and select your industry. We'll analyse your public pages first, then build buyer profiles around the products or services you actually offer.
       </p>
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: '22px' }}>
-          <label htmlFor="business-website" style={{ display: 'block', color: '#28243a', fontWeight: 700, marginBottom: '8px' }}>Your website <span style={{ color: '#8b5cf6', fontWeight: 600 }}>(recommended)</span></label>
+          <label htmlFor="business-website" style={{ display: 'block', color: '#28243a', fontWeight: 700, marginBottom: '8px' }}>Your website <span style={{ color: '#8b5cf6', fontWeight: 600 }}>(required)</span></label>
           <input
             id="business-website"
             type="text"
