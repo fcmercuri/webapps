@@ -4,7 +4,7 @@ const asList = (value, max = 6) => Array.isArray(value)
   : [];
 
 function extractJson(raw) {
-  const text = String(raw || '').replace(/^\\uFEFF/, '').trim();
+  const text = String(raw || '').replace(/^\uFEFF/, '').trim();
   try { return JSON.parse(text); } catch (_) {}
   const objectStart = text.indexOf('{');
   const objectEnd = text.lastIndexOf('}');
@@ -128,7 +128,7 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
     customerProblems: asList(profile.customerProblems),
     positioning: String(profile.positioning || 'Not evidenced'),
     evidencePages: Array.isArray(profile.evidencePages) ? profile.evidencePages.slice(0, 8).map(item => ({
-      url: String(item.url || websiteUrl),
+      url: safeEvidenceUrl(item.url),
       supports: String(item.supports || '')
     })) : [],
     unknowns: asList(profile.unknowns, 10)
@@ -151,12 +151,10 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
     else if (fitScore >= 45 && (urgencyScore >= 35 || triggerScore >= 35)) buyingStage = 'warm';
 
     const websiteEvidence = Array.isArray(p.websiteEvidence) ? p.websiteEvidence.slice(0, 5).map(item => ({
-      url: String(item.url || websiteUrl),
+      url: safeEvidenceUrl(item.url),
       evidence: String(item.evidence || ''),
       inference: String(item.inference || '')
     })) : [];
-    const allowedUrls = new Set([websiteUrl]);
-    websiteEvidence.forEach(item => { if (!allowedUrls.has(item.url)) item.url = websiteUrl; });
 
     return {
       name: String(p.name || p.segment || `Buyer segment ${index + 1}`).slice(0, 140),
