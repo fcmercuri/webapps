@@ -16,7 +16,7 @@ export default function PersonaInsights() {
         const res = await api.get('/api/personas');
         setPersonas(res.data || []);
       } catch (err) {
-        console.error('Failed to load personas', err);
+        console.error('Failed to load buyer profiles', err);
         setError('Failed to load personas');
       } finally {
         setLoading(false);
@@ -85,7 +85,7 @@ export default function PersonaInsights() {
           >
             <img
               src="/logo.jpg"
-              alt="SocialSage"
+              alt="sAInthetic"
               style={{ width: 32, height: 32, borderRadius: 10 }}
             />
             <span style={{ color: '#fff', fontWeight: 700 }}>Menu</span>
@@ -107,7 +107,7 @@ export default function PersonaInsights() {
               marginBottom: 24,
             }}
           >
-            Persona Demographics
+            Audience profile overview
           </h1>
 
           {error && (
@@ -125,7 +125,7 @@ export default function PersonaInsights() {
             </div>
           )}
 
-          {loading && <div style={{ color: '#bbb' }}>Loading...</div>}
+          {loading && <div style={{ color: '#bbb' }}>Loading audience overview…</div>}
 
           {!loading && !error && (
             <>
@@ -138,15 +138,15 @@ export default function PersonaInsights() {
                   marginBottom: 32,
                 }}
               >
-                <StatCard label="Total personas" value={total} />
+                <StatCard label="Buyer profiles" value={total} />
                 <StatCard
-                  label="Premium personas"
+                  label="Enhanced profiles"
                   value={`${premiumCount} (${
                     total ? Math.round((premiumCount / total) * 100) : 0
                   }%)`}
                 />
                 <StatCard
-                  label="Average age"
+                  label="Average profile age"
                   value={avgAge ? `${avgAge} yrs` : 'N/A'}
                   sub={`${minAge ?? '-'} – ${maxAge ?? '-'}`}
                 />
@@ -155,10 +155,10 @@ export default function PersonaInsights() {
               {/* Industry bar chart */}
               <section style={{ marginBottom: 32 }}>
                 <h2 style={{ fontSize: '1.3rem', marginBottom: 12 }}>
-                  Personas by industry
+                  Buyer profiles by industry
                 </h2>
                 {Object.keys(industries).length === 0 ? (
-                  <p style={{ color: '#bbb' }}>No personas yet.</p>
+                  <p style={{ color: '#bbb' }}>No buyer profiles yet.</p>
                 ) : (
                   <div
                     style={{
@@ -239,7 +239,7 @@ export default function PersonaInsights() {
               {/* Industry table */}
               <section style={{ marginBottom: 32 }}>
                 <h2 style={{ fontSize: '1.3rem', marginBottom: 12 }}>
-                  Details
+                  Industry breakdown
                 </h2>
                 {Object.keys(industries).length === 0 ? (
                   <p style={{ color: '#bbb' }}>No personas yet.</p>
