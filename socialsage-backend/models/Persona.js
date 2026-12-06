@@ -39,6 +39,11 @@ const personaSchema = new mongoose.Schema({
   }],
   confidenceLevel: { type: String, enum: ['high', 'medium', 'low'] },
   evidenceLimitations: [String],
+  decisionToMake: String,
+  missingInformation: [String],
+  competitorAdvantages: [String],
+  competitorInsights: [{ competitorName: String, websiteUrl: String, buyerAdvantage: String, buyerImpact: String, sourceUrls: [String], confidenceLevel: String }],
+  pageImprovementPriorities: [{ pageTitle: String, url: String, issue: String, buyerImpact: String, recommendedChange: String, priority: String, evidence: String }],
   businessProfile: { type: mongoose.Schema.Types.Mixed },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
