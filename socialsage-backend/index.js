@@ -723,12 +723,12 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       '1. Create a distinct buyer question / LLM search prompt across different needs or decision moments.',
       '2. Select the most appropriate category: SEO, Social, Blog, Website or Email. Prefer SEO for discoverable informational or commercial questions.',
       '3. Write a detailed, executable copy recommendation in description. It must tell the writer what to create, who it is for, the exact question to answer, points to cover, how to connect to the actual offer, evidence to include if available, and the next step.',
-      '4. Add a concise focusArea describing the underlying buyer need or commercial topic.',
+      '4. Add focusArea as a natural, readable 3-6 word label for the underlying buyer need (for example, "first-time buyer borrowing capacity"). It must read like a human topic label, not a broken keyword string or extracted search phrase.',
       '5. Add buyerSegment: identify the specific buyer segment this question represents, using the supplied persona rather than a generic audience.',
-      '6. Add whyAsking: explain the likely situation, trigger or job-to-be-done that causes this buyer to ask this question now.',
-      '7. Add purchaseConsiderations as an array of the key criteria, trade-offs, risks and objections this buyer is likely to evaluate. Ground these in the persona; distinguish inference from established website facts.',
-      '8. Add businessOpportunity: explain the specific opportunity for the business to earn consideration or a sale by addressing this question. Refer to the business by its actual name where known. Do not hard-code M&S or another example brand.',
-      '9. Add contentNeeded: specify the exact content or information the business should publish or improve to answer the question and move this buyer towards a decision.',
+      '6. Add whyAsking: explain the likely situation, trigger or job-to-be-done that causes this buyer to ask this question now. This field must never be blank; use a clearly labelled hypothesis grounded in the supplied persona if the trigger is not explicit.',
+      '7. Add purchaseConsiderations as an array of the key criteria, trade-offs, risks and objections this buyer is likely to evaluate. Ground these in the persona; distinguish inference from established website facts. Include at least two relevant considerations where the persona evidence supports them.',
+      '8. Add businessOpportunity: explain the specific opportunity for the actual business to earn consideration or a sale by addressing this question. Refer to the business by its actual name where known. Do not hard-code M&S or another example brand. This field must never be blank.',
+      '9. Add contentNeeded: specify the exact content or information the business should publish or improve to answer the question and move this buyer towards a decision. This field must never be blank.',
       '10. Add relevantProducts as an array of actual products or services evidenced on the website that should be featured. If none can be confidently identified, return an empty array rather than inventing products.',
       '11. Add relevantPages as an array of objects with pageTitle and url for relevant first-party website pages. Use only supplied website evidence URLs or known supplied website URLs; do not fabricate paths. If no relevant page is evidenced, return an empty array.',
       '12. If the website does not support a claim or fulfilment detail, instruct the writer to verify it or avoid asserting it.',
@@ -773,16 +773,38 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       if (!title.endsWith('?') || title.length < 20 || description.length < 100) {
         throw new Error('Prompt ' + (index + 1) + ' must contain a realistic buyer question and a detailed content brief');
       }
+
+      // Do not silently save incomplete buyer intelligence when the model omits fields.
+      // Fill only from the supplied persona and its evidence; never invent products or URLs.
+      const personaJobs = Array.isArray(persona.jobsToBeDone) ? persona.jobsToBeDone : [];
+      const personaGoals = Array.isArray(persona.goals) ? persona.goals : [];
+      const personaPainPoints = Array.isArray(persona.painPoints) ? persona.painPoints : [];
+      const personaCriteria = Array.isArray(persona.purchaseCriteria) ? persona.purchaseCriteria : [];
+      const personaObjections = Array.isArray(persona.objections) ? persona.objections : [];
+      const purchaseConsiderations = Array.isArray(item.purchaseConsiderations)
+        ? item.purchaseConsiderations.map(value => String(value).trim()).filter(Boolean)
+        : [];
+      const derivedConsiderations = [...new Set([...personaCriteria, ...personaObjections])].slice(0, 6);
+      const whyAsking = String(item.whyAsking || '').trim() ||
+        (personaJobs.length
+          ? 'Likely situation (hypothesis): ' + personaJobs.slice(0, 2).join('; ')
+          : 'Likely situation (hypothesis): ' + [...personaGoals, ...personaPainPoints].slice(0, 2).join('; '));
+      const businessOpportunity = String(item.businessOpportunity || '').trim() ||
+        String(persona.messagingAngle || persona.fitEvidence || 'Use the business’s evidenced offer to answer this buyer question, address the stated decision barriers and help the buyer assess whether the offer is right for them.').trim();
+      const contentNeeded = String(item.contentNeeded || '').trim() || description;
+      const buyerSegment = String(item.buyerSegment || '').trim() || String(persona.segment || persona.name || 'Buyer segment identified in the profile').trim();
+      const focusArea = String(item.focusArea || '').trim() || 'Buyer decision support';
+
       return {
         title,
         description,
         category: categories.includes(item.category) ? item.category : 'SEO',
-        focusArea: String(item.focusArea || 'Buyer decision research').trim(),
-        buyerSegment: String(item.buyerSegment || persona.name || 'Not specified').trim(),
-        whyAsking: String(item.whyAsking || '').trim(),
-        purchaseConsiderations: Array.isArray(item.purchaseConsiderations) ? item.purchaseConsiderations.map(value => String(value).trim()).filter(Boolean) : [],
-        businessOpportunity: String(item.businessOpportunity || '').trim(),
-        contentNeeded: String(item.contentNeeded || '').trim(),
+        focusArea,
+        buyerSegment,
+        whyAsking,
+        purchaseConsiderations: purchaseConsiderations.length ? purchaseConsiderations : derivedConsiderations,
+        businessOpportunity,
+        contentNeeded,
         relevantProducts: Array.isArray(item.relevantProducts) ? item.relevantProducts.map(value => String(value).trim()).filter(Boolean) : [],
         relevantPages: Array.isArray(item.relevantPages) ? item.relevantPages.filter(page => page && typeof page === 'object' && page.url).map(page => ({ pageTitle: String(page.pageTitle || '').trim(), url: String(page.url).trim() })) : [],
         personaId,
