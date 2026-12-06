@@ -600,7 +600,7 @@ CONTENT: ${page.text}`
     });
     console.log('Generating website-grounded buyer research:', industry, normalizedWebsiteUrl);
     const raw = await callPerplexity(systemPrompt, userPrompt, 'sonar');
-    const research = normaliseBuyerResearch(raw, { industry, websiteUrl: normalizedWebsiteUrl });
+    const research = normaliseBuyerResearch(raw, { industry, websiteUrl: normalizedWebsiteUrl, allowedPageUrls: websitePages.map(page => page.url) });
 
     const savedPersonas = [];
     for (let i = 0; i < research.personas.length; i++) {
