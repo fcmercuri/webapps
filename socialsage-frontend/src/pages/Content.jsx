@@ -40,7 +40,7 @@ export default function Content() {
           >
             <img
               src="/logo.jpg"
-              alt="SocialSage"
+              alt="sAInthetic"
               style={{ width: 32, height: 32, borderRadius: 10 }}
             />
             <span style={{ color: "#fff", fontWeight: 700 }}>Menu</span>
@@ -51,11 +51,10 @@ export default function Content() {
           <h1
             style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 16 }}
           >
-            Content
+            Messaging & content
           </h1>
           <p style={{ color: "#bbb", maxWidth: 520 }}>
-            Generate and review long‑form content, social posts, and email copy
-            created from your prompts and personas.
+            Turn buyer-profile hypotheses into clear messaging drafts, website copy, social posts and email content. Treat generated angles as starting points to test against real customer evidence.
           </p>
         </div>
       </div>
