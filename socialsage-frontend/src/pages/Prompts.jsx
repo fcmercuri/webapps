@@ -403,6 +403,19 @@ export default function Prompts() {
                       </span>
                     </div>
                   )}
+
+                  <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.08)", display: "grid", gap: 9 }}>
+                    <div>
+                      <div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 3 }}>RELEVANT BUYER SEGMENT</div>
+                      <div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.buyerSegment || selectedPersona?.name || "Not specified"}</div>
+                    </div>
+                    {p.whyAsking && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>WHY THEY ARE ASKING</div><div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.whyAsking}</div></div>}
+                    {!!p.purchaseConsiderations?.length && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>PURCHASE CONSIDERATIONS</div><ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.purchaseConsiderations.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+                    {p.businessOpportunity && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>BUSINESS OPPORTUNITY</div><div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.businessOpportunity}</div></div>}
+                    {p.contentNeeded && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>CONTENT NEEDED</div><div style={{ fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.contentNeeded}</div></div>}
+                    {!!p.relevantProducts?.length && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>RELEVANT PRODUCTS / SERVICES</div><ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.relevantProducts.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+                    {!!p.relevantPages?.length && <div><div style={{ fontSize: 10, color: "#facc15", fontWeight: 700, marginBottom: 3 }}>RELEVANT WEBSITE PAGES</div><ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{p.relevantPages.map((item, i) => <li key={i}><a href={item.url} target="_blank" rel="noreferrer" style={{ color: "#93c5fd" }}>{item.pageTitle || item.url}</a></li>)}</ul></div>}
+                  </div>
                   <button
                     type="button"
                     onClick={() => handleGenerateContent(p)}

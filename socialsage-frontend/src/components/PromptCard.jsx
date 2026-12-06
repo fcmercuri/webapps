@@ -83,6 +83,37 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
 
       {prompt.focusArea && <div style={{ color: "#bbb", fontSize: "0.82rem" }}><strong style={{ color: "#ffd945" }}>Focus Area:</strong> {prompt.focusArea}</div>}
 
+      <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 12, display: "grid", gap: 10 }}>
+        <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>RELEVANT BUYER SEGMENT</div>
+          <div style={{ color: "#bbb", fontSize: "0.84rem", lineHeight: 1.5 }}>{prompt.buyerSegment || "Not specified"}</div>
+        </div>
+        {prompt.whyAsking && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>WHY THEY ARE ASKING</div>
+          <div style={{ color: "#bbb", fontSize: "0.84rem", lineHeight: 1.5 }}>{prompt.whyAsking}</div>
+        </div>}
+        {!!prompt.purchaseConsiderations?.length && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>PURCHASE CONSIDERATIONS</div>
+          <ul style={{ margin: 0, paddingLeft: 18, color: "#bbb", fontSize: "0.84rem", lineHeight: 1.6 }}>{prompt.purchaseConsiderations.map((item, index) => <li key={index}>{item}</li>)}</ul>
+        </div>}
+        {prompt.businessOpportunity && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>BUSINESS OPPORTUNITY</div>
+          <div style={{ color: "#bbb", fontSize: "0.84rem", lineHeight: 1.5 }}>{prompt.businessOpportunity}</div>
+        </div>}
+        {prompt.contentNeeded && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>CONTENT NEEDED</div>
+          <div style={{ color: "#bbb", fontSize: "0.84rem", lineHeight: 1.5 }}>{prompt.contentNeeded}</div>
+        </div>}
+        {!!prompt.relevantProducts?.length && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>RELEVANT PRODUCTS / SERVICES</div>
+          <ul style={{ margin: 0, paddingLeft: 18, color: "#bbb", fontSize: "0.84rem", lineHeight: 1.6 }}>{prompt.relevantProducts.map((item, index) => <li key={index}>{item}</li>)}</ul>
+        </div>}
+        {!!prompt.relevantPages?.length && <div>
+          <div style={{ color: "#ffd945", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em", marginBottom: 4 }}>RELEVANT WEBSITE PAGES</div>
+          <ul style={{ margin: 0, paddingLeft: 18, color: "#bbb", fontSize: "0.84rem", lineHeight: 1.6 }}>{prompt.relevantPages.map((page, index) => <li key={index}><a href={page.url} target="_blank" rel="noreferrer" style={{ color: "#93c5fd" }}>{page.pageTitle || page.url}</a></li>)}</ul>
+        </div>}
+      </div>
+
       {/* Generate Button */}
       <motion.button
         onClick={() => onGenerate(prompt._id)}

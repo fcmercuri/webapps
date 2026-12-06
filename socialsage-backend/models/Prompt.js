@@ -5,6 +5,13 @@ const promptSchema = new mongoose.Schema({
   description: { type: String },
   category: { type: String }, // "SEO", "Social", "Blog", etc.
   focusArea: { type: String }, // concise buyer need / commercial topic
+  buyerSegment: { type: String },
+  whyAsking: { type: String },
+  purchaseConsiderations: [{ type: String }],
+  businessOpportunity: { type: String },
+  contentNeeded: { type: String },
+  relevantProducts: [{ type: String }],
+  relevantPages: [{ pageTitle: { type: String }, url: { type: String } }],
   personaId: { type: mongoose.Schema.Types.ObjectId, ref: 'Persona' },
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
   createdAt: { type: Date, default: Date.now }
