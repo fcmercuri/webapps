@@ -998,24 +998,23 @@ app.post('/api/content/generate', authenticateToken, async (req, res) => {
       ? `Business website for context: ${persona.websiteUrl}. Use this as brand and business context; do not invent claims, prices, guarantees or product features that are not supplied.`
       : 'No business website was supplied. Do not invent company-specific claims or product details.';
 
-    // Only pass through internal URLs already present in the website research evidence.
-    const siteOrigin = persona.websiteUrl ? new URL(persona.websiteUrl).origin : null;
-    const evidencedUrls = new Set([
-      persona.websiteUrl,
-      ...(persona.websiteEvidence || []).map(item => item && item.url),
-      ...((persona.businessProfile && persona.businessProfile.evidencePages) || []).map(item => item && item.url)
-    ].filter(Boolean).map(value => {
-      try { return new URL(value, persona.websiteUrl).href; } catch (_) { return null; }
-    }).filter(Boolean));
-    const relevantInternalPages = (prompt.relevantPages || []).filter(page => {
+    // Use the exact first-party page recommendations saved on this prompt card.
+    // The prompt-generation step has already grounded these URLs in the supplied website research.
+    // Here, validate that they belong to the same website, but do not discard them merely because
+    // they are not duplicated in the persona's shorter evidence list.
+    let siteOrigin = null;
+    try { siteOrigin = persona.websiteUrl ? new URL(persona.websiteUrl).origin : null; } catch (_) {}
+    const relevantInternalPages = (prompt.relevantPages || []).flatMap(page => {
+      if (!page || !page.url || !siteOrigin) return [];
       try {
         const parsed = new URL(page.url, persona.websiteUrl);
-        return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === siteOrigin && evidencedUrls.has(parsed.href);
-      } catch (_) { return false; }
+        if (!['http:', 'https:'].includes(parsed.protocol) || parsed.origin !== siteOrigin) return [];
+        return [{ pageTitle: String(page.pageTitle || '').trim(), url: parsed.href }];
+      } catch (_) { return []; }
     });
     const internalLinkContext = relevantInternalPages.length
       ? relevantInternalPages.map(page => `- ${page.pageTitle || 'Relevant page'}: ${page.url}`).join('\n')
-      : 'No relevant internal page URLs are evidenced. Do not invent URLs or add placeholder links.';
+      : 'This prompt has no recommended first-party page URLs. Do not invent URLs or add placeholder links.';
     const relevantProductsContext = (prompt.relevantProducts || []).length
       ? prompt.relevantProducts.join('; ')
       : 'No specific products or services were confidently evidenced for this prompt.';
@@ -1056,7 +1055,7 @@ INSTRUCTIONS
 1. Treat the buyer question and content brief as the exact assignment. Answer the question directly and completely; do not replace it with generic advice.
 2. Write for the named buyer segment, reflecting its real decision context, motivations, purchase criteria and objections. Make the copy specific to this business and its evidenced offer.
 3. Follow the requested deliverable format: ${formatInstruction}
-4. INTERNAL LINKING: naturally embed relevant supplied first-party page URLs as descriptive Markdown links within the sentences where they add value. Prefer the most relevant product, service, category or supporting page. Do not append a bare URL list, invent links, or use generic anchors such as "click here". If no evidenced URL is supplied, do not fabricate one.
+4. INTERNAL LINKING: the list above contains the relevant website-page recommendations shown on the selected prompt card. Treat those recommendations as part of the content brief. Include every supplied recommended page as a contextual, descriptive Markdown internal link at least once in the finished copy, placing it in the section where it is genuinely useful. Use natural anchor text that describes the destination. Do not merely list URLs, omit recommended links, invent additional URLs, or use generic anchors such as "click here". If the list is empty, do not fabricate links.
 5. E-E-A-T: demonstrate useful subject understanding through accurate explanations, practical decision guidance and clear reasoning. Use first-hand experience, author credentials, customer outcomes, reviews, certifications, case studies or named experts only when explicitly evidenced in the supplied material. Never fabricate experience, expertise, authority, testimonials or proof. Distinguish established facts from reasonable interpretation where needed.
 6. SEO, GEO and AEO: give a concise, direct answer near the beginning; organise the page with descriptive question-led headings; make important passages independently understandable; use relevant entities and terminology naturally; explain comparisons and decision criteria clearly; and include concise FAQs only when they answer genuine follow-up questions. Do not keyword-stuff or repeat the same point to target variations.
 7. PUBLISH-READY STANDARD: output only the final copy a business can publish. Do not include meta titles, meta descriptions, URL slugs, SEO metadata, content strategy, writer instructions, recommendations, notes to the editor, bracketed placeholders, "insert here" text, or requests for the business to add missing information. If a fact is not evidenced, omit the claim or state the limitation naturally in reader-facing copy.
