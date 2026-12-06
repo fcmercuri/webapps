@@ -16,7 +16,7 @@ export default function Saved() {
         const res = await api.get("/api/content"); // adjust if your endpoint differs
         setItems(res.data || []);
       } catch (err) {
-        setError(err.response?.data?.error || "Failed to load saved content");
+        setError(err.response?.data?.error || "Failed to load saved assets");
       } finally {
         setLoading(false);
       }
@@ -60,7 +60,7 @@ export default function Saved() {
           >
             <img
               src="/logo.jpg"
-              alt="SocialSage"
+              alt="sAInthetic"
               style={{ width: 32, height: 32, borderRadius: 10 }}
             />
             <span style={{ color: "#fff", fontWeight: 700 }}>Menu</span>
@@ -71,10 +71,10 @@ export default function Saved() {
           <h1
             style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 16 }}
           >
-            Saved content
+            Saved messaging & content
           </h1>
 
-          {loading && <p style={{ color: "#bbb" }}>Loading saved content…</p>}
+          {loading && <p style={{ color: "#bbb" }}>Loading saved assets…</p>}
 
           {error && (
             <div
@@ -93,7 +93,7 @@ export default function Saved() {
 
           {!loading && !error && items.length === 0 && (
             <p style={{ color: "#bbb" }}>
-              You do not have any saved content yet.
+              You don't have any saved messaging or content yet. Save a draft to keep it here.
             </p>
           )}
 

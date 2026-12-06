@@ -71,7 +71,7 @@ export default function Prompts() {
         setLoading(false);
         setPrompts([]);
         setError(
-          "You have used your 5 free persona prompt generations. Upgrade to unlock prompts for all personas."
+          "You have used your 5 free research prompt generations. Upgrade to unlock prompts for all personas."
         );
         return;
       }
@@ -259,7 +259,7 @@ export default function Prompts() {
           <h1
             style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 8 }}
           >
-            Persona prompts for LLMs
+            Buyer research prompts
           </h1>
 
           {error && (
@@ -277,7 +277,7 @@ export default function Prompts() {
                 flexWrap: "wrap",
               }}
             >
-              <span style={{ color: "#bbb", fontSize: 14 }}>Persona:</span>
+              <span style={{ color: "#bbb", fontSize: 14 }}>Buyer profile:</span>
               <select
                 value={selectedPersonaId}
                 onChange={(e) => setSelectedPersonaId(e.target.value)}
@@ -301,33 +301,32 @@ export default function Prompts() {
               {isFreePlan && (
                 <span style={{ color: "#facc15", fontSize: 12 }}>
                   Used {promptGenerationsUsed} / {MAX_FREE_GENERATIONS} free
-                  persona prompts
+                  research prompt generations
                 </span>
               )}
             </div>
           ) : (
             !error && (
               <p style={{ color: "#bbb", marginBottom: 16 }}>
-                You do not have any personas yet. Go to the Dashboard and
-                generate personas first.
+                You don't have any buyer profiles yet. Start an analysis from your dashboard first.
               </p>
             )
           )}
 
           {loading && (
             <p style={{ color: "#bbb" }}>
-              Generating prompts for this persona…
+              Developing research prompts for this buyer profile…
             </p>
           )}
 
           {selectedPersona && !loading && prompts.length > 0 && (
             <p style={{ color: "#bbb", maxWidth: 640, marginBottom: 24 }}>
-              These prompts are generated from:{" "}
+              These AI-generated prompts are based on:{" "}
               <span style={{ color: "#ffd945", fontWeight: 600 }}>
                 {selectedPersona.name}
               </span>
-              . Copy any of them into your favourite LLM or search engine.
-              {keywordLoading && " Extracting focus keywords…"}
+              . Use them to investigate buyer priorities and objections. They are hypotheses, not verified customer questions.
+              {keywordLoading && " Identifying focus keywords…"}
             </p>
           )}
 
@@ -459,9 +458,7 @@ export default function Prompts() {
                 <strong>
                   {promptGenerationsUsed} / {MAX_FREE_GENERATIONS}
                 </strong>{" "}
-                free persona prompt generations. Upgrade to unlock unlimited
-                prompt generations and full access to all prompts for every
-                persona.
+                free research prompt generations. Upgrade to unlock more research prompts across your buyer profiles.
               </p>
               <button
                 type="button"

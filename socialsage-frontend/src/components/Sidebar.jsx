@@ -9,11 +9,11 @@ export default function Sidebar({ isOpen, onItemClick }) {
 
   const menuItems = [
     { icon: '⌂', label: 'Home', path: '/dashboard' },
-    { icon: '♙', label: 'Buyer Personas', path: '/personas' },
-    { icon: '⌕', label: 'Customer Questions', path: '/prompts' },
-    { icon: '✧', label: 'Content Opportunities', path: '/content' },
-    { icon: '▣', label: 'Saved Reports', path: '/saved' },
-    { icon: '◫', label: 'Analytics', path: '/analytics' },
+    { icon: '♙', label: 'Buyer Profiles', path: '/personas' },
+    { icon: '⌕', label: 'Buyer Research Prompts', path: '/prompts' },
+    { icon: '✧', label: 'Messaging & Content', path: '/content' },
+    { icon: '▣', label: 'Saved Assets', path: '/saved' },
+    { icon: '◫', label: 'Audience Overview', path: '/analytics' },
     { icon: '⚙', label: 'Account & Billing', path: '/account' },
   ];
 
@@ -113,7 +113,7 @@ export default function Sidebar({ isOpen, onItemClick }) {
         ))}
       </nav>
 
-      {/* Premium: Schema FAQs (blurred, locked) */}
+      {/* Premium: Decision Frameworks (blurred, locked) */}
       <div
         style={{
           padding: '0 10px 12px 10px',

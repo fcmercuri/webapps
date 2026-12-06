@@ -79,7 +79,7 @@ export default function Personas() {
     >
       <img
         src="/logo.jpg"
-        alt="SocialSage"
+        alt="sAInthetic"
         style={{ width: 32, height: 32, borderRadius: 10 }}
       />
       <span style={{ color: "#fff", fontWeight: 700 }}>Menu</span>
@@ -89,8 +89,12 @@ export default function Personas() {
 
         <div className="dashboard-content">
           <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: 16 }}>
-            Personas
+            Buyer profiles
           </h1>
+
+          <p style={{ color: "#aaa", maxWidth: 720, lineHeight: 1.6, marginTop: -6, marginBottom: 22 }}>
+            These profiles are AI-generated hypotheses informed by your public website and selected industry. Opportunity scores are directional prioritisation signals, not measured conversion rates.
+          </p>
 
           {loading && <p style={{ color: "#bbb" }}>Loading personas…</p>}
 
@@ -130,7 +134,7 @@ export default function Personas() {
                   }}
                 >
                   <div style={{ fontSize: 13, color: "#aaa" }}>
-                    Total personas
+                    Buyer profiles
                   </div>
                   <div
                     style={{
@@ -153,7 +157,7 @@ export default function Personas() {
                   }}
                 >
                   <div style={{ fontSize: 13, color: "#aaa" }}>
-                    Premium personas
+                    Enhanced profiles
                   </div>
                   <div
                     style={{
@@ -204,10 +208,10 @@ export default function Personas() {
                       marginBottom: 4,
                     }}
                   >
-                    Most converting persona
+                    Highest-priority buyer profile
                     {typeof topConverting.conversionScore === "number" && (
                       <span style={{ color: "#aaa", marginLeft: 8 }}>
-                        · Score: {topConverting.conversionScore.toFixed(2)}
+                        · Opportunity score: {topConverting.conversionScore.toFixed(2)}
                       </span>
                     )}
                   </div>

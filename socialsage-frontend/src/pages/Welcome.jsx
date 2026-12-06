@@ -87,10 +87,10 @@ export default function Welcome() {
               margin: 0,
             }}
           >
-            Welcome to sAInthetic
+            Welcome to buyer decision intelligence
           </h1>
           <p style={{ color: "#bbb", marginTop: 8 }}>
-            Onboarding your new AI‑powered workspace
+            Your workspace for understanding buyer choices
           </p>
         </div>
 
@@ -137,9 +137,9 @@ export default function Welcome() {
               fontSize: "0.9rem",
             }}
           >
-            <li>Select your industry to generate your first AI persona.</li>
-            <li>Explore the ready‑made prompts attached to that persona.</li>
-            <li>Turn those prompts into tailored website content and offers.</li>
+            <li>Select your industry and add your website to create initial buyer-profile hypotheses.</li>
+            <li>Explore research prompts that help investigate buyer priorities and objections.</li>
+            <li>Turn validated insights into sharper messaging and content drafts.</li>
           </ul>
         </div>
 

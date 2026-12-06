@@ -10,9 +10,9 @@ const SANITY_QUERY = encodeURIComponent(
 const SANITY_URL = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2021-06-07/data/query/${SANITY_DATASET}?query=${SANITY_QUERY}`;
 
 const blogMeta = {
-  title: "sAInthetic Blog | AI Personas & Marketing Strategies for SaaS Growth",
+  title: "sAInthetic | Buyer Decision Intelligence, Customer Research & Growth",
   description:
-    "Master buyer personas and AI content strategies. Learn how expert marketers use personas to 2X ROI, personalize at scale, and align sales teams.",
+    "Explore practical thinking on buyer decisions, customer research, competitive positioning and evidence-led messaging for growth teams.",
 };
 
 export default function Blog() {
@@ -367,8 +367,8 @@ nav.blog-nav { padding: 1rem; }
                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3>AI-Powered Personas</h3>
-              <p>Generate targeted buyer personas instantly</p>
+              <h3>Understand the buying decision</h3>
+              <p>Explore buyer priorities, objections and the alternatives shaping a purchase.</p>
               <a href="https://sainthetic.com/" className="blog-hero-link">Try sAInthetic →</a>
             </div>
           </section>
@@ -376,7 +376,7 @@ nav.blog-nav { padding: 1rem; }
 
         <section>
           <h2 className="blog-section-title">Recent Articles</h2>
-          <p className="blog-section-desc">Deep dive into AI marketing strategies and buyer persona mastery</p>
+          <p className="blog-section-desc">Ideas and practical frameworks for understanding why buyers choose, hesitate and switch</p>
 
           <div className="blog-articles-grid">
             {loading ? (
@@ -406,8 +406,8 @@ nav.blog-nav { padding: 1rem; }
 
       <footer className="post-footer">
         <div className="post-footer-content">
-          <h3>Ready to create personas that convert?</h3>
-          <p>Generate AI-powered buyer personas instantly with sAInthetic</p>
+          <h3>Ready to understand the decisions behind your market?</h3>
+          <p>Start with your website and build a clearer picture of the buyers you want to reach.</p>
           <div className="cta-grid">
             <a href="https://sainthetic.com/register" className="cta-primary">Get Started Free</a>
             {firstPost && (
