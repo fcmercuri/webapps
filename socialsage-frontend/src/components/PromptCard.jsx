@@ -55,6 +55,8 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
         <span>{prompt.category}</span>
       </div>
 
+      <div style={{ color: "#9ca3af", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.08em" }}>BUYER QUESTION · LLM SEARCH PROMPT</div>
+
       {/* Title */}
       <h4 style={{
         margin: 0,
@@ -66,6 +68,8 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
         {prompt.title}
       </h4>
 
+      <div style={{ color: "#9ca3af", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.08em", marginTop: 4 }}>SUGGESTED CONTENT / COPY BRIEF</div>
+
       {/* Description */}
       <p style={{
         margin: 0,
@@ -76,6 +80,8 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
       }}>
         {prompt.description}
       </p>
+
+      {prompt.focusArea && <div style={{ color: "#bbb", fontSize: "0.82rem" }}><strong style={{ color: "#ffd945" }}>Focus Area:</strong> {prompt.focusArea}</div>}
 
       {/* Generate Button */}
       <motion.button
@@ -96,7 +102,7 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
           marginTop: '8px'
         }}
       >
-        {isGenerating ? 'Building draft…' : 'Create messaging draft →'}
+        {isGenerating ? 'Building draft…' : 'Generate this content →'}
       </motion.button>
     </motion.div>
   );
