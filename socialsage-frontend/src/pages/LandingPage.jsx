@@ -178,20 +178,20 @@ export default function LandingPage() {
 
   const faqItems = [
     {
-      question: "What are persona-driven AI prompts?",
+      question: "What is buyer decision intelligence?",
       answer: "Persona-driven AI prompts are LLM prompts built around a specific customer persona's goals, pain points, and intent. Instead of using generic prompts, persona-driven prompts guide AI tools to produce content that matches how a real audience thinks, searches, and decides."
     },
     {
-      question: "How is this different from a regular AI prompt generator?",
-      answer: "Most AI prompt generators create one-off or generic prompts. sAInthetic connects AI-generated customer personas to reusable prompt libraries, so every prompt stays consistent with your target audience and brand voice."
+      question: "How is sAInthetic different from a persona or content generator?",
+      answer: "A persona generator describes a hypothetical customer. A content generator creates copy. sAInthetic focuses on the decision between considering and choosing: what buyers need to believe, where your case is weaker or unclear, and what to address. Findings should be labelled as website evidence, competitor evidence or AI-generated hypotheses—not presented as verified customer research."
     },
     {
-      question: "How does sAInthetic generate customer personas?",
+      question: "What information does sAInthetic use?",
       answer: (<>sAInthetic uses AI to synthesize personas based on:<br /><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Industry context</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Role-specific goals and pain points</span><br /><span style={{ color: "#ffd945", fontWeight: 600 }}>&bull; Common customer behaviors and intent patterns</span></>)
     },
     {
-      question: "Are these personas based on real customer data?",
-      answer: "The personas are synthetic, meaning they are generated using AI models trained on broad patterns rather than individual user data. This allows you to explore realistic audience behavior without collecting or storing personal data."
+      question: "Are the findings based on real customer research?",
+      answer: "No. The initial analysis uses publicly available website information and AI reasoning. It does not interview your customers or access private customer records. We distinguish observable website evidence from hypotheses that should be validated with real customers."
     },
     {
       question: "Can I use sAInthetic with ChatGPT or other LLMs?",
@@ -210,16 +210,16 @@ export default function LandingPage() {
       answer: "Yes. sAInthetic does not require sensitive customer data to generate personas or prompts. Any inputs you provide are used only to improve your experience and are not shared."
     },
     {
-      question: "We already know our ICP. Do we still need sAInthetic?",
-      answer: "Knowing your ICP is a useful starting point. sAInthetic helps you go further by uncovering the specific questions your buyers ask tools like ChatGPT and Perplexity. These questions reveal content gaps your competitors may have missed and give your team clearer ideas for what to create next."
+      question: "We already know our ideal customer. Why use sAInthetic?",
+      answer: "Knowing who you target is only part of the picture. sAInthetic is intended to help you examine how that buyer evaluates options, what they need to see before choosing, and whether your website makes the case clearly against alternatives."
     },
     {
-      question: "Will AI-generated content sound generic?",
-      answer: "Not with sAInthetic. Content ideas are informed by each persona's goals, pain points and search questions, rather than a generic prompt. This gives your writers a clear audience and purpose to work from, while leaving them in control of the final content."
+      question: "Does sAInthetic show what real customers think?",
+      answer: "It does not claim to know what individual customers think. It analyses public website material and generates clearly labelled hypotheses about buyer needs and decision barriers. Those hypotheses need validation against customer interviews, sales conversations or behavioural data."
     },
     {
-      question: "We already have writers. How does sAInthetic fit into our workflow?",
-      answer: "sAInthetic makes your writers faster and more strategic, not redundant. Instead of spending hours researching what to write, your team gets a ready-made brief: the persona, the questions they ask, and the angle that converts. Writers focus on craft; sAInthetic handles the intelligence layer."
+      question: "Who is sAInthetic for?",
+      answer: "For founders, product marketers and growth teams who need to sharpen positioning, improve key website pages and understand how their offer compares with the alternatives buyers consider."
     }
   ];
 
@@ -3080,28 +3080,28 @@ export default function LandingPage() {
         <section className="sainthetic-reference-top">
           <header id="hero" className="reference-hero">
             <div className="reference-hero-copy">
-              <div className="reference-eyebrow"><span>⚡</span> Buyer intelligence for content teams</div>
-              <h1>Understand your buyers.<br/>Find the questions<br/><span>that move them to act.</span></h1>
-              <p className="reference-subtitle">Build a clearer picture of your buyers, map the questions shaping their decisions, and turn those insights into focused content briefs. sAInthetic connects audience research with practical content planning.</p>
+              <div className="reference-eyebrow"><span>⚡</span> Buyer decision intelligence for growing businesses</div>
+              <h1>See why buyers choose.<br/>Find where you lose them.<br/><span>Know what to fix next.</span></h1>
+              <p className="reference-subtitle">sAInthetic analyses your website and the alternatives buyers may consider to map the decision: what matters to customers, which objections remain unanswered, where competitors make a stronger case, and which gaps your business can address. Turn that diagnosis into a prioritised action plan.</p>
               <div className="reference-actions">
-                <a className="reference-primary" href="/register">Create my free account <span>→</span></a>
-                <a className="reference-secondary" href="#try-persona">Preview a sample persona <span className="preview-arrow" aria-hidden="true">→</span></a>
+                <a className="reference-primary" href="/register">Analyse my buyer decision gaps <span>→</span></a>
+                <a className="reference-secondary" href="#try-persona">See how the analysis works <span className="preview-arrow" aria-hidden="true">→</span></a>
               </div>
               <div className="reference-reassurance"><span>✓&nbsp; Free plan available</span><span>✓&nbsp; No credit card</span><span>✓&nbsp; Cancel anytime</span><span>✓&nbsp; Setup in 60 sec</span></div>
             </div>
-            <div className="reference-visual" aria-label="Preview of the sAInthetic buyer persona dashboard">
+            <div className="reference-visual" aria-label="Illustrative preview of a buyer decision analysis">
               <div className="reference-app-window">
                 <div className="reference-window-dots"><i></i><i></i><i></i></div>
                 <div className="reference-app-sidebar">
                   <div className="reference-mini-brand"><span className="mini-logo">●</span> sAInthetic</div>
                   <div>⌂ &nbsp;Dashboard</div>
-                  <div className="active">♙ &nbsp;Buyer Personas</div>
-                  <div>◎ &nbsp;AI Questions</div>
-                  <div>▣ &nbsp;Content Ideas</div>
-                  <div>◷ &nbsp;Tracking</div>
+                  <div className="active">♙ &nbsp;Decision Map</div>
+                  <div>◎ &nbsp;Decision Criteria</div>
+                  <div>▣ &nbsp;Competitive Gaps</div>
+                  <div>◷ &nbsp;Action Plan</div>
                 </div>
                 <div className="reference-persona-panel">
-                  <h3>Buyer Persona</h3>
+                  <h3>Buyer Decision Map</h3>
                   <div className="reference-persona-profile">
                     <div className="reference-persona-avatar" role="img" aria-label="Illustrative male buyer persona portrait" />
                     <div>
@@ -3154,14 +3154,14 @@ export default function LandingPage() {
           </header>
 
           <section id="features" className="reference-features" aria-label="Product benefits">
-            <article><div className="reference-feature-icon">♧</div><h3>Understand buyers</h3><p>Structured buyer profiles<br/>built around goals,<br/>needs and objections</p></article>
-            <article><div className="reference-feature-icon">▢</div><h3>Discover AI questions</h3><p>Explore AI-generated<br/>buyer questions across<br/>discovery to decision</p></article>
-            <article><div className="reference-feature-icon">✧</div><h3>Create better content</h3><p>Prioritised content angles<br/>and briefs shaped by<br/>buyer intent</p></article>
+            <article><div className="reference-feature-icon">♧</div><h3>Map the decision</h3><p>Understand buyer triggers,<br/>selection criteria and<br/>purchase objections</p></article>
+            <article><div className="reference-feature-icon">▢</div><h3>Compare alternatives</h3><p>See how your positioning<br/>answers buyer needs versus<br/>the alternatives they consider</p></article>
+            <article><div className="reference-feature-icon">✧</div><h3>Prioritise what to change</h3><p>Turn decision gaps into<br/>specific messaging, page<br/>and content actions</p></article>
           </section>
 
           <section className="reference-growth-bar" aria-label="sAInthetic community and illustrative results">
-            <div className="growth-message"><span className="growth-icon">▥</span><strong>Turn buyer insight into<br/>content action.</strong></div>
-            <div className="growth-count"><strong>Built for marketers</strong><span>who want to understand buyer intent</span></div>
+            <div className="growth-message"><span className="growth-icon">▥</span><strong>Find the gaps between<br/>buyer needs and your case.</strong></div>
+            <div className="growth-count"><strong>Built for marketers</strong><span>who need a clearer view of buyer decisions</span></div>
             <div className="growth-count growth-savings">
               <strong>$150<span className="growth-period">/wk</span></strong>
               <span>illustrative time value saved</span>
@@ -3179,8 +3179,8 @@ export default function LandingPage() {
           </section>
 
           <section id="pricing" className="reference-pricing">
-            <h2>Turn buyer insight into better content.</h2>
-            <p className="pricing-intro">Start with a buyer persona, explore decision-stage questions and build your first content ideas. Free to try, no credit card required.</p>
+            <h2>Understand why buyers choose—and what could change their decision.</h2>
+            <p className="pricing-intro">Start with your website and the competitors buyers compare. Get a structured first-pass decision map, with evidence separated from AI-generated hypotheses.</p>
             <div className="reference-pricing-grid">
               <article className="reference-price-card">
                 <h3>Free</h3><p>Your first step to understanding<br/>what your buyers care about.</p>
