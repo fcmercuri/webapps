@@ -3064,14 +3064,14 @@ export default function LandingPage() {
               <article className="bd-price-card">
                 <h3>Starter</h3><p>For individuals and small teams developing a clearer view of their buyers.</p>
                 <div className="bd-price">£19 <span>/ month</span></div>
-                <ul><li>Up to 5 buyer profiles</li><li>More research prompts</li><li>Content ideas and drafts</li><li>Email support</li></ul>
+                <ul><li>Up to 5 buyer profiles</li><li>Full research prompts</li><li>Content ideas and topics</li><li>Email support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH1fPwyyuQCEbaZt4loxPH")}>Choose Starter</button>
               </article>
               <article className="bd-price-card featured">
                 <span className="bd-popular">Most popular</span>
                 <h3>Pro</h3><p>For growing teams that need more profiles and a repeatable workflow.</p>
                 <div className="bd-price">£49 <span>/ month</span></div>
-                <ul><li>Unlimited buyer profiles</li><li>Advanced research prompts</li><li>Content ideas and briefs</li><li>Priority support</li></ul>
+                <ul><li>Unlimited buyer profiles</li><li>Advanced research prompts</li><li>Content ideas, briefs and tracking</li><li>Priority support</li></ul>
                 <button type="button" onClick={() => handleUpgrade("price_1SdH2yPwyyuQCEbacY3y1487")}>Choose Pro</button>
               </article>
             </div>
