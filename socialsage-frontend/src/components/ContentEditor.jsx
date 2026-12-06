@@ -13,6 +13,7 @@ function markdownToHtml(markdown) {
   let paragraph = [];
 
   const inline = (value) => escapeHtml(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -123,7 +124,7 @@ export default function ContentEditor({ content, onSave }) {
           style={{ width: '100%', minHeight: 520, boxSizing: 'border-box', padding: 18, border: '1px solid #d1d5db', borderRadius: 10, color: '#111827', fontSize: 15, lineHeight: 1.75, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', resize: 'vertical' }} />
       ) : (
         <article className="generated-content-preview" style={{ minHeight: 320, padding: '22px 26px', border: '1px solid #e5e7eb', borderRadius: 10, color: '#273244', fontSize: 16, lineHeight: 1.8, overflowWrap: 'anywhere' }}>
-          <style>{'.generated-content-preview h1,.generated-content-preview h2,.generated-content-preview h3{color:#111827;line-height:1.3;margin:1.5em 0 .55em}.generated-content-preview h1{font-size:2em}.generated-content-preview h2{font-size:1.5em}.generated-content-preview h3{font-size:1.2em}.generated-content-preview p{margin:.7em 0}.generated-content-preview ul{padding-left:1.5em}.generated-content-preview li{margin:.35em 0}.generated-content-preview strong{font-weight:700;color:#111827}.generated-content-preview code{background:#f3f4f6;padding:2px 5px;border-radius:4px}'} </style>
+          <style>{'.generated-content-preview h1,.generated-content-preview h2,.generated-content-preview h3{color:#111827;line-height:1.3;margin:1.5em 0 .55em}.generated-content-preview h1{font-size:2em}.generated-content-preview h2{font-size:1.5em}.generated-content-preview h3{font-size:1.2em}.generated-content-preview p{margin:.7em 0}.generated-content-preview ul{padding-left:1.5em}.generated-content-preview li{margin:.35em 0}.generated-content-preview strong{font-weight:700;color:#111827}.generated-content-preview code{background:#f3f4f6;padding:2px 5px;border-radius:4px}.generated-content-preview a{color:#2563eb;text-decoration:underline;text-underline-offset:2px}'} </style>
           <div dangerouslySetInnerHTML={{ __html: previewHtml }} />
         </article>
       )}

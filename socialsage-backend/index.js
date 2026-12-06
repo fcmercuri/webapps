@@ -986,17 +986,39 @@ app.post('/api/content/generate', authenticateToken, async (req, res) => {
       : 'Write the complete deliverable in natural English.';
     const category = String(prompt.category || type || 'General').trim().toLowerCase();
     const formatByCategory = {
-      seo: 'SEO PAGE BRIEF: provide (1) recommended page purpose and search intent, (2) SEO title under 60 characters, (3) meta description around 150-160 characters, (4) suggested URL slug, (5) one H1, (6) a logical H2/H3 outline, (7) useful draft copy under each heading where appropriate, (8) internal-link suggestions, (9) 4-6 genuinely useful FAQs with concise answers, and (10) one relevant CTA. Do not label the entire deliverable as a blog post unless the brief asks for one.',
-      social: 'SOCIAL PUBLISHING ASSET: state the recommended platform and objective; write a strong opening hook; provide the finished platform-native post with line breaks; include a clear but natural CTA; add a small set of relevant hashtags only where appropriate; then give a separate visual/creative direction. Do not include article metadata or blog headings.',
-      blog: 'BLOG ARTICLE: start with the article title, then a short standfirst, engaging introduction, descriptive H2 sections and H3 sub-sections where useful, practical examples or steps, a concise conclusion and a contextual CTA. Include SEO title, meta description and URL slug in a clearly separated publishing metadata section after the article. Avoid generic filler and do not use headings that merely say Introduction or Conclusion.',
-      website: 'WEBSITE COPY: identify the page type; provide a hero headline, supporting subheading and primary CTA; then write clearly labelled page sections in the order a visitor should encounter them, benefit-led copy, proof points only when supported by supplied evidence, objection handling/FAQ where relevant, and a final CTA. Keep copy scannable and ready to paste into a page builder.',
-      email: 'EMAIL: provide a subject line, preview text, greeting, concise body with a clear message and natural paragraph breaks, one primary CTA, and sign-off. If useful, add one alternate subject line separately. Do not add blog-style headings.',
-      general: 'Choose the format best suited to the brief and give a complete, usable deliverable with a clear title, logical sections, concrete detail and an appropriate CTA.'
+      seo: 'Write the complete final SEO page copy, not an SEO plan or brief. Start with one clear H1, answer the buyer question directly near the beginning, then use descriptive H2/H3 sections, useful decision guidance, relevant first-party internal links, genuinely useful FAQs only where they help, and a natural CTA. Do not include meta titles, meta descriptions, URL slugs, keyword recommendations, page recommendations or publishing metadata.',
+      social: 'SOCIAL PUBLISHING ASSET: provide the finished platform-native post with a strong opening, natural line breaks and one clear CTA. Add relevant hashtags only where appropriate. Do not include article metadata or editorial instructions.',
+      blog: 'Write the complete publish-ready article: a compelling article title, concise standfirst, direct answer in the opening, engaging introduction, descriptive H2/H3 sections, useful examples or steps, relevant first-party internal links, a concise conclusion and contextual CTA. Do not include meta titles, meta descriptions, URL slugs, keyword recommendations or publishing metadata.',
+      website: 'Write complete final website copy ready to paste into a page builder: a clear H1, supporting opening, benefit-led sections in visitor order, evidence-backed proof, relevant first-party internal links, objection handling or FAQs where useful, and a natural CTA. Do not include strategy notes, recommendations or placeholders.',
+      email: 'Write the complete email with subject line, preview text, greeting, concise body, one primary CTA and sign-off. Do not add editorial notes or placeholders.',
+      general: 'Choose the format best suited to the brief and provide the complete final deliverable with a clear title, logical sections, concrete detail and an appropriate CTA. Do not provide a plan or recommendations instead of the deliverable.'
     };
     const formatInstruction = formatByCategory[category] || formatByCategory.general;
     const websiteContext = persona.websiteUrl
       ? `Business website for context: ${persona.websiteUrl}. Use this as brand and business context; do not invent claims, prices, guarantees or product features that are not supplied.`
       : 'No business website was supplied. Do not invent company-specific claims or product details.';
+
+    // Only pass through internal URLs already present in the website research evidence.
+    const siteOrigin = persona.websiteUrl ? new URL(persona.websiteUrl).origin : null;
+    const evidencedUrls = new Set([
+      persona.websiteUrl,
+      ...(persona.websiteEvidence || []).map(item => item && item.url),
+      ...((persona.businessProfile && persona.businessProfile.evidencePages) || []).map(item => item && item.url)
+    ].filter(Boolean).map(value => {
+      try { return new URL(value, persona.websiteUrl).href; } catch (_) { return null; }
+    }).filter(Boolean));
+    const relevantInternalPages = (prompt.relevantPages || []).filter(page => {
+      try {
+        const parsed = new URL(page.url, persona.websiteUrl);
+        return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === siteOrigin && evidencedUrls.has(parsed.href);
+      } catch (_) { return false; }
+    });
+    const internalLinkContext = relevantInternalPages.length
+      ? relevantInternalPages.map(page => `- ${page.pageTitle || 'Relevant page'}: ${page.url}`).join('\n')
+      : 'No relevant internal page URLs are evidenced. Do not invent URLs or add placeholder links.';
+    const relevantProductsContext = (prompt.relevantProducts || []).length
+      ? prompt.relevantProducts.join('; ')
+      : 'No specific products or services were confidently evidenced for this prompt.';
 
     const systemPrompt = 'You are a senior content strategist and professional copywriter. ' +
       languageInstruction + ' Follow the supplied content brief closely. Produce a polished, practical, publish-ready deliverable. ' +
@@ -1008,6 +1030,12 @@ PROMPT / CONTENT BRIEF:
 ${prompt.description}
 CONTENT CATEGORY: ${prompt.category || 'General'}
 REQUESTED FORMAT: ${type || 'Choose the best format for this prompt'}
+
+RELEVANT PRODUCTS AND FIRST-PARTY INTERNAL PAGES
+Products/services to consider: ${relevantProductsContext}
+Use these evidenced first-party pages as internal links where contextually useful:
+${internalLinkContext}
+When using a supplied page, embed it directly in the copy as a descriptive Markdown link, for example [the relevant service page](https://example.com/evidenced-page). Use natural anchor text, link only where it genuinely helps the reader, and do not merely list URLs or add a separate link-recommendation section. Never link to an external site or invent a URL.
 
 BUYER PERSONA
 Name: ${persona.name || 'Not specified'}
@@ -1025,12 +1053,15 @@ Evidence behind audience fit: ${persona.fitEvidence || 'Hypothesis; validate wit
 ${websiteContext}
 
 INSTRUCTIONS
-1. Treat the prompt title and description as the primary brief. Answer the question or execute the task they specify; do not replace it with a generic article.
-2. Make the output clearly relevant to this persona's motivations, objections, vocabulary and needs. Use the buying stage to calibrate the CTA: educate a cold audience, build confidence for a warm audience, and offer a clear next step to a hot audience.\n3. Use the supplied business context and messaging angle to make the result specific to this company, not interchangeable with a competitor. Where the website does not substantiate a claim, omit it or mark it as something the business should verify.
-3. Follow the content format for the category: ${formatInstruction}
-4. Include concrete, useful detail and a natural next step. Avoid filler and unsupported statistics.
-5. Make the length appropriate to the requested format rather than forcing every deliverable into a long article.
-6. Return only the finished content, with a suitable title and readable structure.`;
+1. Treat the buyer question and content brief as the exact assignment. Answer the question directly and completely; do not replace it with generic advice.
+2. Write for the named buyer segment, reflecting its real decision context, motivations, purchase criteria and objections. Make the copy specific to this business and its evidenced offer.
+3. Follow the requested deliverable format: ${formatInstruction}
+4. INTERNAL LINKING: naturally embed relevant supplied first-party page URLs as descriptive Markdown links within the sentences where they add value. Prefer the most relevant product, service, category or supporting page. Do not append a bare URL list, invent links, or use generic anchors such as "click here". If no evidenced URL is supplied, do not fabricate one.
+5. E-E-A-T: demonstrate useful subject understanding through accurate explanations, practical decision guidance and clear reasoning. Use first-hand experience, author credentials, customer outcomes, reviews, certifications, case studies or named experts only when explicitly evidenced in the supplied material. Never fabricate experience, expertise, authority, testimonials or proof. Distinguish established facts from reasonable interpretation where needed.
+6. SEO, GEO and AEO: give a concise, direct answer near the beginning; organise the page with descriptive question-led headings; make important passages independently understandable; use relevant entities and terminology naturally; explain comparisons and decision criteria clearly; and include concise FAQs only when they answer genuine follow-up questions. Do not keyword-stuff or repeat the same point to target variations.
+7. PUBLISH-READY STANDARD: output only the final copy a business can publish. Do not include meta titles, meta descriptions, URL slugs, SEO metadata, content strategy, writer instructions, recommendations, notes to the editor, bracketed placeholders, "insert here" text, or requests for the business to add missing information. If a fact is not evidenced, omit the claim or state the limitation naturally in reader-facing copy.
+8. Include a relevant, natural CTA where appropriate. Make the length appropriate to the format and the buyer's question; avoid filler.
+9. Return only the finished content, with a suitable content title and readable structure.`;
 
     console.log('Generating prompt-led content:', prompt.title, 'category:', prompt.category, 'persona:', persona.name);
     const rawBody = await callPerplexity(systemPrompt, userPrompt, 'sonar');
