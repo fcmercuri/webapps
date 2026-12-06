@@ -112,7 +112,9 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
     throw new Error('Research response must contain exactly four distinct buyer profiles');
   }
 
-  const allowedUrls = new Set([websiteUrl, ...allowedPageUrls]);\n  const safeEvidenceUrl = (value) => allowedUrls.has(String(value || '')) ? String(value) : websiteUrl;\n  const profile = parsed.businessProfile;
+  const allowedUrls = new Set([websiteUrl, ...allowedPageUrls]);
+  const safeEvidenceUrl = (value) => allowedUrls.has(String(value || '')) ? String(value) : websiteUrl;
+  const profile = parsed.businessProfile;
   const businessProfile = {
     businessName: String(profile.businessName || 'Unknown').slice(0, 160),
     selectedIndustry: industry,
