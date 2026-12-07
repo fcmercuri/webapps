@@ -19,6 +19,8 @@ const { Resend } = require('resend');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
+// Render terminates the public connection at one trusted proxy; use the client IP for public demo throttling.
+app.set('trust proxy', 1);
 
 app.use(express.json());
 
@@ -551,6 +553,124 @@ res.status(500).json({ error: 'Failed to update industry' });
 
 // --- WEBSITE-GROUNDED BUYER RESEARCH ---
 const { buildBuyerResearchPrompt, normaliseBuyerResearch } = require('./services/websiteBuyerResearch');
+
+const publicAuditAttempts = new Map();
+const publicAuditWindowMs = 15 * 60 * 1000;
+const publicAuditMaxAttempts = 3;
+
+app.post('/api/public/buyer-audit', async (req, res) => {
+  const clientKey = String(req.ip || req.socket?.remoteAddress || 'unknown');
+  const now = Date.now();
+  const recentAttempts = (publicAuditAttempts.get(clientKey) || []).filter(time => now - time < publicAuditWindowMs);
+  if (recentAttempts.length >= publicAuditMaxAttempts) {
+    return res.status(429).json({ error: 'You have reached the free preview limit. Create an account to continue your research.' });
+  }
+  recentAttempts.push(now);
+  publicAuditAttempts.set(clientKey, recentAttempts);
+
+  try {
+    const rawWebsite = String(req.body?.websiteUrl || '').trim();
+    if (!rawWebsite || rawWebsite.length > 300) {
+      return res.status(400).json({ error: 'Enter a public business website to run the analysis.' });
+    }
+    const candidate = /^https?:\/\//i.test(rawWebsite) ? rawWebsite : 'https://' + rawWebsite;
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(candidate);
+      if (!['http:', 'https:'].includes(parsedUrl.protocol) || parsedUrl.username || parsedUrl.password || !parsedUrl.hostname.includes('.')) throw new Error('Invalid URL');
+    } catch (_) {
+      return res.status(400).json({ error: 'Enter a valid website address, such as yourcompany.com.' });
+    }
+    const normalizedWebsiteUrl = parsedUrl.origin + parsedUrl.pathname.replace(/\/$/, '');
+    const websitePages = await crawlBusinessWebsite(normalizedWebsiteUrl);
+    const websiteContext = websitePages.map((page, index) =>
+      `PAGE ${index + 1}: ${page.title || page.url}
+URL: ${page.url}
+META DESCRIPTION: ${page.description || 'Not provided'}
+CONTENT: ${page.text}`
+    ).join('\n\n').slice(0, 26000);
+
+    const industry = 'Auto-detect from the website';
+    const { systemPrompt, userPrompt } = buildBuyerResearchPrompt({
+      industry,
+      websiteUrl: normalizedWebsiteUrl,
+      websiteContext,
+      language: 'en'
+    });
+    const researchResult = await callPerplexity(systemPrompt, userPrompt, 'sonar', { includeSources: true });
+    const research = normaliseBuyerResearch(researchResult.content, {
+      industry,
+      websiteUrl: normalizedWebsiteUrl,
+      allowedPageUrls: websitePages.map(page => page.url),
+      allowedSourceUrls: researchResult.citations
+    });
+
+    const promptResult = await callPerplexity(
+      'You are a rigorous buyer-decision strategist. Return only valid JSON. Use the supplied website research as evidence. Never invent products, pricing, guarantees, customer research, competitor claims or page URLs. Clearly distinguish website observations from buyer hypotheses.',
+      `Create three realistic questions that actual prospective customers of this business could ask ChatGPT, Perplexity or Gemini while evaluating the offer. These must be buyer questions, not SEO article titles or keyword strings. Each must connect to a distinct buyer decision or information gap identified in the research. For each, provide a useful content brief that directly answers the question, explains what the buyer needs to compare, and links the opportunity to the actual business offer. Recommend only exact first-party URLs from the supplied website pages. Competitor comparisons must use only supplied named competitors and their cited sources. Return JSON:
+{"prompts":[{"title":"A natural first-person or conversational buyer question","buyerSegment":"Exact segment label from research","decisionToMake":"The choice the buyer is making","whyAsking":"Why this buyer is likely to ask this now, labelled as an inference where appropriate","purchaseConsiderations":["criteria grounded in research"],"informationGap":"Specific unanswered question or missing information on the website","businessOpportunity":"How this business can help, grounded in its actual offer","contentBrief":"A concise but actionable brief describing the answer, sections, evidence and decision guidance the content should provide. No meta title or editorial instructions.","relevantPages":[{"pageTitle":"Exact crawled page title","url":"Exact crawled URL"}],"competitorComparison":[{"competitorName":"A sourced competitor from research","buyerAdvantage":"Sourced advantage relevant to this question","sourceUrls":["URL from cited competitor research"]}]}]}
+Only return 3 prompts. Do not invent URLs. relevantPages must be exact URLs from this list:
+${JSON.stringify(websitePages.map(page => ({ title: page.title, url: page.url })))}
+Buyer research:
+${JSON.stringify({ businessProfile: research.businessProfile, personas: research.personas.map(persona => ({ name: persona.name, segment: persona.segment, decisionToMake: persona.decisionToMake, purchaseCriteria: persona.purchaseCriteria, missingInformation: persona.missingInformation, pageImprovementPriorities: persona.pageImprovementPriorities, competitorAdvantages: persona.competitorAdvantages, objections: persona.objections })) })}
+Cited source URLs available:
+${JSON.stringify(researchResult.citations)}`
+    );
+
+    const rawPromptText = String(promptResult || '').replace(/^\uFEFF/, '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+    let parsedPrompts;
+    try { parsedPrompts = JSON.parse(rawPromptText); }
+    catch (_) {
+      const match = rawPromptText.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error('The buyer-question analysis could not be formatted. Please try again.');
+      parsedPrompts = JSON.parse(match[0]);
+    }
+    const allowedPageMap = new Map(websitePages.map(page => [page.url, page.title || page.url]));
+    const allowedCitationSet = new Set(researchResult.citations || []);
+    const prompts = (Array.isArray(parsedPrompts.prompts) ? parsedPrompts.prompts : []).slice(0, 3).map((prompt, index) => ({
+      id: index + 1,
+      title: String(prompt.title || '').trim(),
+      buyerSegment: research.personas.some(persona => persona.name === prompt.buyerSegment) ? prompt.buyerSegment : research.personas[index]?.name || 'Relevant buyer segment',
+      decisionToMake: String(prompt.decisionToMake || '').trim(),
+      whyAsking: String(prompt.whyAsking || '').trim(),
+      purchaseConsiderations: Array.isArray(prompt.purchaseConsiderations) ? prompt.purchaseConsiderations.map(String).slice(0, 5) : [],
+      informationGap: String(prompt.informationGap || '').trim(),
+      businessOpportunity: String(prompt.businessOpportunity || '').trim(),
+      contentBrief: String(prompt.contentBrief || '').trim(),
+      relevantPages: (Array.isArray(prompt.relevantPages) ? prompt.relevantPages : []).filter(page => allowedPageMap.has(page.url)).map(page => ({ pageTitle: allowedPageMap.get(page.url), url: page.url })).slice(0, 4),
+      competitorComparison: (Array.isArray(prompt.competitorComparison) ? prompt.competitorComparison : []).flatMap(item => {
+        const evidencedCompetitor = research.businessProfile.competitorLandscape.find(comp => comp.competitorName === item.competitorName);
+        if (!evidencedCompetitor) return [];
+        const evidencedUrls = new Set(evidencedCompetitor.sourceUrls || []);
+        const sourceUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : [])
+          .filter(url => allowedCitationSet.has(url) && evidencedUrls.has(url)).slice(0, 3);
+        return sourceUrls.length ? [{
+          competitorName: evidencedCompetitor.competitorName,
+          buyerAdvantage: evidencedCompetitor.buyerAdvantage,
+          sourceUrls
+        }] : [];
+      }).slice(0, 3)
+    })).filter(prompt => prompt.title && prompt.decisionToMake && prompt.contentBrief);
+
+    if (prompts.length < 2) throw new Error('We could not generate enough evidence-grounded buyer questions for this website. Try a website with more product or service information.');
+
+    return res.json({
+      businessProfile: research.businessProfile,
+      personas: research.personas,
+      prompts,
+      pagesAnalysed: websitePages.map(page => ({ title: page.title, url: page.url })),
+      evidenceNote: 'This is a first-pass analysis of public website pages and cited public sources. Buyer motivations are hypotheses, not interviews or verified customer behaviour.'
+    });
+  } catch (err) {
+    console.error('Public buyer audit error:', err.response?.data || err.message || err);
+    const status = err.message?.includes('No readable public website pages') ? 422 : 502;
+    return res.status(status).json({
+      error: status === 422 ? 'We could not read public pages on that website. Check the address and try again.' : 'The live analysis could not be completed this time. Please try again.',
+      details: process.env.NODE_ENV === 'development' ? err.message : undefined
+    });
+  }
+});
+
 
 app.post('/api/personas/generate', authenticateToken, async (req, res) => {
   try {
