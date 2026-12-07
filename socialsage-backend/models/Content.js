@@ -8,6 +8,7 @@ const contentSchema = new mongoose.Schema({
   personaId: { type: mongoose.Schema.Types.ObjectId, ref: 'Persona' },
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
   publishedUrl: { type: String },
+  positioningAssessment: { type: mongoose.Schema.Types.Mixed },
   measurementSnapshots: [{
     stage: { type: String, enum: ['baseline', 'follow_up'], required: true },
     capturedAt: { type: Date, default: Date.now },
