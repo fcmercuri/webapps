@@ -174,7 +174,7 @@ export default function ContentEditor({ content, onSave }) {
           </div>}
           <div style={{ display: 'grid', gap: 13 }}>
             {content.positioningAssessment.dimensions.map((dimension, index) => {
-              const rows = [{ name: 'Your website', score: dimension.businessScore, own: true }, ...(dimension.competitors || []).map(comp => ({ name: comp.name, score: comp.score }))];
+              const rows = [{ name: 'Your website', score: dimension.businessScore, sourceUrls: dimension.businessSourceUrls, own: true }, ...(dimension.competitors || []).map(comp => ({ name: comp.name, score: comp.score, sourceUrls: comp.sourceUrls }))];
               return <div key={dimension.label + index} style={{ display: 'grid', gap: 7 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
                   <strong style={{ color: '#1f2937', fontSize: 13 }}>{dimension.label}</strong>
@@ -184,9 +184,9 @@ export default function ContentEditor({ content, onSave }) {
                   <span style={{ color: '#6b7280', fontSize: 11, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.name}</span>
                   <div style={{ height: 9, background: '#e5e7eb', borderRadius: 99, overflow: 'hidden' }}><div style={{ width: row.score + '%', height: '100%', background: row.own ? '#d4a900' : '#64748b', borderRadius: 99 }} /></div>
                   <span style={{ color: '#374151', fontSize: 11, textAlign: 'right', fontWeight: 700 }}>{row.score}</span>
+                  {!!row.sourceUrls?.length && <div style={{ gridColumn: '2 / 4', display: 'flex', gap: 8, flexWrap: 'wrap' }}>{row.sourceUrls.map((url, urlIndex) => <a key={url + urlIndex} href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: 10 }}>Evidence {urlIndex + 1}</a>)}</div>}
                 </div>)}
                 {dimension.evidenceNote && <p style={{ margin: '0 0 0 120px', color: '#6b7280', fontSize: 11, lineHeight: 1.45 }}>{dimension.evidenceNote}</p>}
-                {!!dimension.sourceUrls?.length && <div style={{ marginLeft: 120, display: 'flex', gap: 10, flexWrap: 'wrap' }}>{dimension.sourceUrls.map((url, urlIndex) => <a key={url + urlIndex} href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: 11 }}>Evidence {urlIndex + 1}</a>)}</div>}
               </div>;
             })}
           </div>
