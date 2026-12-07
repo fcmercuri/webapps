@@ -114,6 +114,19 @@ export default function PromptCard({ prompt, onGenerate, loading, isGenerating }
         </div>}
       </div>
 
+      {(prompt.decisionToMake || prompt.informationGap || prompt.competitorComparison?.length || prompt.pageImprovements?.length || prompt.contentToAddress || prompt.measurementPlan?.length) && (
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 12, display: 'grid', gap: 10 }}>
+          <div style={{ color: '#c4b5fd', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em' }}>BUYER DECISION & CONVERSION GAPS</div>
+          {prompt.decisionToMake && <div><strong style={{ color: '#ddd', fontSize: '0.82rem' }}>What the customer is deciding</strong><p style={{ margin: '4px 0 0', color: '#bbb', fontSize: '0.84rem' }}>{prompt.decisionToMake}</p></div>}
+          {prompt.informationGap && <div><strong style={{ color: '#fca5a5', fontSize: '0.82rem' }}>Information missing before they can decide</strong><p style={{ margin: '4px 0 0', color: '#bbb', fontSize: '0.84rem' }}>{prompt.informationGap}</p></div>}
+          {!!prompt.competitorComparison?.length && <div><strong style={{ color: '#fcd34d', fontSize: '0.82rem' }}>What competitors appear to do better</strong>{prompt.competitorComparison.map((item, i) => <div key={i} style={{ marginTop: 6, color: '#bbb', fontSize: '0.84rem' }}><b>{item.competitorName}:</b> {item.advantage}<div>{item.buyerImpact}</div>{item.sourceUrls?.map((url, j) => <a key={j} href={url} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', marginRight: 10 }}>Evidence {j + 1}</a>)}</div>)}</div>}
+          {!!prompt.pageImprovements?.length && <div><strong style={{ color: '#86efac', fontSize: '0.82rem' }}>Specific pages to improve</strong>{prompt.pageImprovements.map((item, i) => <div key={i} style={{ marginTop: 6, color: '#bbb', fontSize: '0.84rem' }}><a href={item.url} target="_blank" rel="noreferrer" style={{ color: '#93c5fd' }}>{item.pageTitle || item.url}</a><div>{item.issue} Buyer impact: {item.buyerImpact}</div><div><b>Action:</b> {item.recommendedChange}</div></div>)}</div>}
+          {prompt.contentToAddress && <div><strong style={{ color: '#ddd', fontSize: '0.82rem' }}>Content that resolves the barrier</strong><p style={{ margin: '4px 0 0', color: '#bbb', fontSize: '0.84rem' }}>{prompt.contentToAddress}</p></div>}
+          {!!prompt.measurementPlan?.length && <div><strong style={{ color: '#ddd', fontSize: '0.82rem' }}>How to measure the impact</strong><ul style={{ margin: '4px 0 0', paddingLeft: 18, color: '#bbb', fontSize: '0.84rem' }}>{prompt.measurementPlan.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+          {!!prompt.evidenceLimitations?.length && <div style={{ color: '#9ca3af', fontSize: '0.76rem' }}><b>Research limitations:</b> {prompt.evidenceLimitations.join(' · ')}</div>}
+        </div>
+      )}
+
       {/* Generate Button */}
       <motion.button
         onClick={() => onGenerate(prompt._id)}
