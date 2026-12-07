@@ -235,6 +235,16 @@ export default function PersonaCard({ persona, onClick, isLocked, onUnlock }) {
             <p style={{ margin: 0, color: '#e5e7eb', fontSize: 13, lineHeight: 1.55 }}>{persona.messagingAngle}</p>
           </div>
         )}
+        {(persona.decisionToMake || persona.missingInformation?.length || persona.competitorInsights?.length || persona.pageImprovementPriorities?.length) && (
+          <div style={{ marginTop: 16, padding: 14, borderRadius: 12, background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(167,139,250,0.22)' }}>
+            <h4 style={{ fontSize: 12, fontWeight: 800, color: '#c4b5fd', margin: '0 0 10px' }}>DECISION GAPS & COMPETITIVE CONTEXT</h4>
+            {persona.decisionToMake && <p style={{ margin: '0 0 10px', color: '#e5e7eb', fontSize: 13 }}><strong>What they are deciding:</strong> {persona.decisionToMake}</p>}
+            {!!persona.missingInformation?.length && <div style={{ marginBottom: 10 }}><strong style={{ color: '#fca5a5', fontSize: 12 }}>What may be stopping the decision</strong><ul style={{ margin: '5px 0 0', paddingLeft: 18, color: '#e5e7eb', fontSize: 13 }}>{persona.missingInformation.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+            {!!persona.competitorAdvantages?.length && <div style={{ marginBottom: 10 }}><strong style={{ color: '#fcd34d', fontSize: 12 }}>Competitor advantages to investigate</strong><ul style={{ margin: '5px 0 0', paddingLeft: 18, color: '#e5e7eb', fontSize: 13 }}>{persona.competitorAdvantages.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+            {!!persona.competitorInsights?.length && <div style={{ marginBottom: 10 }}><strong style={{ color: '#fcd34d', fontSize: 12 }}>Sourced competitor evidence</strong>{persona.competitorInsights.map((item, i) => <div key={i} style={{ marginTop: 7, color: '#e5e7eb', fontSize: 13 }}><b>{item.competitorName}</b>: {item.buyerAdvantage}{item.sourceUrls?.length > 0 && <div>{item.sourceUrls.map((url, j) => <a key={j} href={url} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', marginRight: 10 }}>Source {j + 1}</a>)}</div>}</div>)}</div>}
+            {!!persona.pageImprovementPriorities?.length && <div><strong style={{ color: '#86efac', fontSize: 12 }}>Pages to improve</strong>{persona.pageImprovementPriorities.map((item, i) => <div key={i} style={{ marginTop: 8, color: '#e5e7eb', fontSize: 13 }}><a href={item.url} target="_blank" rel="noreferrer" style={{ color: '#93c5fd' }}>{item.pageTitle || item.url}</a><div><b>{String(item.priority || 'medium').toUpperCase()}:</b> {item.issue}</div><div>Buyer impact: {item.buyerImpact}</div><div>Recommended change: {item.recommendedChange}</div></div>)}</div>}
+          </div>
+        )}
         {(persona.fitEvidence || persona.urgencyEvidence || persona.authorityEvidence || persona.triggerEvidence) && (
           <details style={{ marginTop: 12, color: '#cbd5e1' }}>
             <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>View research evidence & confidence</summary>

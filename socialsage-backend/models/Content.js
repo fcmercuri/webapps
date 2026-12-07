@@ -7,6 +7,19 @@ const contentSchema = new mongoose.Schema({
   promptId: { type: mongoose.Schema.Types.ObjectId, ref: 'Prompt' },
   personaId: { type: mongoose.Schema.Types.ObjectId, ref: 'Persona' },
   userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'User' },
+  publishedUrl: { type: String },
+  measurementSnapshots: [{
+    stage: { type: String, enum: ['baseline', 'follow_up'], required: true },
+    capturedAt: { type: Date, default: Date.now },
+    organicSessions: Number,
+    organicClicks: Number,
+    organicImpressions: Number,
+    leads: Number,
+    conversions: Number,
+    aiMentions: Number,
+    aiCitations: Number,
+    notes: String,
+  }],
   createdAt: { type: Date, default: Date.now }
 });
 
