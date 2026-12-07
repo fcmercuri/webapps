@@ -162,7 +162,7 @@ export default function PersonaTryDemo() {
           aria-label="Business website"
           aria-required="true"
           aria-invalid={!!websiteError}
-          type="url"
+          type="text"
           inputMode="url"
           autoComplete="url"
           placeholder="Enter your website, e.g. yourcompany.com"
@@ -174,7 +174,7 @@ export default function PersonaTryDemo() {
           {!loading && <span aria-hidden="true" style={{ marginLeft: 9 }}>→</span>}
         </button>
       </form>
-      <p className="persona-demo-help">No sample personas. No fabricated company data. A live first-pass analysis of public website information. Usually takes around 30–60 seconds.</p>
+      <p className="persona-demo-help">No sample personas. No fabricated company data. A live first-pass analysis of public website information. Allow up to a minute for the live analysis.</p>
       {websiteError && <div className="persona-demo-error" role="alert">{websiteError}</div>}
       {error && <div className="persona-demo-error" role="alert">{error}</div>}
       {loading && <div className="persona-demo-loading" role="status" aria-live="polite"><strong>Researching your website and buyer landscape</strong><p>Reading public pages, mapping buyer decisions and generating evidence-led content opportunities. Please keep this page open.</p><div className="persona-demo-loading-bar"><span /></div></div>}
