@@ -785,6 +785,11 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       throw new Error('AI must return exactly five buyer-intent prompts');
     }
     const categories = ['SEO', 'Social', 'Blog', 'Website', 'Email'];
+    const allowedPromptPageUrls = new Set([
+      persona.websiteUrl,
+      ...(persona.websiteEvidence || []).map(page => page && page.url),
+      ...((persona.businessProfile && persona.businessProfile.evidencePages) || []).map(page => page && page.url)
+    ].filter(Boolean).map(value => { try { return new URL(value, persona.websiteUrl).href; } catch (_) { return null; } }).filter(Boolean));
     const normalisedPrompts = prompts.map((item, index) => {
       const title = String(item.title || '').trim();
       const description = String(item.description || '').trim();
@@ -824,10 +829,21 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
         businessOpportunity,
         contentNeeded,
         relevantProducts: Array.isArray(item.relevantProducts) ? item.relevantProducts.map(value => String(value).trim()).filter(Boolean) : [],
-        relevantPages: Array.isArray(item.relevantPages) ? item.relevantPages.filter(page => page && typeof page === 'object' && page.url).map(page => ({ pageTitle: String(page.pageTitle || '').trim(), url: String(page.url).trim() })) : [],
+        relevantPages: Array.isArray(item.relevantPages) ? item.relevantPages.flatMap(page => {
+          if (!page || typeof page !== 'object' || !page.url) return [];
+          try {
+            const parsed = new URL(page.url, persona.websiteUrl);
+            return parsed.origin === new URL(persona.websiteUrl).origin && allowedPromptPageUrls.has(parsed.href)
+              ? [{ pageTitle: String(page.pageTitle || '').trim(), url: parsed.href }]
+              : [];
+          } catch (_) { return []; }
+        }) : [],
         decisionToMake: String(item.decisionToMake || persona.decisionToMake || 'The buyer is evaluating whether this offer meets their needs.'),
         informationGap: String(item.informationGap || (persona.missingInformation || []).slice(0, 2).join('; ') || 'The website may not answer every decision question; validate with buyers.'),
-        competitorComparison: Array.isArray(item.competitorComparison) ? item.competitorComparison.slice(0, 4).map(row => ({ competitorName: String(row.competitorName || ''), advantage: String(row.advantage || ''), buyerImpact: String(row.buyerImpact || ''), sourceUrls: Array.isArray(row.sourceUrls) ? row.sourceUrls.filter(url => (persona.competitorInsights || []).some(c => (c.sourceUrls || []).includes(url))) : [] })).filter(row => row.competitorName && row.advantage && row.sourceUrls.length) : [],
+        competitorComparison: Array.isArray(item.competitorComparison) ? item.competitorComparison.slice(0, 4).map(row => {
+          const verified = (persona.competitorInsights || []).find(c => String(c.competitorName || '').toLowerCase() === String(row.competitorName || '').toLowerCase());
+          return { competitorName: verified?.competitorName || '', advantage: verified?.buyerAdvantage || '', buyerImpact: String(row.buyerImpact || ''), sourceUrls: Array.isArray(row.sourceUrls) ? row.sourceUrls.filter(url => (verified?.sourceUrls || []).includes(url)) : [] };
+        }).filter(row => row.competitorName && row.advantage && row.sourceUrls.length) : [],
         pageImprovements: Array.isArray(item.pageImprovements) ? item.pageImprovements.slice(0, 5).filter(row => row && (persona.pageImprovementPriorities || []).some(p => p.url === row.url)).map(row => ({ pageTitle: String(row.pageTitle || ''), url: String(row.url), issue: String(row.issue || ''), buyerImpact: String(row.buyerImpact || ''), recommendedChange: String(row.recommendedChange || ''), priority: ['high','medium','low'].includes(row.priority) ? row.priority : 'medium' })) : [],
         contentToAddress: String(item.contentToAddress || item.contentNeeded || description),
         measurementPlan: Array.isArray(item.measurementPlan) ? item.measurementPlan.map(value => String(value).trim()).filter(Boolean).slice(0, 5) : ['Record a pre-publication baseline for organic clicks, impressions, sessions and conversions.', 'After publication, compare the same metrics over an equivalent period.', 'Manually test the target buyer question in selected AI assistants and record mentions and citations.'],
