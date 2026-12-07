@@ -636,13 +636,18 @@ ${JSON.stringify(researchResult.citations)}`
       businessOpportunity: String(prompt.businessOpportunity || '').trim(),
       contentBrief: String(prompt.contentBrief || '').trim(),
       relevantPages: (Array.isArray(prompt.relevantPages) ? prompt.relevantPages : []).filter(page => allowedPageMap.has(page.url)).map(page => ({ pageTitle: allowedPageMap.get(page.url), url: page.url })).slice(0, 4),
-      competitorComparison: (Array.isArray(prompt.competitorComparison) ? prompt.competitorComparison : []).filter(item =>
-        research.businessProfile.competitorLandscape.some(comp => comp.competitorName === item.competitorName && comp.buyerAdvantage === item.buyerAdvantage)
-      ).map(item => ({
-        competitorName: item.competitorName,
-        buyerAdvantage: item.buyerAdvantage,
-        sourceUrls: (Array.isArray(item.sourceUrls) ? item.sourceUrls : []).filter(url => allowedCitationSet.has(url)).slice(0, 3)
-      })).filter(item => item.sourceUrls.length).slice(0, 3)
+      competitorComparison: (Array.isArray(prompt.competitorComparison) ? prompt.competitorComparison : []).flatMap(item => {
+        const evidencedCompetitor = research.businessProfile.competitorLandscape.find(comp => comp.competitorName === item.competitorName);
+        if (!evidencedCompetitor) return [];
+        const evidencedUrls = new Set(evidencedCompetitor.sourceUrls || []);
+        const sourceUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : [])
+          .filter(url => allowedCitationSet.has(url) && evidencedUrls.has(url)).slice(0, 3);
+        return sourceUrls.length ? [{
+          competitorName: evidencedCompetitor.competitorName,
+          buyerAdvantage: evidencedCompetitor.buyerAdvantage,
+          sourceUrls
+        }] : [];
+      }).slice(0, 3)
     })).filter(prompt => prompt.title && prompt.decisionToMake && prompt.contentBrief);
 
     if (prompts.length < 2) throw new Error('We could not generate enough evidence-grounded buyer questions for this website. Try a website with more product or service information.');
