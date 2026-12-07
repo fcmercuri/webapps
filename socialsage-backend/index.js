@@ -38,7 +38,7 @@ const MONGO_URI = process.env.MONGO_URI;
 const PERPLEXITY_API_KEY = process.env.PERPLEXITY_API_KEY;
 
 // --- PERPLEXITY HELPER ---
-async function callPerplexity(system, prompt, model = 'sonar') {
+async function callPerplexity(system, prompt, model = 'sonar', options = {}) {
 const url = 'https://api.perplexity.ai/chat/completions';
 
 const response = await axios.post(
@@ -58,7 +58,7 @@ Authorization: `Bearer ${PERPLEXITY_API_KEY}`,
 }
 );
 
-return response.data.choices[0].message.content;
+return options.includeSources ? { content: response.data.choices[0].message.content, citations: Array.isArray(response.data.citations) ? response.data.citations : [] } : response.data.choices[0].message.content;
 }
 
 // Fetch a small, focused set of same-site pages to build a business profile.
@@ -599,8 +599,8 @@ CONTENT: ${page.text}`
       language,
     });
     console.log('Generating website-grounded buyer research:', industry, normalizedWebsiteUrl);
-    const raw = await callPerplexity(systemPrompt, userPrompt, 'sonar');
-    const research = normaliseBuyerResearch(raw, { industry, websiteUrl: normalizedWebsiteUrl, allowedPageUrls: websitePages.map(page => page.url) });
+    const researchResult = await callPerplexity(systemPrompt, userPrompt, 'sonar', { includeSources: true });
+    const research = normaliseBuyerResearch(researchResult.content, { industry, websiteUrl: normalizedWebsiteUrl, allowedPageUrls: websitePages.map(page => page.url), allowedSourceUrls: researchResult.citations });
 
     const savedPersonas = [];
     for (let i = 0; i < research.personas.length; i++) {
@@ -636,6 +636,11 @@ CONTENT: ${page.text}`
         websiteEvidence: p.websiteEvidence,
         confidenceLevel: p.confidenceLevel,
         evidenceLimitations: p.evidenceLimitations,
+        decisionToMake: p.decisionToMake,
+        missingInformation: p.missingInformation,
+        competitorAdvantages: p.competitorAdvantages,
+        pageImprovementPriorities: p.pageImprovementPriorities,
+        competitorInsights: research.businessProfile.competitorLandscape.map(item => ({ competitorName: item.competitorName, websiteUrl: item.websiteUrl, buyerAdvantage: item.buyerAdvantage, buyerImpact: 'Potentially changes the buyer comparison; validate relevance for this segment.', sourceUrls: item.sourceUrls, confidenceLevel: 'medium' })),
         businessProfile: research.businessProfile,
         userId: req.userId,
         isPremium: i > 0,
@@ -711,6 +716,10 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       'Objections: ' + ((persona.objections || []).join('; ') || 'Not specified'),
       'Messaging angle: ' + (persona.messagingAngle || 'Not specified'),
       'Website evidence: ' + (evidence.map(item => item.url + ': ' + item.evidence + ' (inference: ' + item.inference + ')').join(' | ') || 'No page-level evidence supplied'),
+      'Existing competitor research: ' + JSON.stringify(persona.competitorInsights || []),
+      'Existing page improvement priorities: ' + JSON.stringify(persona.pageImprovementPriorities || []),
+      'Buyer decision: ' + (persona.decisionToMake || 'Not established'),
+      'Information gaps: ' + ((persona.missingInformation || []).join('; ') || 'Not established'),
       '',
       'CORE OUTPUT PRINCIPLE',
       'The title MUST be a realistic, natural-language question or request that this buyer might actually type or speak to ChatGPT, Perplexity, Gemini or another AI assistant while researching a need, comparing options or deciding what to buy.',
@@ -731,7 +740,14 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       '9. Add contentNeeded: specify the exact content or information the business should publish or improve to answer the question and move this buyer towards a decision. This field must never be blank.',
       '10. Add relevantProducts as an array of actual products or services evidenced on the website that should be featured. If none can be confidently identified, return an empty array rather than inventing products.',
       '11. Add relevantPages as an array of objects with pageTitle and url for relevant first-party website pages. Use only supplied website evidence URLs or known supplied website URLs; do not fabricate paths. If no relevant page is evidenced, return an empty array.',
-      '12. If the website does not support a claim or fulfilment detail, instruct the writer to verify it or avoid asserting it.',
+      '12. decisionToMake: state the specific choice this buyer is trying to make.',
+      '13. informationGap: identify the most important missing or unclear information on the website that could prevent this buyer from deciding. Distinguish observed omission from hypothesis.',
+      '14. competitorComparison: include only competitors and advantages supported by the independent source URLs in EXISTING COMPETITOR RESEARCH. Return competitorName, advantage, buyerImpact and sourceUrls. Never invent competitor strengths; return an empty array if evidence is absent.',
+      '15. pageImprovements: select exact first-party URLs from EXISTING PAGE IMPROVEMENT PRIORITIES and describe the observed issue, buyer impact, recommended change and priority. Do not invent URLs.',
+      '16. contentToAddress: connect the content asset directly to the decision barrier and information gap it resolves.',
+      '17. measurementPlan: provide 3-5 measurable checks covering organic discovery, AI answer visibility/citations and business outcomes. Label AI visibility checks as manual until an integration is connected; do not imply automatic measurement.',
+      '18. evidenceLimitations: explicitly list what this research cannot establish.',
+      '19. If the website does not support a claim or fulfilment detail, avoid asserting it.',
       '',
       'QUALITY BAR',
       '- Prompt = the buyer’s likely question to an AI assistant.',
@@ -746,6 +762,8 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
       '- Do not claim the business is recommended, ranked, available, cheapest or best unless supported.',
       '- Do not invent search volume or claim proven demand.',
       '- Make the five prompts distinct across discovery, comparison/evaluation, objection/risk, purchase planning and a relevant use case.',
+      '- For each prompt, connect the buyer decision to a concrete information gap, a competitor comparison only where sourced, and a specific existing page to improve where possible.',
+      '- A content recommendation must explain which buyer concern it addresses and how its effect can be measured after publication.',
       '',
       'Return ONLY a valid JSON array with exactly five objects:',
       '[{"title":"A realistic buyer question to an AI assistant?","description":"A detailed ready-to-execute content brief answering that exact question.","category":"SEO","focusArea":"Short buyer need or commercial topic","buyerSegment":"Specific persona segment","whyAsking":"Likely trigger or situation behind the question","purchaseConsiderations":["Criterion or objection 1","Criterion or objection 2"],"businessOpportunity":"Specific opportunity for the business","contentNeeded":"Exact content or information to create or improve","relevantProducts":["Evidenced product or service"],"relevantPages":[{"pageTitle":"Relevant page title","url":"https://example.com/evidenced-page"}]}]',
@@ -807,6 +825,13 @@ app.post('/api/prompts/generate', authenticateToken, async (req, res) => {
         contentNeeded,
         relevantProducts: Array.isArray(item.relevantProducts) ? item.relevantProducts.map(value => String(value).trim()).filter(Boolean) : [],
         relevantPages: Array.isArray(item.relevantPages) ? item.relevantPages.filter(page => page && typeof page === 'object' && page.url).map(page => ({ pageTitle: String(page.pageTitle || '').trim(), url: String(page.url).trim() })) : [],
+        decisionToMake: String(item.decisionToMake || persona.decisionToMake || 'The buyer is evaluating whether this offer meets their needs.'),
+        informationGap: String(item.informationGap || (persona.missingInformation || []).slice(0, 2).join('; ') || 'The website may not answer every decision question; validate with buyers.'),
+        competitorComparison: Array.isArray(item.competitorComparison) ? item.competitorComparison.slice(0, 4).map(row => ({ competitorName: String(row.competitorName || ''), advantage: String(row.advantage || ''), buyerImpact: String(row.buyerImpact || ''), sourceUrls: Array.isArray(row.sourceUrls) ? row.sourceUrls.filter(url => (persona.competitorInsights || []).some(c => (c.sourceUrls || []).includes(url))) : [] })).filter(row => row.competitorName && row.advantage && row.sourceUrls.length) : [],
+        pageImprovements: Array.isArray(item.pageImprovements) ? item.pageImprovements.slice(0, 5).filter(row => row && (persona.pageImprovementPriorities || []).some(p => p.url === row.url)).map(row => ({ pageTitle: String(row.pageTitle || ''), url: String(row.url), issue: String(row.issue || ''), buyerImpact: String(row.buyerImpact || ''), recommendedChange: String(row.recommendedChange || ''), priority: ['high','medium','low'].includes(row.priority) ? row.priority : 'medium' })) : [],
+        contentToAddress: String(item.contentToAddress || item.contentNeeded || description),
+        measurementPlan: Array.isArray(item.measurementPlan) ? item.measurementPlan.map(value => String(value).trim()).filter(Boolean).slice(0, 5) : ['Record a pre-publication baseline for organic clicks, impressions, sessions and conversions.', 'After publication, compare the same metrics over an equivalent period.', 'Manually test the target buyer question in selected AI assistants and record mentions and citations.'],
+        evidenceLimitations: Array.isArray(item.evidenceLimitations) ? item.evidenceLimitations.map(value => String(value).trim()).filter(Boolean).slice(0, 6) : (persona.evidenceLimitations || []),
         personaId,
         userId: req.userId
       };
@@ -998,20 +1023,18 @@ app.post('/api/content/generate', authenticateToken, async (req, res) => {
       ? `Business website for context: ${persona.websiteUrl}. Use this as brand and business context; do not invent claims, prices, guarantees or product features that are not supplied.`
       : 'No business website was supplied. Do not invent company-specific claims or product details.';
 
-    // Only pass through internal URLs already present in the website research evidence.
-    const siteOrigin = persona.websiteUrl ? new URL(persona.websiteUrl).origin : null;
-    const evidencedUrls = new Set([
-      persona.websiteUrl,
-      ...(persona.websiteEvidence || []).map(item => item && item.url),
-      ...((persona.businessProfile && persona.businessProfile.evidencePages) || []).map(item => item && item.url)
-    ].filter(Boolean).map(value => {
-      try { return new URL(value, persona.websiteUrl).href; } catch (_) { return null; }
-    }).filter(Boolean));
-    const relevantInternalPages = (prompt.relevantPages || []).filter(page => {
+    // Use the exact first-party page recommendations saved on the selected prompt card.
+    // Validate same-site ownership without requiring duplicate URLs in the shorter persona evidence list.
+    let siteOrigin = null;
+    try { siteOrigin = persona.websiteUrl ? new URL(persona.websiteUrl).origin : null; } catch (_) {}
+    const relevantInternalPages = (prompt.relevantPages || []).flatMap(page => {
+      if (!page || !page.url || !siteOrigin) return [];
       try {
         const parsed = new URL(page.url, persona.websiteUrl);
-        return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === siteOrigin && evidencedUrls.has(parsed.href);
-      } catch (_) { return false; }
+        return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === siteOrigin
+          ? [{ pageTitle: String(page.pageTitle || '').trim(), url: parsed.href }]
+          : [];
+      } catch (_) { return []; }
     });
     const internalLinkContext = relevantInternalPages.length
       ? relevantInternalPages.map(page => `- ${page.pageTitle || 'Relevant page'}: ${page.url}`).join('\n')
@@ -1036,6 +1059,15 @@ Products/services to consider: ${relevantProductsContext}
 Use these evidenced first-party pages as internal links where contextually useful:
 ${internalLinkContext}
 When using a supplied page, embed it directly in the copy as a descriptive Markdown link, for example [the relevant service page](https://example.com/evidenced-page). Use natural anchor text, link only where it genuinely helps the reader, and do not merely list URLs or add a separate link-recommendation section. Never link to an external site or invent a URL.
+
+BUYER DECISION INTELLIGENCE
+Decision being made: ${prompt.decisionToMake || persona.decisionToMake || 'Not established'}
+Information gap to resolve: ${prompt.informationGap || (persona.missingInformation || []).join('; ') || 'Not established'}
+Competitor comparisons supported by research: ${JSON.stringify(prompt.competitorComparison || [])}
+Specific page improvements: ${JSON.stringify(prompt.pageImprovements || [])}
+Content must resolve this buyer concern: ${prompt.contentToAddress || prompt.contentNeeded || prompt.description}
+Measurement plan: ${(prompt.measurementPlan || []).join('; ')}
+Evidence limitations: ${(prompt.evidenceLimitations || persona.evidenceLimitations || []).join('; ')}
 
 BUYER PERSONA
 Name: ${persona.name || 'Not specified'}
@@ -1288,6 +1320,31 @@ app.put('/api/content/:id', authenticateToken, async (req, res) => {
   } catch (err) {
     console.error('Content update error:', err);
     return res.status(500).json({ error: 'Failed to save content' });
+  }
+});
+
+app.post('/api/content/:id/measurement', authenticateToken, async (req, res) => {
+  try {
+    const content = await Content.findOne({ _id: req.params.id, userId: req.userId });
+    if (!content) return res.status(404).json({ error: 'Content not found' });
+    const { stage, publishedUrl, metrics = {}, notes = '' } = req.body || {};
+    if (!['baseline', 'follow_up'].includes(stage)) return res.status(400).json({ error: 'Stage must be baseline or follow_up' });
+    const fields = ['organicSessions', 'organicClicks', 'organicImpressions', 'leads', 'conversions', 'aiMentions', 'aiCitations'];
+    const snapshot = { stage, capturedAt: new Date(), notes: String(notes).slice(0, 1200) };
+    for (const field of fields) {
+      if (metrics[field] !== undefined && metrics[field] !== null && metrics[field] !== '') {
+        const value = Number(metrics[field]);
+        if (!Number.isFinite(value) || value < 0) return res.status(400).json({ error: field + ' must be a non-negative number' });
+        snapshot[field] = value;
+      }
+    }
+    if (publishedUrl !== undefined) content.publishedUrl = String(publishedUrl || '').trim();
+    content.measurementSnapshots.push(snapshot);
+    await content.save();
+    return res.json(content);
+  } catch (err) {
+    console.error('Content measurement error:', err);
+    return res.status(500).json({ error: 'Failed to save measurement snapshot' });
   }
 });
 
