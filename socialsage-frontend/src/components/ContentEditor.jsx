@@ -159,6 +159,43 @@ export default function ContentEditor({ content, onSave }) {
           <div dangerouslySetInnerHTML={{ __html: previewHtml }} />
         </article>
       )}
+      {content.positioningAssessment?.dimensions?.length > 0 && (
+        <section aria-label="Competitor positioning assessment" style={{ border: '1px solid #e5e7eb', borderRadius: 12, padding: 18, display: 'grid', gap: 14 }}>
+          <div>
+            <div style={{ color: '#6b7280', fontSize: 11, fontWeight: 800, letterSpacing: '.08em' }}>BUYER-CRITERIA POSITIONING</div>
+            <h3 style={{ margin: '4px 0', color: '#111827' }}>How your website compares on this content topic</h3>
+            <p style={{ margin: 0, color: '#6b7280', fontSize: 12 }}>Directional evidence scores (0-100), weighted by buyer importance. These assess what the cited public pages communicate, not actual sales performance or market share.</p>
+          </div>
+          {!!content.positioningAssessment.overallScores?.length && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(125px,1fr))', gap: 8 }}>
+            {content.positioningAssessment.overallScores.map((item, index) => <div key={item.name + index} style={{ background: item.isBusiness ? '#fef3c7' : '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 9, padding: 10 }}>
+              <div style={{ color: '#4b5563', fontSize: 11, fontWeight: 700 }}>{item.name}</div>
+              <div style={{ color: '#111827', fontSize: 24, fontWeight: 800 }}>{item.score}<span style={{ fontSize: 11, color: '#6b7280' }}>/100</span></div>
+            </div>)}
+          </div>}
+          <div style={{ display: 'grid', gap: 13 }}>
+            {content.positioningAssessment.dimensions.map((dimension, index) => {
+              const rows = [{ name: 'Your website', score: dimension.businessScore, sourceUrls: dimension.businessSourceUrls, own: true }, ...(dimension.competitors || []).map(comp => ({ name: comp.name, score: comp.score, sourceUrls: comp.sourceUrls }))];
+              return <div key={dimension.label + index} style={{ display: 'grid', gap: 7 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
+                  <strong style={{ color: '#1f2937', fontSize: 13 }}>{dimension.label}</strong>
+                  <span style={{ color: '#6b7280', fontSize: 11, whiteSpace: 'nowrap' }}>Buyer weight: {dimension.weight}%</span>
+                </div>
+                {rows.map((row, rowIndex) => row.score === null || row.score === undefined ? null : <div key={row.name + rowIndex} style={{ display: 'grid', gridTemplateColumns: '112px minmax(0,1fr) 34px', gap: 8, alignItems: 'center' }}>
+                  <span style={{ color: '#6b7280', fontSize: 11, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.name}</span>
+                  <div style={{ height: 9, background: '#e5e7eb', borderRadius: 99, overflow: 'hidden' }}><div style={{ width: row.score + '%', height: '100%', background: row.own ? '#d4a900' : '#64748b', borderRadius: 99 }} /></div>
+                  <span style={{ color: '#374151', fontSize: 11, textAlign: 'right', fontWeight: 700 }}>{row.score}</span>
+                  {!!row.sourceUrls?.length && <div style={{ gridColumn: '2 / 4', display: 'flex', gap: 8, flexWrap: 'wrap' }}>{row.sourceUrls.map((url, urlIndex) => <a key={url + urlIndex} href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: 10 }}>Evidence {urlIndex + 1}</a>)}</div>}
+                </div>)}
+                {dimension.evidenceNote && <p style={{ margin: '0 0 0 120px', color: '#6b7280', fontSize: 11, lineHeight: 1.45 }}>{dimension.evidenceNote}</p>}
+              </div>;
+            })}
+          </div>
+          <div style={{ borderTop: '1px solid #e5e7eb', paddingTop: 10, color: '#6b7280', fontSize: 11, lineHeight: 1.5 }}>
+            <strong style={{ color: '#374151' }}>Scoring method:</strong> {content.positioningAssessment.methodology}
+            {!!content.positioningAssessment.limitations?.length && <div style={{ marginTop: 5 }}><strong>Limitations:</strong> {content.positioningAssessment.limitations.join(' · ')}</div>}
+          </div>
+        </section>
+      )}
       <section style={{ borderTop: '1px solid #e5e7eb', paddingTop: 18, display: 'grid', gap: 12 }}>
         <div>
           <div style={{ color: '#6b7280', fontSize: 11, fontWeight: 800, letterSpacing: '.08em' }}>CONTENT PERFORMANCE</div>
