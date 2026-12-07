@@ -140,7 +140,13 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
       url: safeEvidenceUrl(item.url),
       supports: String(item.supports || '')
     })) : [],
-    unknowns: asList(profile.unknowns, 10)
+    unknowns: asList(profile.unknowns, 10),
+    competitorLandscape: Array.isArray(profile.competitorLandscape) ? profile.competitorLandscape.slice(0, 5).map(item => ({
+      competitorName: String(item.competitorName || '').slice(0, 160),
+      websiteUrl: String(item.websiteUrl || ''),
+      buyerAdvantage: String(item.buyerAdvantage || ''),
+      sourceUrls: asList(item.sourceUrls, 5).filter(url => allowedSources.has(url))
+    })).filter(item => item.competitorName && item.buyerAdvantage && item.sourceUrls.length) : []
   };
 
   const personas = parsed.personas.map((p, index) => {
@@ -192,6 +198,18 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
       triggerEvidence: String(p.triggerEvidence || 'No concrete trigger evidenced on the website.'),
       confidenceLevel: ['high', 'medium', 'low'].includes(p.confidenceLevel) ? p.confidenceLevel : 'low',
       evidenceLimitations: asList(p.evidenceLimitations, 8),
+      decisionToMake: String(p.decisionToMake || 'The buyer is evaluating whether this offer is the right fit; validate the precise decision with customer research.'),
+      missingInformation: asList(p.missingInformation, 8),
+      competitorAdvantages: businessProfile.competitorLandscape.map(item => item.competitorName + ': ' + item.buyerAdvantage).slice(0, 5),
+      pageImprovementPriorities: Array.isArray(p.pageImprovementPriorities) ? p.pageImprovementPriorities.slice(0, 6).filter(item => item && allowedPageUrls.includes(String(item.url || ''))).map(item => ({
+        pageTitle: String(item.pageTitle || ''),
+        url: String(item.url),
+        issue: String(item.issue || ''),
+        buyerImpact: String(item.buyerImpact || ''),
+        recommendedChange: String(item.recommendedChange || ''),
+        priority: ['high', 'medium', 'low'].includes(item.priority) ? item.priority : 'medium',
+        evidence: String(item.evidence || '')
+      })) : [],
       buyingStage,
       opportunityScore
     };
