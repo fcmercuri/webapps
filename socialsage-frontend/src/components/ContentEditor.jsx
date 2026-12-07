@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import api from '../api/axios';
 
 function escapeHtml(value) {
   return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -55,6 +56,12 @@ export default function ContentEditor({ content, onSave }) {
   const [saving, setSaving] = useState(false);
   const [mode, setMode] = useState('preview');
   const [copyMessage, setCopyMessage] = useState('');
+  const [measurementStage, setMeasurementStage] = useState('baseline');
+  const [publishedUrl, setPublishedUrl] = useState('');
+  const [measurement, setMeasurement] = useState({ organicSessions: '', organicClicks: '', organicImpressions: '', leads: '', conversions: '', aiMentions: '', aiCitations: '', notes: '' });
+  const [measurementSaving, setMeasurementSaving] = useState(false);
+  const [measurementMessage, setMeasurementMessage] = useState('');
+  const [snapshots, setSnapshots] = useState([]);
 
   useEffect(() => {
     if (!content) return;
@@ -64,6 +71,8 @@ export default function ContentEditor({ content, onSave }) {
     setTitle(content.title || firstHeading?.[1] || 'Untitled content');
     setEditedContent(cleanBody);
     setMode('preview');
+    setPublishedUrl(content.publishedUrl || '');
+    setSnapshots(content.measurementSnapshots || []);
   }, [content]);
 
   const previewHtml = useMemo(() => markdownToHtml(editedContent), [editedContent]);
@@ -74,6 +83,28 @@ export default function ContentEditor({ content, onSave }) {
       await onSave({ ...content, title, body: editedContent });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleSaveMeasurement = async () => {
+    if (!content?._id) return;
+    setMeasurementSaving(true);
+    setMeasurementMessage('');
+    try {
+      const metrics = Object.fromEntries(Object.entries(measurement).filter(([key, value]) => key !== 'notes' && value !== '').map(([key, value]) => [key, Number(value)]));
+      const response = await api.post(`/api/content/${content._id}/measurement`, {
+        stage: measurementStage,
+        publishedUrl,
+        metrics,
+        notes: measurement.notes,
+      });
+      setSnapshots(response.data.measurementSnapshots || []);
+      setMeasurementMessage('Measurement snapshot saved.');
+      setMeasurement({ organicSessions: '', organicClicks: '', organicImpressions: '', leads: '', conversions: '', aiMentions: '', aiCitations: '', notes: '' });
+    } catch (error) {
+      setMeasurementMessage(error.response?.data?.error || 'Could not save measurement snapshot.');
+    } finally {
+      setMeasurementSaving(false);
     }
   };
 
@@ -128,6 +159,41 @@ export default function ContentEditor({ content, onSave }) {
           <div dangerouslySetInnerHTML={{ __html: previewHtml }} />
         </article>
       )}
+      <section style={{ borderTop: '1px solid #e5e7eb', paddingTop: 18, display: 'grid', gap: 12 }}>
+        <div>
+          <div style={{ color: '#6b7280', fontSize: 11, fontWeight: 800, letterSpacing: '.08em' }}>CONTENT PERFORMANCE</div>
+          <h3 style={{ margin: '4px 0', color: '#111827' }}>Measure what changes after publication</h3>
+          <p style={{ margin: 0, color: '#6b7280', fontSize: 13 }}>Record a baseline before publishing, then add a follow-up after the content has had time to perform. Until analytics and AI-search integrations are connected, these figures are entered manually.</p>
+        </div>
+        <label style={{ display: 'grid', gap: 5, fontSize: 12, color: '#4b5563', fontWeight: 700 }}>PUBLISHED PAGE URL (OPTIONAL)
+          <input value={publishedUrl} onChange={e => setPublishedUrl(e.target.value)} placeholder="https://yourwebsite.com/page" style={{ padding: 9, border: '1px solid #d1d5db', borderRadius: 7 }} />
+        </label>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" onClick={() => setMeasurementStage('baseline')} style={buttonStyle(measurementStage === 'baseline')}>Pre-publication baseline</button>
+          <button type="button" onClick={() => setMeasurementStage('follow_up')} style={buttonStyle(measurementStage === 'follow_up')}>Post-publication follow-up</button>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(130px,1fr))', gap: 8 }}>
+          {[
+            ['organicSessions', 'Organic sessions'], ['organicClicks', 'Search clicks'], ['organicImpressions', 'Search impressions'],
+            ['leads', 'Leads'], ['conversions', 'Conversions'], ['aiMentions', 'AI mentions'], ['aiCitations', 'AI citations']
+          ].map(([key, label]) => <label key={key} style={{ display: 'grid', gap: 4, color: '#4b5563', fontSize: 11, fontWeight: 700 }}>{label}<input type="number" min="0" value={measurement[key]} onChange={e => setMeasurement(prev => ({ ...prev, [key]: e.target.value }))} style={{ minWidth: 0, padding: 8, border: '1px solid #d1d5db', borderRadius: 7 }} /></label>)}
+        </div>
+        <label style={{ display: 'grid', gap: 4, color: '#4b5563', fontSize: 11, fontWeight: 700 }}>NOTES / AI PROMPTS TESTED
+          <textarea value={measurement.notes} onChange={e => setMeasurement(prev => ({ ...prev, notes: e.target.value }))} rows={2} placeholder="Record the AI assistant, buyer prompt, date range or measurement source." style={{ padding: 9, border: '1px solid #d1d5db', borderRadius: 7 }} />
+        </label>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" onClick={handleSaveMeasurement} disabled={measurementSaving} style={{ border: 0, background: '#111827', color: '#fff', borderRadius: 8, padding: '9px 14px', fontWeight: 700 }}>{measurementSaving ? 'Saving…' : 'Save measurement'}</button>
+          {measurementMessage && <span style={{ fontSize: 12, color: '#4b5563' }}>{measurementMessage}</span>}
+        </div>
+        {!!snapshots.length && <div style={{ display: 'grid', gap: 8 }}>
+          <strong style={{ color: '#374151', fontSize: 13 }}>Recorded snapshots</strong>
+          {snapshots.map((snapshot, index) => <div key={index} style={{ padding: 10, border: '1px solid #e5e7eb', borderRadius: 8, fontSize: 12, color: '#4b5563' }}>
+            <b>{snapshot.stage === 'baseline' ? 'Baseline' : 'Follow-up'}</b> · {snapshot.capturedAt ? new Date(snapshot.capturedAt).toLocaleDateString() : 'Date not recorded'}
+            <div>{['organicSessions','organicClicks','organicImpressions','leads','conversions','aiMentions','aiCitations'].filter(key => snapshot[key] !== undefined).map(key => key.replace(/([A-Z])/g,' $1') + ': ' + snapshot[key]).join(' · ')}</div>
+            {snapshot.notes && <div>{snapshot.notes}</div>}
+          </div>)}
+        </div>}
+      </section>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, color: '#6b7280', fontSize: 13 }}>
         <span>{content.type || 'General'} · {mode === 'preview' ? 'Formatted preview' : 'Markdown editor'}</span>
         <span>{editedContent.trim() ? editedContent.trim().split(/\s+/).length : 0} words</span>
