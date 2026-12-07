@@ -19,6 +19,8 @@ const { Resend } = require('resend');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
+// Render terminates the public connection at one trusted proxy; use the client IP for public demo throttling.
+app.set('trust proxy', 1);
 
 app.use(express.json());
 
