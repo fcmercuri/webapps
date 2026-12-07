@@ -1139,11 +1139,11 @@ INSTRUCTIONS
         ...(prompt.pageImprovements || []).map(item => item.url),
         ...(prompt.competitorComparison || []).flatMap(item => item.sourceUrls || []),
         ...(persona.competitorInsights || []).flatMap(item => item.sourceUrls || [])
-      ].filter(Boolean).map(value => { try { return new URL(value).href; } catch (_) { return null; }).filter(Boolean));
+      ].filter(Boolean).map(value => { try { return new URL(value).href; } catch (_) { return null; } }).filter(Boolean));
       const assessmentRaw = await callPerplexity(
         'You are an evidence-led competitive positioning analyst. Return valid JSON only. Never invent website observations, competitor claims or sources. Scores are directional rubric assessments of how clearly publicly supplied pages address buyer criteria, not measured market share, rankings, conversion rates or product quality.',
         `Assess positioning for the specific buyer decision and content topic below. Use ONLY the supplied evidence. Create 3 to 5 comparable buyer decision dimensions drawn from the supplied purchase criteria and information gap. Assign weights that total exactly 100. For each dimension score the business website and each competitor for how clearly their supplied evidence addresses that criterion (0-100); use null when evidence is insufficient. Every non-null score needs at least one exact supporting source URL from the supplied evidence. Do not infer competitor strengths from brand reputation. Return JSON with this shape:
-{"dimensions":[{"label":"Buyer criterion","weight":30,"businessScore":45,"competitors":[{"name":"Competitor","score":75}],"evidenceNote":"Short evidence-led comparison","sourceUrls":["https://..."]}],"methodology":"Explain that scores are directional page-evidence assessments, not measured commercial performance.","limitations":["..."]}
+{"dimensions":[{"label":"Buyer criterion","weight":30,"businessScore":45,"businessSourceUrls":["https://your-site/page"],"competitors":[{"name":"Competitor","score":75,"sourceUrls":["https://competitor-site/page"]}],"evidenceNote":"Short evidence-led comparison"}],"methodology":"Explain that scores are directional page-evidence assessments, not measured commercial performance.","limitations":["..."]}
 Buyer question: ${prompt.title}
 Content topic: ${prompt.focusArea || prompt.description}
 Evidence bundle: ${JSON.stringify(evidenceBundle)}`
@@ -1153,22 +1153,32 @@ Evidence bundle: ${JSON.stringify(evidenceBundle)}`
       if (jsonMatch) {
         const parsed = JSON.parse(jsonMatch[0]);
         const dimensions = (Array.isArray(parsed.dimensions) ? parsed.dimensions : []).slice(0, 5).map(item => {
-          const sourceUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : []).filter(url => {
-            try { return allowedAssessmentSources.has(new URL(url).href); } catch (_) { return false; }
+          const businessSourceUrls = (Array.isArray(item.businessSourceUrls) ? item.businessSourceUrls : []).filter(url => {
+            try { return allowedAssessmentSources.has(new URL(url).href) && (persona.websiteEvidence || []).some(evidence => new URL(evidence.url).href === new URL(url).href); } catch (_) { return false; }
           });
-          const validScore = value => Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100 ? Number(value) : null;
+          const competitorAllowedSources = new Set([
+            ...(prompt.competitorComparison || []).flatMap(comp => comp.sourceUrls || []),
+            ...(persona.competitorInsights || []).flatMap(comp => comp.sourceUrls || [])
+          ].filter(Boolean).map(url => { try { return new URL(url).href; } catch (_) { return null; } }).filter(Boolean));
+          const validScore = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100 ? Number(value) : null;
           return {
             label: String(item.label || '').trim().slice(0, 100),
             weight: Number(item.weight),
-            businessScore: validScore(item.businessScore),
-            competitors: (Array.isArray(item.competitors) ? item.competitors : []).slice(0, 4).map(comp => ({
-              name: String(comp.name || '').trim().slice(0, 80),
-              score: validScore(comp.score)
-            })).filter(comp => comp.name && comp.score !== null),
-            evidenceNote: String(item.evidenceNote || '').trim().slice(0, 500),
-            sourceUrls
+            businessScore: businessSourceUrls.length ? validScore(item.businessScore) : null,
+            businessSourceUrls,
+            competitors: (Array.isArray(item.competitors) ? item.competitors : []).slice(0, 4).map(comp => {
+              const sourceUrls = (Array.isArray(comp.sourceUrls) ? comp.sourceUrls : []).filter(url => {
+                try { return competitorAllowedSources.has(new URL(url).href); } catch (_) { return false; }
+              });
+              return {
+                name: String(comp.name || '').trim().slice(0, 80),
+                score: sourceUrls.length ? validScore(comp.score) : null,
+                sourceUrls
+              };
+            }).filter(comp => comp.name && comp.score !== null),
+            evidenceNote: String(item.evidenceNote || '').trim().slice(0, 500)
           };
-        }).filter(item => item.label && Number.isFinite(item.weight) && item.weight > 0 && item.weight <= 100 && item.sourceUrls.length);
+        }).filter(item => item.label && Number.isFinite(item.weight) && item.weight > 0 && item.weight <= 100 && (item.businessSourceUrls.length || item.competitors.length));
         const totalWeight = dimensions.reduce((sum, item) => sum + item.weight, 0);
         if (dimensions.length >= 2 && Math.abs(totalWeight - 100) <= 1 && dimensions.some(item => item.businessScore !== null)) {
           const names = [...new Set(dimensions.flatMap(item => item.competitors.map(comp => comp.name)))];
