@@ -1116,6 +1116,97 @@ INSTRUCTIONS
     const body = String(rawBody || '').trim().replace(/^```(?:markdown|md|text)?\\s*/i, '').replace(/\\s*```$/, '');
     const generatedTitle = body.match(/^#\\s+(.+)$/m)?.[1]?.trim() || prompt.title;
     const cleanBody = body.replace(/^#\\s+.+(?:\\r?\\n)+/m, '').trim();
+    // Build a directional, evidence-grounded competitor positioning assessment for this content topic.
+    // Scores measure how clearly public pages address the selected buyer criteria, not market share or conversion performance.
+    let positioningAssessment = null;
+    try {
+      const evidenceBundle = {
+        buyerCriteria: prompt.purchaseConsiderations || persona.purchaseCriteria || [],
+        buyerDecision: prompt.decisionToMake || persona.decisionToMake || '',
+        informationGap: prompt.informationGap || (persona.missingInformation || []).join('; '),
+        businessWebsite: persona.websiteUrl,
+        businessPageEvidence: (persona.websiteEvidence || []).map(item => ({ url: item.url, evidence: item.evidence })),
+        pageImprovementEvidence: prompt.pageImprovements || persona.pageImprovementPriorities || [],
+        competitorEvidence: [
+          ...(prompt.competitorComparison || []),
+          ...(persona.competitorInsights || [])
+        ]
+      };
+      const allowedAssessmentSources = new Set([
+        ...(persona.websiteEvidence || []).map(item => item.url),
+        ...(persona.pageImprovementPriorities || []).map(item => item.url),
+        ...(prompt.relevantPages || []).map(item => item.url),
+        ...(prompt.pageImprovements || []).map(item => item.url),
+        ...(prompt.competitorComparison || []).flatMap(item => item.sourceUrls || []),
+        ...(persona.competitorInsights || []).flatMap(item => item.sourceUrls || [])
+      ].filter(Boolean).map(value => { try { return new URL(value).href; } catch (_) { return null; } }).filter(Boolean));
+      const assessmentRaw = await callPerplexity(
+        'You are an evidence-led competitive positioning analyst. Return valid JSON only. Never invent website observations, competitor claims or sources. Scores are directional rubric assessments of how clearly publicly supplied pages address buyer criteria, not measured market share, rankings, conversion rates or product quality.',
+        `Assess positioning for the specific buyer decision and content topic below. Use ONLY the supplied evidence. Create 3 to 5 comparable buyer decision dimensions drawn from the supplied purchase criteria and information gap. Assign weights that total exactly 100. For each dimension score the business website and each competitor for how clearly their supplied evidence addresses that criterion (0-100); use null when evidence is insufficient. Every non-null score needs at least one exact supporting source URL from the supplied evidence. Do not infer competitor strengths from brand reputation. Return JSON with this shape:
+{"dimensions":[{"label":"Buyer criterion","weight":30,"businessScore":45,"businessSourceUrls":["https://your-site/page"],"competitors":[{"name":"Competitor","score":75,"sourceUrls":["https://competitor-site/page"]}],"evidenceNote":"Short evidence-led comparison"}],"methodology":"Explain that scores are directional page-evidence assessments, not measured commercial performance.","limitations":["..."]}
+Buyer question: ${prompt.title}
+Content topic: ${prompt.focusArea || prompt.description}
+Evidence bundle: ${JSON.stringify(evidenceBundle)}`
+      );
+      const assessmentText = String(assessmentRaw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+      const jsonMatch = assessmentText.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        const competitorSourceMap = new Map([
+          ...(prompt.competitorComparison || []),
+          ...(persona.competitorInsights || [])
+        ].map(comp => [
+          String(comp.competitorName || '').trim().toLowerCase(),
+          new Set((comp.sourceUrls || []).filter(Boolean).map(url => { try { return new URL(url).href; } catch (_) { return null; } }).filter(Boolean))
+        ]).filter(([name]) => name));
+        const dimensions = (Array.isArray(parsed.dimensions) ? parsed.dimensions : []).slice(0, 5).map(item => {
+          const businessSourceUrls = (Array.isArray(item.businessSourceUrls) ? item.businessSourceUrls : []).filter(url => {
+            try { return allowedAssessmentSources.has(new URL(url).href) && (persona.websiteEvidence || []).some(evidence => new URL(evidence.url).href === new URL(url).href); } catch (_) { return false; }
+          });
+          const validScore = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100 ? Number(value) : null;
+          return {
+            label: String(item.label || '').trim().slice(0, 100),
+            weight: Number(item.weight),
+            businessScore: businessSourceUrls.length ? validScore(item.businessScore) : null,
+            businessSourceUrls,
+            competitors: (Array.isArray(item.competitors) ? item.competitors : []).slice(0, 4).map(comp => {
+              const competitorSources = competitorSourceMap.get(String(comp.name || '').trim().toLowerCase()) || new Set();
+              const sourceUrls = (Array.isArray(comp.sourceUrls) ? comp.sourceUrls : []).filter(url => {
+                try { return competitorSources.has(new URL(url).href); } catch (_) { return false; }
+              });
+              return {
+                name: String(comp.name || '').trim().slice(0, 80),
+                score: sourceUrls.length ? validScore(comp.score) : null,
+                sourceUrls
+              };
+            }).filter(comp => comp.name && comp.score !== null),
+            evidenceNote: String(item.evidenceNote || '').trim().slice(0, 500)
+          };
+        }).filter(item => item.label && Number.isFinite(item.weight) && item.weight > 0 && item.weight <= 100 && (item.businessSourceUrls.length || item.competitors.length));
+        const totalWeight = dimensions.reduce((sum, item) => sum + item.weight, 0);
+        if (dimensions.length >= 2 && Math.abs(totalWeight - 100) <= 1 && dimensions.some(item => item.businessScore !== null)) {
+          const names = [...new Set(dimensions.flatMap(item => item.competitors.map(comp => comp.name)))];
+          const weighted = (name) => {
+            let score = 0, weight = 0;
+            dimensions.forEach(item => {
+              const value = name === 'business' ? item.businessScore : item.competitors.find(comp => comp.name === name)?.score ?? null;
+              if (value !== null) { score += value * item.weight; weight += item.weight; }
+            });
+            return weight ? Math.round(score / weight) : null;
+          };
+          positioningAssessment = {
+            dimensions,
+            overallScores: [{ name: 'Your website', score: weighted('business'), isBusiness: true }, ...names.map(name => ({ name, score: weighted(name), isBusiness: false }))].filter(item => item.score !== null),
+            methodology: String(parsed.methodology || 'Directional assessment of how clearly evidenced public pages address the selected buyer criteria.').slice(0, 700),
+            limitations: (Array.isArray(parsed.limitations) ? parsed.limitations : []).map(value => String(value).slice(0, 300)).slice(0, 5),
+            assessmentType: 'directional_evidence_review'
+          };
+        }
+      }
+    } catch (assessmentError) {
+      console.warn('Positioning assessment unavailable:', assessmentError.message);
+    }
+
     const content = new Content({
       title: generatedTitle,
       body: cleanBody || body,
@@ -1123,6 +1214,7 @@ INSTRUCTIONS
       promptId: prompt._id,
       personaId: persona._id,
       userId: req.userId,
+      positioningAssessment,
     });
     await content.save();
     return res.json(content);
