@@ -1152,14 +1152,17 @@ Evidence bundle: ${JSON.stringify(evidenceBundle)}`
       const jsonMatch = assessmentText.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         const parsed = JSON.parse(jsonMatch[0]);
+        const competitorSourceMap = new Map([
+          ...(prompt.competitorComparison || []),
+          ...(persona.competitorInsights || [])
+        ].map(comp => [
+          String(comp.competitorName || '').trim().toLowerCase(),
+          new Set((comp.sourceUrls || []).filter(Boolean).map(url => { try { return new URL(url).href; } catch (_) { return null; } }).filter(Boolean))
+        ]).filter(([name]) => name));
         const dimensions = (Array.isArray(parsed.dimensions) ? parsed.dimensions : []).slice(0, 5).map(item => {
           const businessSourceUrls = (Array.isArray(item.businessSourceUrls) ? item.businessSourceUrls : []).filter(url => {
             try { return allowedAssessmentSources.has(new URL(url).href) && (persona.websiteEvidence || []).some(evidence => new URL(evidence.url).href === new URL(url).href); } catch (_) { return false; }
           });
-          const competitorAllowedSources = new Set([
-            ...(prompt.competitorComparison || []).flatMap(comp => comp.sourceUrls || []),
-            ...(persona.competitorInsights || []).flatMap(comp => comp.sourceUrls || [])
-          ].filter(Boolean).map(url => { try { return new URL(url).href; } catch (_) { return null; } }).filter(Boolean));
           const validScore = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100 ? Number(value) : null;
           return {
             label: String(item.label || '').trim().slice(0, 100),
@@ -1167,8 +1170,9 @@ Evidence bundle: ${JSON.stringify(evidenceBundle)}`
             businessScore: businessSourceUrls.length ? validScore(item.businessScore) : null,
             businessSourceUrls,
             competitors: (Array.isArray(item.competitors) ? item.competitors : []).slice(0, 4).map(comp => {
+              const competitorSources = competitorSourceMap.get(String(comp.name || '').trim().toLowerCase()) || new Set();
               const sourceUrls = (Array.isArray(comp.sourceUrls) ? comp.sourceUrls : []).filter(url => {
-                try { return competitorAllowedSources.has(new URL(url).href); } catch (_) { return false; }
+                try { return competitorSources.has(new URL(url).href); } catch (_) { return false; }
               });
               return {
                 name: String(comp.name || '').trim().slice(0, 80),
