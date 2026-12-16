@@ -3089,68 +3089,31 @@ export default function LandingPage() {
               </div>
               <div className="reference-reassurance"><span>✓&nbsp; Free plan available</span><span>✓&nbsp; No credit card</span><span>✓&nbsp; Cancel anytime</span><span>✓&nbsp; Setup in 60 sec</span></div>
             </div>
-            <div className="reference-visual" aria-label="Illustrative preview of a buyer decision analysis">
-              <div className="reference-app-window">
-                <div className="reference-window-dots"><i></i><i></i><i></i></div>
-                <div className="reference-app-sidebar">
-                  <div className="reference-mini-brand"><span className="mini-logo">●</span> sAInthetic</div>
-                  <div>⌂ &nbsp;Dashboard</div>
-                  <div className="active">♙ &nbsp;Decision Map</div>
-                  <div>◎ &nbsp;Decision Criteria</div>
-                  <div>▣ &nbsp;Competitive Gaps</div>
-                  <div>◷ &nbsp;Action Plan</div>
-                </div>
-                <div className="reference-persona-panel">
-                  <h3>Buyer Decision Map</h3>
-                  <div className="reference-persona-profile">
-                    <div className="reference-persona-avatar" role="img" aria-label="Illustrative male buyer persona portrait" />
-                    <div>
-                      <motion.strong
-                        ref={personaTitleRef}
-                        initial={{ opacity: 0, y: 9, filter: "blur(4px)" }}
-                        animate={personaTitleInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 9, filter: "blur(4px)" }}
-                        transition={{ duration: 1.35, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ display: "inline-block" }}
-                      >The Growth-Minded Marketer</motion.strong>
-                      <motion.div
-                        className="reference-tags"
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={personaTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-                        transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      ><span>B2B</span><span>AI Tools</span><span>Growth</span></motion.div>
-                    </div>
-                  </div>
-                  <motion.div
-                    className="reference-question-title"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <span>High-value questions they ask AI</span>
-                    <motion.i
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.65, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  </motion.div>
-                  {[
-                    <>How can <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> improve organic acquisition, content productivity and conversion, and how soon could we see results?</>,
-                    <>How does <span className="reference-typing-brand">{typedBrand}<i aria-hidden="true" /></span> compare with leading alternatives on answer quality, workflow integration, scalability and total cost of ownership?</>,
-                    <>What is the investment case for a lean marketing team, including expected ROI, implementation effort and key adoption risks?</>
-                  ].map((question, index) => (
-                    <motion.div
-                      key={question}
-                      className="reference-question"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.48, delay: 1.05 + index * 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="reference-question-icon">⌕</span><span className="reference-question-copy">{question}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <div className="reference-visual" aria-label="Illustrative animated preview: enter a website, compare alternatives, and receive buyer decision insights">
+  <div className="decision-demo-window">
+    <div className="decision-demo-topbar"><span className="decision-demo-dots"><i></i><i></i><i></i></span><strong>sAInthetic</strong><span className="decision-demo-status">SAMPLE ANALYSIS</span></div>
+    <div className="decision-demo-body">
+      <motion.div className="decision-demo-input" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.55}}>
+        <span className="decision-demo-step">01 / YOUR MARKET</span>
+        <div className="decision-demo-url"><span>↗</span><strong>yourwebsite.com</strong><em>Website added</em></div>
+        <div className="decision-demo-competitors"><span>Comparing alternatives</span><b>Competitor A</b><b>Competitor B</b></div>
+      </motion.div>
+      <motion.div className="decision-demo-connector" initial={{scaleY:0}} animate={{scaleY:1}} transition={{duration:.45,delay:.45}} />
+      <motion.div className="decision-demo-insights" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.55,delay:.65}}>
+        <div className="decision-demo-heading"><span className="decision-demo-step">02 / BUYER DECISION MAP</span><span className="decision-demo-live"><i/> ANALYSIS</span></div>
+        <div className="decision-demo-insight-grid">
+          <div className="decision-demo-insight"><small>BUYER PRIORITY</small><strong>Prove time to value</strong><span>What buyers need to see</span></div>
+          <div className="decision-demo-insight"><small>UNANSWERED OBJECTION</small><strong>Implementation effort</strong><span>What may hold them back</span></div>
+          <div className="decision-demo-insight decision-demo-gap"><small>COMPETITIVE GAP</small><strong>Clearer ROI evidence</strong><span>Where alternatives make a stronger case</span></div>
+        </div>
+      </motion.div>
+      <motion.div className="decision-demo-action" initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} transition={{duration:.5,delay:1.35}}>
+        <span className="decision-demo-action-icon">↗</span><span><small>03 / PRIORITISED NEXT STEP</small><strong>Add a proof-led ROI section to your key page</strong></span><span className="decision-demo-priority">HIGH</span>
+      </motion.div>
+      <div className="decision-demo-footnote">Illustrative output · AI-generated hypotheses, not verified customer research</div>
+    </div>
+  </div>
+</div>
           </header>
 
           <section id="features" className="reference-features" aria-label="Product benefits">
@@ -4266,6 +4229,55 @@ export default function LandingPage() {
         }
       `}</style>
       <style>{`
+        
+        /* Hero demo: show the complete user journey and a concrete, clearly illustrative insight. */
+        #sainthetic-home .decision-demo-window { position:relative; z-index:1; width:100%; max-width:570px; overflow:hidden; border:1px solid #e5e9f0; border-radius:25px; background:#fff; box-shadow:0 28px 65px rgba(35,44,65,.16); transform:rotate(-1.2deg); }
+        #sainthetic-home .decision-demo-topbar { display:flex; align-items:center; gap:12px; height:48px; padding:0 17px; border-bottom:1px solid #edf0f4; color:#151b2a; font-size:.78rem; }
+        #sainthetic-home .decision-demo-dots { display:flex; gap:5px; margin-right:4px; }
+        #sainthetic-home .decision-demo-dots i { width:8px; height:8px; border-radius:50%; background:#fa625c; }
+        #sainthetic-home .decision-demo-dots i:nth-child(2) { background:#ffc43d; }
+        #sainthetic-home .decision-demo-dots i:nth-child(3) { background:#39bd36; }
+        #sainthetic-home .decision-demo-status { margin-left:auto; padding:5px 8px; border-radius:6px; background:#fff6d8; color:#876511; font-size:.57rem; font-weight:850; letter-spacing:.08em; }
+        #sainthetic-home .decision-demo-body { padding:19px 22px 15px; }
+        #sainthetic-home .decision-demo-step { color:#8b6b16; font-size:.61rem; font-weight:850; letter-spacing:.12em; }
+        #sainthetic-home .decision-demo-url { display:flex; align-items:center; gap:10px; margin-top:9px; padding:12px 14px; border:1px solid #e8ebf1; border-radius:11px; background:#fbfcfe; color:#172033; }
+        #sainthetic-home .decision-demo-url > span { display:grid; place-items:center; width:28px; height:28px; border-radius:8px; background:#ffedac; font-weight:900; }
+        #sainthetic-home .decision-demo-url strong { font-size:.88rem; }
+        #sainthetic-home .decision-demo-url em { margin-left:auto; color:#25845c; font-size:.65rem; font-style:normal; font-weight:700; }
+        #sainthetic-home .decision-demo-competitors { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:9px; color:#667085; font-size:.65rem; }
+        #sainthetic-home .decision-demo-competitors b { padding:5px 8px; border-radius:6px; background:#f0f2f6; color:#34415f; font-size:.62rem; }
+        #sainthetic-home .decision-demo-connector { width:2px; height:19px; margin:0 auto; transform-origin:top; background:linear-gradient(#f1d36d,#d9dee8); }
+        #sainthetic-home .decision-demo-insights { padding:13px 14px 14px; border:1px solid #e9edf3; border-radius:14px; background:#fcfcfd; }
+        #sainthetic-home .decision-demo-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+        #sainthetic-home .decision-demo-live { display:flex; align-items:center; gap:5px; color:#27865f; font-size:.55rem; font-weight:850; letter-spacing:.08em; }
+        #sainthetic-home .decision-demo-live i { width:6px; height:6px; border-radius:50%; background:#36b37e; box-shadow:0 0 0 4px #e4f6ed; }
+        #sainthetic-home .decision-demo-insight-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        #sainthetic-home .decision-demo-insight { min-width:0; padding:10px 11px; border-radius:9px; background:#f1f4f8; }
+        #sainthetic-home .decision-demo-insight small { display:block; margin-bottom:6px; color:#718096; font-size:.52rem; font-weight:850; letter-spacing:.08em; }
+        #sainthetic-home .decision-demo-insight strong { display:block; color:#172033; font-size:.78rem; line-height:1.25; }
+        #sainthetic-home .decision-demo-insight span { display:block; margin-top:4px; color:#647087; font-size:.61rem; line-height:1.3; }
+        #sainthetic-home .decision-demo-gap { grid-column:1/-1; background:#fff7dc; }
+        #sainthetic-home .decision-demo-gap small { color:#98751c; }
+        #sainthetic-home .decision-demo-action { display:flex; align-items:center; gap:10px; margin-top:11px; padding:12px; border:1px solid #e6e9ef; border-radius:11px; background:#fff; box-shadow:0 5px 16px rgba(35,44,65,.05); }
+        #sainthetic-home .decision-demo-action-icon { display:grid; place-items:center; flex:0 0 29px; width:29px; height:29px; border-radius:8px; background:#172033; color:#ffdf62; font-weight:900; }
+        #sainthetic-home .decision-demo-action small { display:block; margin-bottom:4px; color:#98751c; font-size:.53rem; font-weight:850; letter-spacing:.08em; }
+        #sainthetic-home .decision-demo-action strong { display:block; color:#172033; font-size:.72rem; line-height:1.3; }
+        #sainthetic-home .decision-demo-priority { margin-left:auto; padding:5px 7px; border-radius:6px; background:#e8f6ee; color:#25845c; font-size:.57rem; font-weight:900; }
+        #sainthetic-home .decision-demo-footnote { margin-top:10px; color:#8490a3; font-size:.57rem; text-align:center; }
+        @media (max-width:760px) {
+          #sainthetic-home .reference-visual { min-height:0 !important; padding:12px 0 24px !important; }
+          #sainthetic-home .decision-demo-body { padding:14px 12px 12px; }
+          #sainthetic-home .decision-demo-topbar { height:42px; padding:0 12px; }
+          #sainthetic-home .decision-demo-insight strong { font-size:.69rem; }
+          #sainthetic-home .decision-demo-insight span { font-size:.56rem; }
+          #sainthetic-home .decision-demo-action strong { font-size:.65rem; }
+          #sainthetic-home .decision-demo-url strong { font-size:.78rem; }
+          #sainthetic-home .decision-demo-url em { font-size:.57rem; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+          #sainthetic-home .decision-demo-window { transform:none !important; }
+        }
+
         /* Desktop/tablet hero refinements: keep the mock sidebar and CTAs inside their columns. */
         @media (min-width:761px) {
           #sainthetic-home .reference-app-window {
