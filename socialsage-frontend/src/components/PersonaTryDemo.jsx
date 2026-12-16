@@ -83,7 +83,12 @@ export default function PersonaTryDemo() {
         @media(prefers-reduced-motion:reduce){.persona-demo-kicker,.persona-demo-kicker:before{animation:none}}
         .persona-demo-intro h2{margin:14px 0 11px;color:#171b2b;font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.08;letter-spacing:-.055em}
         .persona-demo-intro p{margin:0;color:#626d80;font-size:1rem;line-height:1.65}
-        .persona-demo-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:780px;margin:0 auto}
+        .persona-demo-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:10px;max-width:780px;margin:0 auto}
+        @media(min-width:701px){
+          #sainthetic-home .persona-demo-form{grid-template-columns:minmax(0,1fr) 230px !important;align-items:stretch !important}
+          #sainthetic-home .persona-demo-form input{display:block !important;width:100% !important;height:58px !important;min-height:58px !important;margin:0 !important}
+          #sainthetic-home .persona-demo-form > .persona-demo-button{display:flex !important;align-items:center !important;justify-content:center !important;width:100% !important;height:58px !important;min-height:58px !important;margin:0 !important;padding:0 18px !important;line-height:1 !important;transform:none}
+        }
         .persona-demo-form input{width:100%;min-width:0;height:58px;padding:0 18px;border:1px solid #d7dce5;border-radius:13px;background:#fff;color:#172033;font-size:16px;outline:none}
         .persona-demo-form input:focus{border-color:#b08b00;box-shadow:0 0 0 3px rgba(255,217,69,.22)}
         .persona-demo-button{min-height:58px;padding:0 23px;border:0;border-radius:13px;background:#171b2b;color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:transform .18s ease,background .18s ease}
