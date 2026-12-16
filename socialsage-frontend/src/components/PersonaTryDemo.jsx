@@ -76,6 +76,11 @@ export default function PersonaTryDemo() {
         .persona-demo-intro{text-align:center;max-width:760px;margin:0 auto 28px}
         .persona-demo-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #f1df9a;border-radius:999px;background:#fff9e6;color:#725800;font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
         .persona-demo-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#c59b00}
+        .persona-demo-kicker{animation:liveKickerGlow 2.2s ease-in-out infinite}
+        .persona-demo-kicker:before{animation:liveKickerBlink 1.25s ease-in-out infinite}
+        @keyframes liveKickerBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(197,155,0,.38)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(197,155,0,0)}}
+        @keyframes liveKickerGlow{0%,100%{box-shadow:0 0 0 0 rgba(197,155,0,0)}50%{box-shadow:0 0 0 5px rgba(197,155,0,.07)}}
+        @media(prefers-reduced-motion:reduce){.persona-demo-kicker,.persona-demo-kicker:before{animation:none}}
         .persona-demo-intro h2{margin:14px 0 11px;color:#171b2b;font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.08;letter-spacing:-.055em}
         .persona-demo-intro p{margin:0;color:#626d80;font-size:1rem;line-height:1.65}
         .persona-demo-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:780px;margin:0 auto}
@@ -143,7 +148,7 @@ export default function PersonaTryDemo() {
         .persona-audit-cta .persona-demo-button{flex:0 0 auto;background:#ffdc50;color:#171b2b}
         .persona-audit-cta .persona-demo-button:hover{background:#ffe780}
         @media(max-width:700px){
-          .persona-demo{margin:42px 0;padding:22px 16px;border-radius:20px}
+          .persona-demo{margin:22px 0 42px;padding:22px 16px;border-radius:20px}
           .persona-demo-form{grid-template-columns:1fr}
           .persona-demo-form .persona-demo-button{width:100%}
           .persona-audit-business,.persona-audit-cta{flex-direction:column;align-items:stretch}
