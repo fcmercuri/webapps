@@ -227,6 +227,20 @@ export default function LandingPage() {
     <div id="sainthetic-home" style={{ minHeight: "100vh", minWidth: "100vw", margin: 0, padding: 0, background: "#fff", display: "flex", flexDirection: "column" }}>
       <NavigationBar />
 
+      {/* Focused landing page: the live website analysis is now the primary and only page content. */}
+      <div id="try-persona" className="landing-live-analysis"><PersonaTryDemo /></div>
+
+      <style>{`
+        /* Focused landing-page experiment: keep the navigation and live audit only. */
+        #sainthetic-home { background:#fff !important; min-height:100vh !important; }
+        #sainthetic-home > div[style*="linear-gradient(135deg, #0b0b0b"] { display:none !important; }
+        #sainthetic-home .landing-live-analysis { width:100%; flex:1 0 auto; padding:0 20px 48px; box-sizing:border-box; }
+        #sainthetic-home .landing-live-analysis .persona-demo { margin:28px auto 0 !important; }
+        @media(max-width:700px) {
+          #sainthetic-home .landing-live-analysis { padding:0 0 28px; }
+          #sainthetic-home .landing-live-analysis .persona-demo { margin:0 auto !important; }
+        }
+      `}</style>
       <style>{`
         /* Compact, aligned hero CTAs: never stack on tablet/desktop. */
         #sainthetic-home .reference-actions {
@@ -3308,7 +3322,6 @@ export default function LandingPage() {
           ))}
         </section>
         
-        <div id="try-persona"><PersonaTryDemo /></div>
 
         {/* ============ DEMO VIDEO ============ */}
 <section id="product-demo" style={{ margin: "5rem auto 0 auto", maxWidth: 900, padding: "0 20px", position: "relative", zIndex: 2, textAlign: "center" }}>
