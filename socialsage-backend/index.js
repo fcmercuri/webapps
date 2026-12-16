@@ -100,25 +100,47 @@ async function crawlBusinessWebsite(startUrl) {
     .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
     .replace(/\s+/g, ' ').trim();
-  const origin = new URL(startUrl).origin;
+  let origin = new URL(startUrl).origin;
   const queue = [startUrl];
   const seen = new Set();
   const pages = [];
   const preferred = /(product|service|solution|about|pricing|price|plan|shop|catalog|industry|who-we-serve|customer)/i;
+  const redirectStatuses = new Set([301, 302, 303, 307, 308]);
+
+  // Follow normal www/non-www canonical redirects manually, validating every
+  // destination before requesting it so redirects cannot bypass SSRF checks.
+  const getWithSafeRedirects = async (initialUrl) => {
+    let currentUrl = initialUrl;
+    for (let hop = 0; hop <= 5; hop += 1) {
+      const validatedUrl = await validatePublicUrl(currentUrl);
+      const response = await axios.get(validatedUrl.href, {
+        timeout: 9000, maxRedirects: 0, maxContentLength: 1200000,
+        responseType: 'text',
+        headers: { 'User-Agent': 'sAIntheticBusinessResearch/1.0', Accept: 'text/html,application/xhtml+xml' },
+        validateStatus: status => (status >= 200 && status < 300) || redirectStatuses.has(status),
+      });
+      if (!redirectStatuses.has(response.status)) return { response, url: validatedUrl };
+      const location = response.headers.location;
+      if (!location || hop === 5) throw new Error('Website redirect could not be followed');
+      const nextUrl = new URL(location, validatedUrl);
+      const currentHost = validatedUrl.hostname.toLowerCase().replace(/^www\\./, '');
+      const nextHost = nextUrl.hostname.toLowerCase().replace(/^www\\./, '');
+      if (currentHost !== nextHost) throw new Error('Website redirected to a different domain');
+      currentUrl = nextUrl.href;
+    }
+    throw new Error('Too many website redirects');
+  };
 
   while (queue.length && pages.length < 6) {
     const candidate = queue.shift();
     if (seen.has(candidate)) continue;
     seen.add(candidate);
     try {
-      const url = await validatePublicUrl(candidate);
+      const requestedUrl = await validatePublicUrl(candidate);
+      if (requestedUrl.origin !== origin) continue;
+      const { response, url } = await getWithSafeRedirects(requestedUrl.href);
+      if (pages.length === 0) origin = url.origin;
       if (url.origin !== origin) continue;
-      const response = await axios.get(url.href, {
-        timeout: 9000, maxRedirects: 0, maxContentLength: 1200000,
-        responseType: 'text',
-        headers: { 'User-Agent': 'sAIntheticBusinessResearch/1.0', Accept: 'text/html,application/xhtml+xml' },
-        validateStatus: status => status >= 200 && status < 300,
-      });
       const html = typeof response.data === 'string' ? response.data : '';
       if (!/text\/html|application\/xhtml/i.test(response.headers['content-type'] || 'text/html')) continue;
       const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,''])[1];
