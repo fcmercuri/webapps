@@ -148,8 +148,8 @@ export default function PersonaTryDemo() {
         .persona-audit-competitor a{display:inline-block;margin-top:5px;color:#315d9b;font-size:11px}
         .persona-audit-evidence-note{padding:12px 14px;border-radius:10px;background:#f6f7f9;color:#737e8e;font-size:11px;line-height:1.55}
         .persona-audit-cta{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px;border-radius:17px;background:#171b2b;color:#fff}
-        .persona-audit-cta h4{margin:0 0 6px;color:#fff;font-size:19px;letter-spacing:-.03em}
-        .persona-audit-cta p{margin:0;color:#c5cad5;font-size:13px;line-height:1.5}
+        #sainthetic-home .persona-audit-result .persona-audit-cta h4{margin:0 0 6px;color:#fff !important;font-size:19px;letter-spacing:-.03em}
+        #sainthetic-home .persona-audit-result .persona-audit-cta p{margin:0;color:#c5cad5 !important;font-size:13px;line-height:1.5}
         .persona-audit-cta .persona-demo-button{flex:0 0 auto;background:#ffdc50;color:#171b2b}
         .persona-audit-cta .persona-demo-button:hover{background:#ffe780}
         @media(max-width:700px){
