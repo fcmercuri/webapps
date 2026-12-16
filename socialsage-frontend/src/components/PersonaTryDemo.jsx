@@ -83,6 +83,9 @@ export default function PersonaTryDemo() {
         .persona-demo-form input:focus{border-color:#b08b00;box-shadow:0 0 0 3px rgba(255,217,69,.22)}
         .persona-demo-button{min-height:58px;padding:0 23px;border:0;border-radius:13px;background:#171b2b;color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:transform .18s ease,background .18s ease}
         .persona-demo-button:hover{background:#30394d;transform:translateY(-1px)}
+        /* The homepage has a global dark button-text rule; keep this CTA label white on its dark background. */
+        #sainthetic-home .persona-demo-button{color:#fff !important}
+        #sainthetic-home .persona-audit-cta .persona-demo-button{color:#171b2b !important}
         .persona-demo-button:disabled{opacity:.6;cursor:wait;transform:none}
         .persona-demo-help{text-align:center;margin:10px auto 0;color:#7a8495;font-size:12px;line-height:1.5}
         .persona-demo-error{max-width:780px;margin:14px auto 0;padding:12px 14px;border:1px solid #f1c7c7;border-radius:10px;background:#fff5f5;color:#9d2929;font-size:13px}
