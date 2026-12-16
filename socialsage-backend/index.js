@@ -123,8 +123,8 @@ async function crawlBusinessWebsite(startUrl) {
       const location = response.headers.location;
       if (!location || hop === 5) throw new Error('Website redirect could not be followed');
       const nextUrl = new URL(location, validatedUrl);
-      const currentHost = validatedUrl.hostname.toLowerCase().replace(/^www\\./, '');
-      const nextHost = nextUrl.hostname.toLowerCase().replace(/^www\\./, '');
+      const currentHost = validatedUrl.hostname.toLowerCase().replace(/^www\./, '');
+      const nextHost = nextUrl.hostname.toLowerCase().replace(/^www\./, '');
       if (currentHost !== nextHost) throw new Error('Website redirected to a different domain');
       currentUrl = nextUrl.href;
     }
