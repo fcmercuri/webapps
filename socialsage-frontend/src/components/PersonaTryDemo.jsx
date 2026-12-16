@@ -167,7 +167,7 @@ export default function PersonaTryDemo() {
 
       <div className="persona-demo-intro">
         <span className="persona-demo-kicker">Live website analysis</span>
-        <h2>Turn your website into a tool for winning more customers.</h2>
+        <h2>See what buyers need to know before they choose you.</h2>
         <p>Enter your business website. sAInthetic analyses what buyers need to know before they buy, uncovers the gaps that could cost you a sale, identifies where competitors have an advantage, and turns real buyer questions into targeted content opportunities.</p>
       </div>
 
