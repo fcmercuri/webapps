@@ -6,7 +6,8 @@ const normaliseWebsite = (value) => {
   const trimmed = String(value || "").trim();
   if (!trimmed) return "";
   try {
-    const candidate = /^https?:\\/\\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const hasProtocol = trimmed.startsWith("http://") || trimmed.startsWith("https://");
+    const candidate = hasProtocol ? trimmed : `https://${trimmed}`;
     const parsed = new URL(candidate);
     if (!["http:", "https:"].includes(parsed.protocol) || !parsed.hostname.includes(".")) return "";
     return parsed.origin;
