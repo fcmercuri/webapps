@@ -143,10 +143,13 @@ export default function PersonaTryDemo() {
   const normaliseWebsite = (value) => {
     const trimmed = value.trim();
     if (!trimmed) return "";
-    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const hasProtocol = trimmed.startsWith("http://") || trimmed.startsWith("https://");
+    const candidate = hasProtocol ? trimmed : `https://${trimmed}`;
     try {
       const parsed = new URL(candidate);
-      return parsed.hostname.includes(".") ? parsed.toString().replace(/\/$/, "") : "";
+      const url = parsed.toString();
+      const withoutTrailingSlash = url.endsWith("/") ? url.slice(0, -1) : url;
+      return parsed.hostname.includes(".") ? withoutTrailingSlash : "";
     } catch { return ""; }
   };
 
