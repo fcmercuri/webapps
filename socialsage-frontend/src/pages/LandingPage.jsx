@@ -237,7 +237,7 @@ export default function LandingPage() {
         #sainthetic-home .landing-live-analysis { width:100%; flex:1 0 auto; padding:0 20px 48px; box-sizing:border-box; }
         #sainthetic-home .landing-live-analysis .persona-demo { margin:28px auto 0 !important; }
         @media(max-width:700px) {
-          #sainthetic-home .landing-live-analysis { padding:0 0 28px; }
+          #sainthetic-home .landing-live-analysis { padding:44px 0 28px !important; }
           #sainthetic-home .landing-live-analysis .persona-demo { margin:0 auto !important; }
         }
       `}</style>
