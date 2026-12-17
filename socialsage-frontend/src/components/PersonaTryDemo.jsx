@@ -163,6 +163,64 @@ export default function PersonaTryDemo() {
           .persona-audit-cta .persona-demo-button{width:100%}
         }
         @media(prefers-reduced-motion:reduce){.persona-demo-loading-bar span{animation:none;width:100%}}
+        /* Premium glass dashboard for the live website-analysis results. */
+        .persona-audit-result{
+          position:relative;isolation:isolate;overflow:hidden;gap:14px;padding:clamp(14px,2.5vw,26px);
+          border:1px solid rgba(255,255,255,.16);border-radius:24px;
+          background:radial-gradient(ellipse at 12% 0%,rgba(67,105,174,.30),transparent 42%),
+                     radial-gradient(ellipse at 92% 18%,rgba(214,177,65,.13),transparent 34%),
+                     linear-gradient(145deg,#101827 0%,#17243a 52%,#101827 100%);
+          box-shadow:0 24px 70px rgba(14,24,43,.22),inset 0 1px 0 rgba(255,255,255,.10);
+        }
+        .persona-audit-result:before{
+          content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+          background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                           linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+          background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%);
+        }
+        .persona-audit-business,.persona-audit-section,.persona-audit-evidence-note{
+          border:1px solid rgba(255,255,255,.13)!important;
+          background:rgba(255,255,255,.075)!important;
+          -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(0,0,0,.10);
+        }
+        .persona-audit-business{align-items:center;padding:clamp(18px,2.5vw,26px);border-radius:18px}
+        .persona-audit-label{color:#f1d16a!important}
+        .persona-audit-business h3,.persona-audit-section h4{color:#f7f9fc!important}
+        .persona-audit-business p,.persona-audit-section-head p{color:#b8c4d5!important}
+        .persona-audit-pages{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.09);color:#e0e8f3}
+        .persona-audit-section{padding:clamp(16px,2vw,22px);border-radius:17px}
+        .persona-audit-section h4{font-size:16px}
+        .persona-segment,.persona-prompt-card,.persona-prompt-insight,.persona-audit-list,.persona-audit-competitor{
+          border:1px solid rgba(255,255,255,.12)!important;
+          background:rgba(7,15,28,.30)!important;
+          -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        }
+        .persona-segment h5,.persona-audit-list h5,.persona-audit-competitor strong{color:#f1f5fb!important}
+        .persona-segment p,.persona-segment-decision,.persona-audit-list ul,
+        .persona-audit-competitor span{color:#bac7d8!important}
+        .persona-segment-decision{border-top-color:rgba(255,255,255,.12)}
+        .persona-segment-decision strong,.persona-prompt-insight strong{color:#f1d16a!important}
+        .persona-prompt-tab{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c8d3e2}
+        .persona-prompt-tab.active{border-color:#e6c65c;background:rgba(230,198,92,.16);color:#ffe99b}
+        .persona-prompt-card h5{color:#f5f7fb}
+        .persona-prompt-meta span{background:rgba(255,255,255,.10);color:#d5dfec}
+        .persona-prompt-insight p,.persona-prompt-brief p{color:#c2cede}
+        .persona-prompt-brief{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055)}
+        .persona-prompt-brief strong{color:#f1d16a}
+        .persona-prompt-links a,.persona-audit-competitor a{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#a9ceff}
+        .persona-audit-list ul a{color:#a9ceff}
+        .persona-audit-evidence-note{color:#b8c4d5!important;line-height:1.65}
+        .persona-audit-cta{
+          border:1px solid rgba(255,221,110,.32);
+          background:linear-gradient(110deg,rgba(255,218,91,.15),rgba(255,255,255,.07))!important;
+          -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+        }
+        @media(max-width:700px){
+          .persona-audit-result{padding:12px;border-radius:19px}
+          .persona-audit-business{align-items:flex-start}
+          .persona-audit-section{padding:15px}
+        }
       `}</style>
 
       <div className="persona-demo-intro">
