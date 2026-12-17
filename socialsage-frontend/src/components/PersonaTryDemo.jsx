@@ -269,6 +269,63 @@ export default function PersonaTryDemo() {
           .persona-dashboard-stat{padding:10px}
           .persona-dashboard-bars{gap:9px}
         }
+        /* Compact desktop report: remove inherited section margins and tighten vertical rhythm. */
+        @media(min-width:761px){
+          .persona-demo .persona-audit-result{
+            display:grid!important;grid-auto-flow:row;row-gap:7px!important;
+            margin-top:16px!important;padding:12px!important;
+          }
+          .persona-demo .persona-audit-result > *{
+            margin-block:0!important;
+          }
+          .persona-demo .persona-audit-result > .persona-audit-business{
+            padding:13px 17px!important;
+          }
+          .persona-demo .persona-audit-result > .persona-dashboard-overview{
+            gap:8px!important;
+          }
+          .persona-demo .persona-audit-result > .persona-audit-section{
+            padding:12px 15px!important;
+          }
+          .persona-demo .persona-audit-result .persona-audit-section-head{
+            margin:0 0 8px!important;
+          }
+          .persona-demo .persona-audit-result .persona-audit-section-head p{
+            margin-top:2px!important;
+          }
+          .persona-demo .persona-audit-result .persona-audit-lists,
+          .persona-demo .persona-audit-result .persona-segments,
+          .persona-demo .persona-audit-result .persona-prompt-grid{
+            gap:7px!important;
+          }
+          .persona-demo .persona-audit-result .persona-segment{
+            padding:9px 11px!important;
+          }
+          .persona-demo .persona-audit-result .persona-segment-decision{
+            margin-top:6px!important;padding-top:6px!important;
+          }
+          .persona-demo .persona-audit-result .persona-prompt-tabs{
+            margin:0 0 7px!important;padding-bottom:1px!important;
+          }
+          .persona-demo .persona-audit-result .persona-prompt-card{
+            padding:11px 13px!important;
+          }
+          .persona-demo .persona-audit-result .persona-prompt-insight{
+            padding:8px 10px!important;
+          }
+          .persona-demo .persona-audit-result .persona-prompt-brief{
+            margin-top:7px!important;padding:9px 11px!important;
+          }
+          .persona-demo .persona-audit-result .persona-audit-list{
+            padding:9px 11px!important;
+          }
+          .persona-demo .persona-audit-result .persona-audit-evidence-note{
+            padding:8px 11px!important;
+          }
+          .persona-demo .persona-audit-result > .persona-audit-cta{
+            padding:13px 17px!important;
+          }
+        }
         /* Keep buyer-question labels readable against site-wide button overrides. */
         #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab{
           color:#43536b!important;background:#fff!important;border:1px solid #d7e0ed!important;
