@@ -102,7 +102,8 @@ REQUIREMENTS:
 - Do not invent prices, service coverage, credentials, guarantees, outcomes or customer types absent from the website.
 - If the website is very sparse, make the profiles appropriately cautious and lower confidence.
 - Identify the concrete decision each buyer is trying to make and the information missing from the site that could prevent a confident choice.
-- Compare competitors only when you can identify real competitors and support each claimed advantage with independent source URLs. Do not infer a competitor advantage from its name or category. If evidence is unavailable, return an empty competitor list and explain the limitation.
+- Perform an explicit competitor-discovery pass for this business: identify up to three genuine direct competitors serving the same buyer need, geography and offer category. Start with competitors named or linked on the supplied website; where none are named, use independent search evidence to identify plausible direct alternatives. Do not return adjacent businesses merely because they share a broad industry.
+- For each competitor, provide its official homepage URL, one specific buyer-relevant advantage supported by an independent source, and the exact independent source URL(s). Use only sources actually returned by your research. Never fabricate a competitor, advantage, website or citation. If the research does not surface credible direct competitors and citations, return an empty list and state why.
 - Recommend improvements only to exact supplied first-party page URLs. Explain the buyer impact and the specific change. Do not invent URLs or assert a page is deficient without evidence.
 - Use industry vocabulary accurately, not generic marketing language.
 - Do not use age or demographic stereotypes.
@@ -122,7 +123,18 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
 
   const allowedUrls = new Set([websiteUrl, ...allowedPageUrls]);
   const safeEvidenceUrl = (value) => allowedUrls.has(String(value || '')) ? String(value) : websiteUrl;
-  const allowedSources = new Set(allowedSourceUrls.map(String));
+  const canonicalSourceUrl = (value) => {
+    try {
+      const parsedUrl = new URL(String(value || ''));
+      parsedUrl.hash = '';
+      parsedUrl.hostname = parsedUrl.hostname.toLowerCase();
+      if (parsedUrl.pathname.length > 1) parsedUrl.pathname = parsedUrl.pathname.replace(/\\/+$/, '');
+      return parsedUrl.href;
+    } catch (_) {
+      return '';
+    }
+  };
+  const allowedSources = new Map(allowedSourceUrls.map(String).map(url => [canonicalSourceUrl(url), url]).filter(([key]) => key));
   const profile = parsed.businessProfile;
   const businessProfile = {
     businessName: String(profile.businessName || 'Unknown').slice(0, 160),
@@ -145,7 +157,7 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
       competitorName: String(item.competitorName || '').slice(0, 160),
       websiteUrl: String(item.websiteUrl || ''),
       buyerAdvantage: String(item.buyerAdvantage || ''),
-      sourceUrls: asList(item.sourceUrls, 5).filter(url => allowedSources.has(url))
+      sourceUrls: asList(item.sourceUrls, 5).map(url => allowedSources.get(canonicalSourceUrl(url))).filter(Boolean)
     })).filter(item => item.competitorName && item.buyerAdvantage && item.sourceUrls.length) : []
   };
 
