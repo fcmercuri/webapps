@@ -67,6 +67,14 @@ export default function PersonaTryDemo() {
 
   const profile = audit?.businessProfile;
   const prompt = audit?.prompts?.[activePrompt];
+  const dashboardRows = [
+    { label: "Buyer segments", count: audit?.personas?.length || 0 },
+    { label: "Buyer questions", count: audit?.prompts?.length || 0 },
+    { label: "Page priorities", count: pageImprovements.length },
+    { label: "Competitors", count: profile?.competitorLandscape?.length || 0 },
+    { label: "Open questions", count: profile?.unknowns?.length || 0 },
+  ];
+  const dashboardMax = Math.max(1, ...dashboardRows.map(item => item.count));
 
   return (
     <section className="persona-demo" id="live-buyer-audit">
@@ -163,64 +171,80 @@ export default function PersonaTryDemo() {
           .persona-audit-cta .persona-demo-button{width:100%}
         }
         @media(prefers-reduced-motion:reduce){.persona-demo-loading-bar span{animation:none;width:100%}}
-        /* Premium glass dashboard for the live website-analysis results. */
+        /* Light glass dashboard: high contrast, frosted surfaces and readable data visuals. */
         .persona-audit-result{
-          position:relative;isolation:isolate;overflow:hidden;gap:14px;padding:clamp(14px,2.5vw,26px);
-          border:1px solid rgba(255,255,255,.16);border-radius:24px;
-          background:radial-gradient(ellipse at 12% 0%,rgba(67,105,174,.30),transparent 42%),
-                     radial-gradient(ellipse at 92% 18%,rgba(214,177,65,.13),transparent 34%),
-                     linear-gradient(145deg,#101827 0%,#17243a 52%,#101827 100%);
-          box-shadow:0 24px 70px rgba(14,24,43,.22),inset 0 1px 0 rgba(255,255,255,.10);
-        }
-        .persona-audit-result:before{
-          content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
-          background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-                           linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-          background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%);
+          position:relative;isolation:isolate;gap:16px;padding:clamp(12px,2.2vw,22px);
+          border:1px solid rgba(173,190,218,.42);border-radius:24px;
+          background:radial-gradient(ellipse at 8% 0%,rgba(202,222,255,.72),transparent 42%),
+                     radial-gradient(ellipse at 95% 8%,rgba(255,232,174,.55),transparent 34%),
+                     linear-gradient(135deg,#f7faff 0%,#eef3fb 52%,#f9fbff 100%);
+          box-shadow:0 22px 60px rgba(53,76,112,.13),inset 0 1px 0 #fff;
         }
         .persona-audit-business,.persona-audit-section,.persona-audit-evidence-note{
-          border:1px solid rgba(255,255,255,.13)!important;
-          background:rgba(255,255,255,.075)!important;
-          -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-          box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(0,0,0,.10);
+          border:1px solid rgba(255,255,255,.9)!important;
+          background:rgba(255,255,255,.76)!important;
+          -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+          box-shadow:0 8px 28px rgba(52,74,111,.07),inset 0 1px 0 #fff;
         }
         .persona-audit-business{align-items:center;padding:clamp(18px,2.5vw,26px);border-radius:18px}
-        .persona-audit-label{color:#f1d16a!important}
-        .persona-audit-business h3,.persona-audit-section h4{color:#f7f9fc!important}
-        .persona-audit-business p,.persona-audit-section-head p{color:#b8c4d5!important}
-        .persona-audit-pages{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.09);color:#e0e8f3}
+        .persona-audit-label{color:#987000!important}
+        .persona-audit-business h3,.persona-audit-section h4{color:#17243a!important}
+        .persona-audit-business p,.persona-audit-section-head p{color:#58677e!important}
+        .persona-audit-pages{border:1px solid #dce5f2;background:#edf3fb;color:#3e526f}
         .persona-audit-section{padding:clamp(16px,2vw,22px);border-radius:17px}
         .persona-audit-section h4{font-size:16px}
         .persona-segment,.persona-prompt-card,.persona-prompt-insight,.persona-audit-list,.persona-audit-competitor{
-          border:1px solid rgba(255,255,255,.12)!important;
-          background:rgba(7,15,28,.30)!important;
-          -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+          border:1px solid rgba(215,225,240,.95)!important;background:rgba(255,255,255,.78)!important;
+          box-shadow:0 4px 14px rgba(48,68,101,.035);
         }
-        .persona-segment h5,.persona-audit-list h5,.persona-audit-competitor strong{color:#f1f5fb!important}
-        .persona-segment p,.persona-segment-decision,.persona-audit-list ul,
-        .persona-audit-competitor span{color:#bac7d8!important}
-        .persona-segment-decision{border-top-color:rgba(255,255,255,.12)}
-        .persona-segment-decision strong,.persona-prompt-insight strong{color:#f1d16a!important}
-        .persona-prompt-tab{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c8d3e2}
-        .persona-prompt-tab.active{border-color:#e6c65c;background:rgba(230,198,92,.16);color:#ffe99b}
-        .persona-prompt-card h5{color:#f5f7fb}
-        .persona-prompt-meta span{background:rgba(255,255,255,.10);color:#d5dfec}
-        .persona-prompt-insight p,.persona-prompt-brief p{color:#c2cede}
-        .persona-prompt-brief{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.055)}
-        .persona-prompt-brief strong{color:#f1d16a}
-        .persona-prompt-links a,.persona-audit-competitor a{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#a9ceff}
-        .persona-audit-list ul a{color:#a9ceff}
-        .persona-audit-evidence-note{color:#b8c4d5!important;line-height:1.65}
+        .persona-segment h5,.persona-audit-list h5,.persona-audit-competitor strong{color:#1c2b43!important}
+        .persona-segment p,.persona-segment-decision,.persona-audit-list ul,.persona-audit-competitor span{color:#52627a!important}
+        .persona-segment-decision{border-top-color:#e5ebf3}
+        .persona-segment-decision strong,.persona-prompt-insight strong{color:#987000!important}
+        .persona-prompt-tab{border-color:#d9e2ef;background:rgba(255,255,255,.85);color:#52627a}
+        .persona-prompt-tab.active{border-color:#253b5c;background:#253b5c;color:#fff}
+        .persona-prompt-card h5{color:#1c2b43}
+        .persona-prompt-meta span{background:#edf2f8;color:#52627a}
+        .persona-prompt-insight p,.persona-prompt-brief p{color:#52627a}
+        .persona-prompt-brief{border:1px solid #e5ebf3;background:#f4f7fb}
+        .persona-prompt-brief strong{color:#344764}
+        .persona-prompt-links a,.persona-audit-competitor a{border-color:#dbe5f2;background:#fff;color:#245a9a}
+        .persona-audit-list ul a{color:#245a9a}
+        .persona-audit-evidence-note{color:#5c6b80!important;line-height:1.65}
         .persona-audit-cta{
-          border:1px solid rgba(255,221,110,.32);
-          background:linear-gradient(110deg,rgba(255,218,91,.15),rgba(255,255,255,.07))!important;
-          -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+          border:1px solid #d9c47c;background:linear-gradient(110deg,rgba(255,247,218,.96),rgba(255,255,255,.92))!important;
+          color:#1c2b43;box-shadow:0 8px 24px rgba(52,74,111,.07)
         }
-        @media(max-width:700px){
+        #sainthetic-home .persona-audit-result .persona-audit-cta h4{color:#1c2b43!important}
+        #sainthetic-home .persona-audit-result .persona-audit-cta p{color:#596981!important}
+        .persona-audit-cta .persona-demo-button{background:#f3d45d;color:#17243a!important}
+        .persona-audit-cta .persona-demo-button:hover{background:#ffe27b}
+        .persona-dashboard-overview{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:14px}
+        .persona-dashboard-panel{min-width:0;padding:18px;border:1px solid rgba(255,255,255,.95);border-radius:17px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(52,74,111,.07)}
+        .persona-dashboard-panel h4{margin:0 0 4px;color:#1b2a42;font-size:14px}
+        .persona-dashboard-subtitle{margin:0 0 16px;color:#68778d;font-size:11px;line-height:1.5}
+        .persona-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+        .persona-dashboard-stat{padding:13px 11px;border:1px solid #e3eaf4;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,245,253,.86))}
+        .persona-dashboard-stat strong{display:block;color:#1d3455;font-size:clamp(22px,3vw,30px);line-height:1.05;letter-spacing:-.05em}
+        .persona-dashboard-stat span{display:block;margin-top:6px;color:#64748b;font-size:10px;font-weight:700;line-height:1.3}
+        .persona-dashboard-bars{display:grid;gap:12px}
+        .persona-dashboard-bar-row{display:grid;grid-template-columns:104px minmax(0,1fr) 22px;align-items:center;gap:9px}
+        .persona-dashboard-bar-label{color:#4b5d76;font-size:10px;font-weight:700}
+        .persona-dashboard-track{height:9px;overflow:hidden;border-radius:99px;background:#e8eef7}
+        .persona-dashboard-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#668bc5,#9db8e5)}
+        .persona-dashboard-bar-row:nth-child(2) .persona-dashboard-fill{background:linear-gradient(90deg,#c6a13b,#edd68b)}
+        .persona-dashboard-bar-row:nth-child(3) .persona-dashboard-fill{background:linear-gradient(90deg,#6c9f9a,#a8d0c6)}
+        .persona-dashboard-bar-row:nth-child(4) .persona-dashboard-fill{background:linear-gradient(90deg,#8b83bd,#c0b9e5)}
+        .persona-dashboard-bar-row:nth-child(5) .persona-dashboard-fill{background:linear-gradient(90deg,#d18e79,#efb9a6)}
+        .persona-dashboard-bar-value{color:#344764;font-size:11px;font-weight:800;text-align:right}
+        @media(max-width:760px){
           .persona-audit-result{padding:12px;border-radius:19px}
           .persona-audit-business{align-items:flex-start}
           .persona-audit-section{padding:15px}
+          .persona-dashboard-overview{grid-template-columns:1fr}
+          .persona-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
+        @media(max-width:390px){.persona-dashboard-bar-row{grid-template-columns:86px minmax(0,1fr) 18px;gap:6px}}
       `}</style>
 
       <div className="persona-demo-intro">
@@ -260,6 +284,30 @@ export default function PersonaTryDemo() {
               <p>{profile.offer}</p>
             </div>
             <span className="persona-audit-pages">{audit.pagesAnalysed?.length || 0} website pages analysed</span>
+          </div>
+
+          <div className="persona-dashboard-overview">
+            <section className="persona-dashboard-panel">
+              <h4>Analysis at a glance</h4>
+              <p className="persona-dashboard-subtitle">A snapshot of the findings surfaced from the public pages reviewed.</p>
+              <div className="persona-dashboard-stats">
+                <div className="persona-dashboard-stat"><strong>{audit.pagesAnalysed?.length || 0}</strong><span>Pages reviewed</span></div>
+                <div className="persona-dashboard-stat"><strong>{audit.personas?.length || 0}</strong><span>Buyer segments</span></div>
+                <div className="persona-dashboard-stat"><strong>{audit.prompts?.length || 0}</strong><span>Buyer questions</span></div>
+                <div className="persona-dashboard-stat"><strong>{pageImprovements.length}</strong><span>Page priorities</span></div>
+              </div>
+            </section>
+            <section className="persona-dashboard-panel">
+              <h4>Findings breakdown</h4>
+              <p className="persona-dashboard-subtitle">Number of items identified in each analysis area. Counts are not performance scores.</p>
+              <div className="persona-dashboard-bars" role="img" aria-label={dashboardRows.map(item => item.label + ": " + item.count).join(", ")}>
+                {dashboardRows.map(item => <div className="persona-dashboard-bar-row" key={item.label}>
+                  <span className="persona-dashboard-bar-label">{item.label}</span>
+                  <span className="persona-dashboard-track"><span className="persona-dashboard-fill" style={{display:"block",width: (item.count / dashboardMax * 100) + "%"}} /></span>
+                  <span className="persona-dashboard-bar-value">{item.count}</span>
+                </div>)}
+              </div>
+            </section>
           </div>
 
           <section className="persona-audit-section">
