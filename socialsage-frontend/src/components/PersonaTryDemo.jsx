@@ -219,7 +219,8 @@ export default function PersonaTryDemo() {
         #sainthetic-home .persona-audit-result .persona-audit-cta p{color:#596981!important}
         .persona-audit-cta .persona-demo-button{background:#f3d45d;color:#17243a!important}
         .persona-audit-cta .persona-demo-button:hover{background:#ffe27b}
-        .persona-dashboard-overview{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:14px}
+        .persona-dashboard-overview{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);grid-auto-flow:row;align-items:start;gap:10px}
+        .persona-dashboard-overview > .persona-audit-section{grid-column:1;margin:0}
         .persona-dashboard-panel{min-width:0;padding:18px;border:1px solid rgba(255,255,255,.95);border-radius:17px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(52,74,111,.07)}
         .persona-dashboard-panel h4{margin:0 0 4px;color:#1b2a42;font-size:14px}
         .persona-dashboard-subtitle{margin:0 0 16px;color:#68778d;font-size:11px;line-height:1.5}
@@ -242,6 +243,7 @@ export default function PersonaTryDemo() {
           .persona-audit-business{align-items:flex-start}
           .persona-audit-section{padding:15px}
           .persona-dashboard-overview{grid-template-columns:1fr}
+          .persona-dashboard-overview > .persona-audit-section{grid-column:1}
           .persona-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:390px){.persona-dashboard-bar-row{grid-template-columns:86px minmax(0,1fr) 18px;gap:6px}}
@@ -403,21 +405,20 @@ export default function PersonaTryDemo() {
                 </div>)}
               </div>
             </section>
+            <section className="persona-audit-section">
+              <div className="persona-audit-section-head"><div><h4>Who is most likely to buy?</h4><p>Four distinct buyer segments inferred from the business's actual offer and public website evidence.</p></div></div>
+              <div className="persona-segments">
+                {(audit.personas || []).map((persona, index) => (
+                  <article className="persona-segment" key={persona.name || index}>
+                    <h5>{persona.name}</h5>
+                    <p>{persona.bio}</p>
+                    <div className="persona-segment-decision"><strong>Decision:</strong> {persona.decisionToMake || "Not established from available evidence."}</div>
+                    {!!persona.missingInformation?.length && <div className="persona-segment-decision"><strong>Information gaps:</strong> {persona.missingInformation.slice(0, 3).join(" · ")}</div>}
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
-
-          <section className="persona-audit-section">
-            <div className="persona-audit-section-head"><div><h4>Who is most likely to buy?</h4><p>Four distinct buyer segments inferred from the business's actual offer and public website evidence.</p></div></div>
-            <div className="persona-segments">
-              {(audit.personas || []).map((persona, index) => (
-                <article className="persona-segment" key={persona.name || index}>
-                  <h5>{persona.name}</h5>
-                  <p>{persona.bio}</p>
-                  <div className="persona-segment-decision"><strong>Decision:</strong> {persona.decisionToMake || "Not established from available evidence."}</div>
-                  {!!persona.missingInformation?.length && <div className="persona-segment-decision"><strong>Information gaps:</strong> {persona.missingInformation.slice(0, 3).join(" · ")}</div>}
-                </article>
-              ))}
-            </div>
-          </section>
 
           <section className="persona-audit-section">
             <div className="persona-audit-section-head"><div><h4>Questions real buyers could ask AI</h4><p>Three website-specific buyer questions, each connected to a decision gap and a practical content action.</p></div></div>
