@@ -245,6 +245,44 @@ export default function PersonaTryDemo() {
           .persona-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
         }
         @media(max-width:390px){.persona-dashboard-bar-row{grid-template-columns:86px minmax(0,1fr) 18px;gap:6px}}
+        /* Tighter desktop information density, while preserving the mobile spacing. */
+        @media(min-width:761px){
+          .persona-audit-result{gap:11px;padding:16px}
+          .persona-audit-business{padding:17px 20px;gap:12px}
+          .persona-audit-section{padding:15px 17px}
+          .persona-audit-section-head{margin-bottom:10px}
+          .persona-segments,.persona-prompt-grid{gap:8px}
+          .persona-segment{padding:11px 12px}
+          .persona-segment-decision{margin-top:7px;padding-top:7px}
+          .persona-prompt-tabs{gap:6px;margin-bottom:9px;padding-bottom:2px}
+          .persona-prompt-card{padding:14px}
+          .persona-prompt-card h5{margin-bottom:9px}
+          .persona-prompt-meta{margin-bottom:9px}
+          .persona-prompt-insight{padding:9px 10px}
+          .persona-prompt-brief{margin-top:8px;padding:10px 12px}
+          .persona-audit-lists{gap:8px}
+          .persona-audit-list{padding:11px 12px}
+          .persona-dashboard-overview{gap:10px}
+          .persona-dashboard-panel{padding:14px}
+          .persona-dashboard-subtitle{margin-bottom:10px}
+          .persona-dashboard-stats{gap:7px}
+          .persona-dashboard-stat{padding:10px}
+          .persona-dashboard-bars{gap:9px}
+        }
+        /* Keep buyer-question labels readable against site-wide button overrides. */
+        #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab{
+          color:#43536b!important;background:#fff!important;border:1px solid #d7e0ed!important;
+          opacity:1!important;text-shadow:none!important;box-shadow:none!important;
+        }
+        #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab:hover{
+          color:#1b2a42!important;background:#edf3fb!important;border-color:#aebfd8!important;
+        }
+        #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab.active,
+        #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab.active:hover,
+        #sainthetic-home .persona-audit-result .persona-prompt-tabs .persona-prompt-tab.active:focus{
+          color:#fff!important;background:#253b5c!important;border:1px solid #253b5c!important;
+          opacity:1!important;text-shadow:none!important;box-shadow:0 3px 9px rgba(37,59,92,.18)!important;
+        }
       `}</style>
 
       <div className="persona-demo-intro">
