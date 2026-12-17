@@ -128,7 +128,7 @@ function normaliseBuyerResearch(raw, { industry, websiteUrl, allowedPageUrls = [
       const parsedUrl = new URL(String(value || ''));
       parsedUrl.hash = '';
       parsedUrl.hostname = parsedUrl.hostname.toLowerCase();
-      if (parsedUrl.pathname.length > 1) parsedUrl.pathname = parsedUrl.pathname.replace(/\\/+$/, '');
+      if (parsedUrl.pathname.length > 1) parsedUrl.pathname = parsedUrl.pathname.replace(/\/+$/, '');
       return parsedUrl.href;
     } catch (_) {
       return '';
